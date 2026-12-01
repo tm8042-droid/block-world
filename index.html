@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v130</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v131</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -2926,7 +2926,7 @@ function maestroNpc(){const V=ISL.find(i=>i.t==='village');if(!V||!V.school||!V.
 function maestroTick(dt){const e=mobs.find(m=>m.type==='maestro');if(!e)return;if(e.baton){const t=performance.now()/1000,k=PN&&PN.st==='play'?60/PN.S.bpm:1.6;e.baton.rotation.z=Math.sin(t*Math.PI*2/k)*.45;e.arms[0].rotation.x=-.5+Math.sin(t*Math.PI*2/k)*.25}if(PN&&e.say)bossSayTick(e,dt);else if(e.say)bossSayTick(e,dt)}
 function drawMaestro(L){$('shopT').textContent='🎼 음악실 — 지휘자 강마에';$('shopCoin').textContent=Q.pnBest!=null?`🎹 최고 점수 ${Q.pnBest}점 · 연주 ${Q.pnN||0}회`:'🎹 아직 연주한 적 없어요';$('shopTabs').innerHTML='';
  const p=document.createElement('p');p.className='qsay';p.textContent='“음악실에 온 걸 환영한다. 오늘은 피아노를 배워보자.”';L.appendChild(p);
- for(const[lv,ic,nm,ds]of[[0,'🌱','초급 과정','반 박자 느리게 — 조금 천천히 연주해요'],[1,'🎵','중급 과정','정박자 — 원래 빠르기로 연주해요'],[2,'🔥','고급 과정','반 박자 빠르게 — 아주 빠르게 연주해요']]){const b=Q.pnBestL&&Q.pnBestL[lv]!=null?` · 최고 ${Q.pnBestL[lv]}점`:'';npcCard(L,emC(ic),nm,`🎹 ${ds}${b}`,[['🎹 배우기',true,()=>{closeShop();pnOpen(lv)}]],lv===0)}}
+ for(const[lv,ic,nm,ds]of[[0,'🌱','초급 과정','한 박자 느리게 — 아주 천천히 연주해요'],[1,'🎵','중급 과정','반 박자 느리게 — 조금 천천히 연주해요'],[2,'🔥','고급 과정','정박자 — 원래 빠르기로 연주해요']]){const b=Q.pnBestL&&Q.pnBestL[lv]!=null?` · 최고 ${Q.pnBestL[lv]}점`:'';npcCard(L,emC(ic),nm,`🎹 ${ds}${b}`,[['🎹 배우기',true,()=>{closeShop();pnOpen(lv)}]],lv===0)}}
 /* --- 곡 (퍼블릭 도메인 선율 + 직접 지은 가사 / 오리지널) --- */
 const PN_SONGS=[
  {t:'반짝반짝 밤하늘',bpm:96,n:'C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2 G4 G4 F4 F4 E4 E4 D4:2 G4 G4 F4 F4 E4 E4 D4:2 C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2',l:'밤 하 늘 에 반 짝 별 나 를 보 고 웃 어 요 구 름 뒤 에 숨 었 다 다 시 살 짝 나 와 요 밤 하 늘 에 반 짝 별 잘 자 라 고 인 사 해'},
@@ -2962,7 +2962,7 @@ function pnFace(mood){const c=$('pnFace'),x=c.getContext('2d'),R=(a,b,w,h,col)=>
  if(mood==='angry'){R(4,6,3,1,'#333');R(9,6,3,1,'#333');R(4,8,2,1,'#222');R(10,8,2,1,'#222');R(6,12,4,1,'#802020')}else if(mood==='happy'){R(4,6,3,1,'#555');R(9,6,3,1,'#555');R(4,8,2,1,'#222');R(10,8,2,1,'#222');R(5,11,6,1,'#b03838');R(6,12,4,1,'#b03838');R(3,10,2,1,'#f0a0a0');R(11,10,2,1,'#f0a0a0')}else if(mood==='hmm'){R(4,7,3,1,'#555');R(9,6,3,1,'#555');R(4,8,2,1,'#222');R(10,8,2,1,'#222');R(7,12,3,1,'#904040')}else{R(4,6,3,1,'#555');R(9,6,3,1,'#555');R(4,8,2,1,'#222');R(10,8,2,1,'#222');R(6,12,4,1,'#a04848')}
  R(4,14,8,2,'#16161c');R(7,14,2,1,'#f8f8f8');R(7,15,2,1,'#b01828')}
 function pnSay(t,mood){$('pnSay').textContent=t;pnFace(mood||'n')}
-const PN_LV=[['초급',1.5],['중급',1],['고급',.5]];
+const PN_LV=[['초급',2],['중급',1.5],['고급',1]];
 function pnOpen(lv){lv=lv==null?(PN&&PN.lv!=null?PN.lv:(pnOpen.lv||0)):lv;pnOpen.lv=lv;const d=pnUi();for(const q in keys)keys[q]=0;releasePrimary();if(document.pointerLockElement)document.exitPointerLock();d.hidden=false;document.body.classList.add('btlO');
  const S=PN_SONGS[Math.floor(Math.random()*PN_SONGS.length)],N=pnParse(S);PN={lv,S,N,st:'ready',T0:0,beat:60/S.bpm*PN_LV[lv][1],ptr:0,good:0,bad:0,last:-1,flash:{},ev:[]};PN.W=Math.min(lv===0?.32:.28,PN.beat*.4);PN.endB=N[N.length-1].b+N[N.length-1].d;
  $('pnTitle').textContent=`🎵 ${S.t} · ${PN_LV[lv][0]}`;$('pnRes').hidden=true;$('pnSheet').style.display='';$('pnKeys').style.display='';$('pnReady').style.display='';$('pnCd').textContent='';$('pnJ').className='';pnScoreUi();
