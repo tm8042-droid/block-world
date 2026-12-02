@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v138</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v139</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -635,8 +635,8 @@ const B=[null,
  {n:'유리',t:[10,10,10],tr:1},{n:'물',t:[11,11,11],liq:1},{n:'석탄 광석',t:[12,12,12]},{n:'금 광석',t:[13,13,13]},
  {n:'눈',t:[14,14,14]},{n:'조약돌',t:[15,15,15]},{n:'TNT',t:[17,16,17]},{n:'다이아몬드 광석',t:[18,18,18]},
  {n:'빨간 양털',t:[19,19,19]},{n:'노란 양털',t:[20,20,20]},{n:'파란 양털',t:[21,21,21]},{n:'흰 양털',t:[22,22,22]},
- {n:'호박 등불',t:[23,24,23]},{n:'제작대',t:[25,26,8]},{n:'침대',t:[27,28,8],tr:1},{n:'철 광석',t:[29,29,29]},{n:'기반암',t:[30,30,30]},{n:'선인장',t:[31,31,31],tr:1},{n:'횃불',t:[32,32,32],tr:1,pass:1},{n:'현무암',t:[33,33,33]},{n:'용암',t:[34,34,34]},{n:'화로',t:[35,36,35]},{n:'그림자 차원문',t:[37,37,37],tr:1,pass:1},{n:'공허석',t:[38,38,38]},{n:'은 광석',t:[39,39,39]},{n:'루비 광석',t:[40,40,40]},{n:'사파이어 광석',t:[41,41,41]},{n:'지옥암',t:[42,42,42]},{n:'나무 문',t:[43,43,43],tr:1},{n:'나무 문',t:[44,44,44],tr:1},{n:'열린 문',t:[45,45,45],tr:1,pass:1},{n:'열린 문',t:[45,45,45],tr:1,pass:1},{n:'보라 약초',t:[46,46,46],tr:1,pass:1,cross:1},{n:'붉은 약초',t:[47,47,47],tr:1,pass:1,cross:1},{n:'푸른 약초',t:[48,48,48],tr:1,pass:1,cross:1},{n:'울타리',t:[8,8,8],tr:1},{n:'눈 덮인 나뭇잎',t:[49,50,7],tr:1},{n:'벚꽃 잎',t:[51,51,51],tr:1},{n:'기와',t:[52,52,52]},{n:'붉은 기둥',t:[53,53,53]},{n:'흰 회벽',t:[54,54,54]},{n:'종이 등불',t:[55,55,55]},{n:'대나무',t:[56,56,56],tr:1,pass:1,cross:1}];
-const SAKURA=46,KAWA=47,PILLAR=48,PLASTER=49,LANT=50,BAMBOO=51;const SNOWLEAF=45;
+ {n:'호박 등불',t:[23,24,23]},{n:'제작대',t:[25,26,8]},{n:'침대',t:[27,28,8],tr:1},{n:'철 광석',t:[29,29,29]},{n:'기반암',t:[30,30,30]},{n:'선인장',t:[31,31,31],tr:1},{n:'횃불',t:[32,32,32],tr:1,pass:1},{n:'현무암',t:[33,33,33]},{n:'용암',t:[34,34,34]},{n:'화로',t:[35,36,35]},{n:'그림자 차원문',t:[37,37,37],tr:1,pass:1},{n:'공허석',t:[38,38,38]},{n:'은 광석',t:[39,39,39]},{n:'루비 광석',t:[40,40,40]},{n:'사파이어 광석',t:[41,41,41]},{n:'지옥암',t:[42,42,42]},{n:'나무 문',t:[43,43,43],tr:1},{n:'나무 문',t:[44,44,44],tr:1},{n:'열린 문',t:[45,45,45],tr:1,pass:1},{n:'열린 문',t:[45,45,45],tr:1,pass:1},{n:'보라 약초',t:[46,46,46],tr:1,pass:1,cross:1},{n:'붉은 약초',t:[47,47,47],tr:1,pass:1,cross:1},{n:'푸른 약초',t:[48,48,48],tr:1,pass:1,cross:1},{n:'울타리',t:[8,8,8],tr:1},{n:'눈 덮인 나뭇잎',t:[49,50,7],tr:1},{n:'벚꽃 잎',t:[51,51,51],tr:1},{n:'기와',t:[52,52,52]},{n:'붉은 기둥',t:[53,53,53]},{n:'흰 회벽',t:[54,54,54]},{n:'종이 등불',t:[55,55,55]},{n:'대나무',t:[56,56,56],tr:1,pass:1,cross:1},{n:'나무 계단',t:[8,8,8],tr:1}];
+const SAKURA=46,KAWA=47,PILLAR=48,PLASTER=49,LANT=50,BAMBOO=51,STAIRB=52;var MVST=[];const SNOWLEAF=45;
 const BASALT=28,LAVA=29;const PORTAL=31,VSTONE=32;const SILVER_ORE=33,RUBY_ORE=34,SAPPH_ORE=35;const HELL=36,DOOR=37;const isDoor=id=>id>=37&&id<=40;
 const FENCE=44,TORCH=27,HERB=41,HERB_R=42,HERB_B=43;var HERBK={41:'herb',42:'herb_r',43:'herb_b'};const isHerb=id=>id>=41&&id<=43;
 const BED=23;
@@ -848,9 +848,9 @@ function mvBuildTown(hm){if(!MVA)return;const S=(x,y,z,id)=>{if(x>=MV0+2&&z>=2&&
    const yr=y+wh+1,E=hs+2;for(let dz=-E;dz<=E;dz++)for(let dx=-E;dx<=E;dx++){S(cx+dx,yr,cz+dz,KAWA);const q=Math.max(Math.abs(dx),Math.abs(dz));if(q>=hs&&q<=hs+1)S(cx+dx,yr+1,cz+dz,KAWA)}
    for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]]){S(cx+a*E,yr+1,cz+b*E,KAWA);S(cx+a*E,yr-1,cz+b*E,LANT)}y=yr+1}
   for(let k=0;k<3;k++)S(cx,y+k,cz,PILLAR);S(cx,y+3,cz,18);return y+3};
- const top=tower(tx,tz-14,5,hv,4,[0,1]);
+ MVST=[];const top=tower(tx,tz-14,5,hv,4,[0,1]);
  {let y=hv,hs=5;const cx=tx,cz=tz-14;for(let i=0;i<4;i++,hs--){const wh=i?3:4;S(cx+hs-1,y+wh,cz+hs-1,LANT);S(cx+hs-1,y+wh,cz-hs+1,LANT);if(i<3){const rise=wh+2,r=hs-2,path=[];for(let z=r;z>=-r;z--)path.push([-r,z]);for(let x=-r+1;x<=r;x++)path.push([x,-r]);
-   for(let j=1;j<=rise;j++){const[a,b]=path[j-1];for(let k=1;k<=j;k++)S(cx+a,y+k,cz+b,7);for(let k=j+1;k<=j+3;k++)S(cx+a,y+k,cz+b,0)}}y+=wh+2}}
+   for(let j=1;j<=rise;j++){const[a,b]=path[j-1];for(let k=1;k<=j;k++)S(cx+a,y+k,cz+b,STAIRB);for(let k=j+1;k<=j+3;k++)S(cx+a,y+k,cz+b,0);MVST.push({x:cx+a,z:cz+b,y0:y+1,y:y+j,ix:a===-r&&b>-r?1:0,iz:a===-r&&b>-r?0:1,fl:i,last:j===rise})}}y+=wh+2}}
  for(const[a,b,dr]of[[-14,-6,[1,0]],[14,-6,[-1,0]],[-14,8,[1,0]],[14,8,[-1,0]]])tower(tx+a,tz+b,3,hv,a<0===b<0?2:1,dr);
  const gx=tx-21;for(const b of[-3,3])for(let y=hv+1;y<=hv+6;y++)S(gx,y,tz+b,PILLAR);for(let d=-4;d<=4;d++)S(gx,hv+5,tz+d,PILLAR);for(let d=-5;d<=5;d++)S(gx,hv+7,tz+d,KAWA);S(gx,hv+8,tz-5,KAWA);S(gx,hv+8,tz+5,KAWA);S(gx,hv+6,tz,LANT);
  const ax=Math.round(MVA.gx);for(let x=ax;x<=gx;x++){for(let d=-1;d<=1;d++){const z=tz+d+Math.round((MVA.gz-tz)*(1-(x-ax)/Math.max(1,gx-ax))),h=H(x,z);if(h>SEA&&get(x,h+1,z)!==PILLAR){S(x,h,z,14);for(let y=h+1;y<=h+3;y++)if(get(x,y,z)&&get(x,y,z)!==PILLAR&&get(x,y,z)!==KAWA)S(x,y,z,0)}}
@@ -1199,7 +1199,7 @@ function buildChunk(cx,cz){
   if(id===44){const lv=Math.max(.35,Math.pow(lightAt(x,y,z)/14,1.3)),ti=bd.t[0],cn=(X,Z)=>{const q=get(X,y,Z);return q===44||isDoor(q)},bxs=[[.44,0,.44,.56,1,.56]];
    if(cn(x-1,z))bxs.push([0,.15,.46,.5,.4,.54],[0,.6,.46,.5,.85,.54]);if(cn(x+1,z))bxs.push([.5,.15,.46,1,.4,.54],[.5,.6,.46,1,.85,.54]);if(cn(x,z-1))bxs.push([.46,.15,0,.54,.4,.5],[.46,.6,0,.54,.85,.5]);if(cn(x,z+1))bxs.push([.46,.15,.5,.54,.4,1],[.46,.6,.5,.54,.85,1]);
    for(const[a0,b0,c0,a1,b1,c1]of bxs)for(const f of FACES){const n=o.p.length/3;for(const[px,py,pz,u,v]of f.c){o.p.push(x+(px?a1:a0),y+(py?b1:b0),z+(pz?c1:c0));const uv=uvOf(ti,u,v);o.u.push(uv[0],uv[1]);o.l.push(lv);o.c.push(f.s,f.s,f.s)}o.i.push(n,n+1,n+2,n+2,n+1,n+3)}continue}
-  if(isDoor(id)){if(id===37||id===39)doorSeen(x,y,z,cx,cz);continue}
+  if(id===STAIRB)continue;if(isDoor(id)){if(id===37||id===39)doorSeen(x,y,z,cx,cz);continue}
   if(bd.cross){const lv=Math.max(.35,Math.pow(lightAt(x,y,z)/14,1.3)),ti=bd.t[0],Q4=[[[.15,0,.15],[.85,0,.85]],[[.85,0,.15],[.15,0,.85]]];for(const[a,b]of Q4)for(const fl of[0,1]){const n=o.p.length/3,A=fl?b:a,Bq=fl?a:b;for(const[px,py,pz,u,v]of[[A[0],0,A[2],0,0],[Bq[0],0,Bq[2],1,0],[A[0],.9,A[2],0,1],[Bq[0],.9,Bq[2],1,1]]){o.p.push(x+px,y+py,z+pz);const uv=uvOf(ti,u,v);o.u.push(uv[0],uv[1]);o.l.push(lv);o.c.push(1,1,1)}o.i.push(n,n+1,n+2,n+2,n+1,n+3)}continue}
   for(const f of FACES){const nb=get(x+f.d[0],y+f.d[1],z+f.d[2]);
    const isT=id===TORCH,isC=id===26;let vis;if(isC)vis=f.d[1]===0||nb!==26&&(nb===0||B[nb].tr||B[nb].liq);else if(isT)vis=f.d[1]>=0||!opq(x,y-1,z);else if(liq)vis=nb===0||(nb!==WATER&&B[nb].tr);else vis=nb===0||B[nb].liq||(B[nb].tr&&nb!==id);
@@ -2194,10 +2194,15 @@ const RBF={};function rbFace(bg,st){const k=bg+st;if(RBF[k])return RBF[k];const 
  const t=new THREE.CanvasTexture(c);t.magFilter=THREE.LinearFilter;return RBF[k]=t}
 function pbx(e,w,h,d,c,x,y,z,parent,ft){const ms=ft?[0,1,2,3,4,5].map(i=>i===4?new THREE.MeshPhongMaterial({map:ft,shininess:50,specular:0x2a2a2a}):PM(c)):PM(c);const me=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),ms);me.position.set(x,y,z);(parent||e.g).add(me);(Array.isArray(ms)?ms:[ms]).forEach(q=>e.mats.push(q));return me}
 function plb(e,w,h,d,c,x,y,z,parent){const g=new THREE.Group();g.position.set(x,y,z);(parent||e.g).add(g);pbx(e,w,h,d,c,0,-h/2,0,g);return g}
-function rbHum(e,C){for(const a of[1,-1])e.legs.push(plb(e,.25,.8,.25,C.leg,a*.13,.8,0));pbx(e,.54,.66,.27,C.torso,0,1.13,0);if(C.belt)pbx(e,.56,.08,.29,C.belt,0,.84,0);
- for(const a of[1,-1]){const g=plb(e,.24,.66,.24,C.arm||C.torso,a*.395,1.46,0);g.rotation.x=C.aim?-Math.PI/2:0;e.arms.push(g)}
- const hm=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.38,18),PM(C.skin));hm.position.set(0,1.67+.19,0);e.g.add(hm);e.mats.push(hm.material);
- const fp=new THREE.Mesh(new THREE.PlaneGeometry(.3,.28),new THREE.MeshBasicMaterial({map:rbFace('rgba(0,0,0,0)',C.face),transparent:true,depthWrite:false}));fp.position.set(0,0,.202);hm.add(fp);e.head=hm;if(C.cap)pbx(e,.44,.1,.44,C.cap,0,.24,0,hm)}
+function rbHum(e,C){const SH=C.shoe||'#2a2420';for(const a of[1,-1]){const L=plb(e,.25,.8,.25,C.leg,a*.13,.8,0);pbx(e,.27,.12,.33,SH,0,-.75,.03,L);e.legs.push(L)}
+ pbx(e,.54,.66,.27,C.torso,0,1.13,0);if(C.belt)pbx(e,.56,.08,.29,C.belt,0,.84,0);
+ const cl=C.collar||'#f2ede0';for(const a of[1,-1]){const c=pbx(e,.07,.34,.02,cl,a*.07,1.3,.14);c.rotation.z=a*.5}
+ for(const a of[1,-1]){const g=plb(e,.24,.66,.24,C.arm||C.torso,a*.395,1.46,0);pbx(e,.2,.16,.2,C.skin,0,-.74,0,g);g.rotation.x=C.aim?-Math.PI/2:0;e.arms.push(g)}
+ const nk=new THREE.Mesh(new THREE.CylinderGeometry(.09,.1,.18,12),PM(C.skin));nk.position.set(0,1.54,0);e.g.add(nk);e.mats.push(nk.material);
+ const hm=new THREE.Mesh(new THREE.BoxGeometry(.4,.42,.38),PM(C.skin));hm.position.set(0,1.82,0);e.g.add(hm);e.mats.push(hm.material);
+ for(const a of[1,-1])pbx(e,.05,.11,.08,C.skin,a*.215,-.01,0,hm);
+ if(C.hair!==false){const hc=C.hair||'#2a1a14';pbx(e,.43,.08,.41,hc,0,.215,-.005,hm);pbx(e,.43,.26,.07,hc,0,.07,-.19,hm);for(const a of[1,-1])pbx(e,.06,.16,.3,hc,a*.205,.1,-.05,hm)}
+ const fp=new THREE.Mesh(new THREE.PlaneGeometry(.3,.28),new THREE.MeshBasicMaterial({map:rbFace('rgba(0,0,0,0)',C.face),transparent:true,depthWrite:false}));fp.position.set(0,-.02,.192);hm.add(fp);e.head=hm;if(C.cap)pbx(e,.44,.1,.44,C.cap,0,.24,0,hm)}
 const MVB={
  zombie(e){rbHum(e,{skin:'#3b2a55',torso:'#4a3670',arm:'#3b2a55',leg:'#2a2140',belt:'#d23040',face:'ninja',aim:1});const hd=e.head;pbx(e,.42,.07,.42,'#d23040',0,.1,0,hd);for(const a of[1,-1]){const t=pbx(e,.06,.05,.26,'#d23040',a*.07,.1,-.3,hd);t.rotation.y=a*.35;t.rotation.x=.4}
   const k=new THREE.Group();k.position.set(0,1.2,-.16);k.rotation.z=.75;e.g.add(k);pbx(e,.05,.78,.03,'#d9dde6',0,.18,0,k);pbx(e,.07,.24,.07,'#2a1a14',0,-.32,0,k);pbx(e,.16,.04,.08,'#c9a040',0,-.19,0,k);pbx(e,.56,.12,.29,'#2a2140',0,1.42,0)},
@@ -4565,7 +4570,7 @@ function mvPortalTick(dt){const w=mvWell();if(w){if(Q.mvw===1){if(!mvWP){mvWP=mv
 let spawnT=0,animDead=[];
 function mvSpawn(){for(const e of mobs.slice()){const D=MT[e.type];if(e.pet||e.caught||e.duelFoe||D.npc||D.boss||D.stat||e.type==='boat')continue;if(!inMV(e.x)||D.hostile&&Math.hypot(e.x-P.x,e.z-P.z)>64||!D.hostile&&Math.hypot(e.x-P.x,e.z-P.z)>96)removeMob(e)}
  const ani=mobs.filter(e=>e.mvm&&!MT[e.type].hostile&&!e.pet).length,host=mobs.filter(e=>e.mvm&&MT[e.type].hostile).length;
- if(ani<22){const a=Math.random()*6.28,r=22+Math.random()*24;addMob(['cow','cow','pig','sheep','chicken','pig'][Math.random()*6|0],P.x+Math.cos(a)*r,P.z+Math.sin(a)*r)}
+ if(ani<22){const a=Math.random()*6.28,r=22+Math.random()*24,ax_=P.x+Math.cos(a)*r,az_=P.z+Math.sin(a)*r;if(!(MVT&&Math.hypot(ax_-MVT.x,az_-MVT.z)<34))addMob(['cow','cow','pig','sheep','chicken','pig'][Math.random()*6|0],P.x+Math.cos(a)*r,P.z+Math.sin(a)*r)}
  if(!monsters)return;const mx=nightNow?Math.max(4,Math.round(DIFF[diff].max*1.6)):0;if(host<mx){const a=Math.random()*6.28,r=14+Math.random()*16,q=Math.random(),x=P.x+Math.cos(a)*r,z=P.z+Math.sin(a)*r;if(MVA&&Math.hypot(x-MVA.x,z-MVA.z)<9)return;if(MVT&&Math.hypot(x-MVT.x,z-MVT.z)<28)return;if(Q.sv&&Q.sv.on&&Math.hypot(x-Q.sv.x,z-Q.sv.z)<svR()+3)return;addMob(q<.45?'zombie':q<.75?'skeleton':'spider',x,z)}}
 function mvBorder(){if(performance.now()-instTpT<1500)return;const pad=6,mv=P.x>=MV0,lim=mv?MV0+pad:MV0-pad;let hit=false;
  if(mv?P.x<lim:P.x>lim){P.x=lim;P.vx=0;hit=true}if(riding&&riding.x!=null&&(mv?riding.x<lim:riding.x>lim)){riding.x=lim;hit=true}
@@ -4606,7 +4611,7 @@ function hzReport(){Q.hz=4;mats.coin=(mats.coin||0)+1000;mats.diamond=(mats.diam
 function hzDir(x,z){const dx=x-MVT.x,dz=z-MVT.z,a=Math.atan2(dx,-dz)*180/Math.PI,D=['북','북동','동','남동','남','남서','서','북서'];return D[Math.round(((a+360)%360)/45)%8]}
 function drawHanzo(L){$('shopT').textContent='🏯 마을 수장 한조';$('shopTabs').innerHTML='';const h=Q.hz||0,S=Q.sv;$('shopCoin').textContent=h>=4?'🤝 한조의 신임: 동료':h>=1?'⚔️ 한조의 신임: 시험 중':'😠 한조의 신임: 경계';
  const say=t=>{const p=document.createElement('p');p.className='qsay';p.textContent='“'+t+'”';L.appendChild(p)};
- if(!Q.hzm){say('…누구냐? 경비병의 안내도 없이 감히 내 앞에 서다니. 이방인이라면 먼저 귀환 균열을 지키는 경비병에게 가서 몸을 맡겨라. 이야기는 그다음이다.');npcCard(L,emC('🛡️'),'경비병에게 먼저 가기','멀티버스 시작 지점의 「귀환 균열」 앞 닌자 경비병에게 말을 걸어요 — 경비병이 한조에게 안내해 줘요',[['경비병에게 가기',false,()=>{}]],false);return}
+ if(!Q.gde&&!h){say('…누구냐? 경비병의 안내도 없이 감히 내 앞에 서다니. 이방인이라면 먼저 귀환 균열을 지키는 경비병에게 가서 몸을 맡겨라. 이야기는 그다음이다.');npcCard(L,emC('🛡️'),'경비병에게 먼저 가기','멀티버스 시작 지점의 「귀환 균열」 앞 닌자 경비병에게 말을 걸어요 — 경비병이 한조에게 안내해 줘요',[['경비병에게 가기',false,()=>{}]],false);return}
  const goal=`🔥 숲(지도 🌲)에 모닥불 설치 · <b>${SV_DAYS}일</b> 생존<br>🚩 주변 정찰 지점 <b>${SV_FLAGS}곳</b> 조사<br>👦 숲에서 길 잃은 아이를 찾아 야영지로<br>🪵 장작으로 불 지키기 — 불빛 안은 안전<br>🦌 밤엔 그림자 사슴 · 횃불로 쫓아요<br>💀 쓰러지면 실패 → 새 모닥불 받기`;
  if(!h){say('경비병이 데려온 자가 너로구나. 균열 너머에서 굴러온 자를 내가 어찌 믿겠느냐. 요즘 밤마다 그림자 닌자들이 우리 마을을 노린다… 경비병이 너를 베지 않은 건, 균열에서 오는 자는 반드시 내게 데려오라는 내 명령 때문이다.');say('네 사정은 경비병에게 들었다. 하지만 말만으로는 믿을 수 없다. 네가 놈들의 첩자가 아니라는 증거를 내놓아라!');say('…좋다. 정말 우리 편이라면 숲속 지대를 정찰하고 살아 돌아와라. 이 모닥불을 가져가라. 불이 꺼지는 순간, 숲의 그림자가 너를 삼킬 것이다.');
   npcCard(L,emC('🔥'),'한조의 시험 · 숲속 지대 정찰',goal+'<br>🎁 보상: 한조의 신임 · 코인 1000 · 다이아몬드 5 · 무기 장인 치우 이용',[['증명하겠습니다!',true,hzAccept]],true);return}
@@ -4772,28 +4777,44 @@ const gdSpd=()=>4.4*(setOn('hvoid')?1.25:1)*(sat>0?1:.8)*(speedBuff>0?1.35:1)*(F
 function gdPosts(){if(!MVA)return[];return[[MVA.x+2,MVA.z-3],[MVA.x+2,MVA.z+3]]}
 function gdRoute(e){const ax=Math.round(MVA.gx),tx=Math.floor(MVT.x),tz=Math.floor(MVT.z),gx=tx-21,L=[];const pz=x=>tz+Math.round((MVA.gz-tz)*(1-(x-ax)/Math.max(1,gx-ax)));
  for(let x=ax+3;x<gx;x+=5)L.push([x+.5,pz(x)+.5]);L.push([gx+.5,tz+.5],[gx+3.5,tz+.5],[tx-3.5,tz+.5],[tx-3.5,tz-2.5],[tx-1.5,tz-3.5]);return L}
-function gdState(){return Q.hzm?'':'!'}
+const gdCan=()=>!Q.gde&&(Q.hz||0)<1;function gdState(){return gdCan()?'!':''}
 function gdTalk(e){lastAtk=performance.now();swingT=0;e.lookT=5;const T=(m,d)=>setTimeout(()=>tip(m,4600),d);
- if(Q.hzm){tip('🛡️ 경비병: “'+((Q.hz||0)>=4?'한조님이 인정하셨다면… 이제 너도 우리 동료다. 거칠게 대해서 미안했다.':(Q.hz||0)>=1?'한조님의 시험을 받는다고? 흥, 어디 두고 보지. 숲에서 살아 돌아오기나 해라.':'한조님께서 직접 판단하실 거다. 탑 앞으로 가 봐라.')+'”',4200);return}
+ if(!gdCan()){tip('🛡️ 경비병: “'+((Q.hz||0)>=4?'한조님이 인정하셨다면… 이제 너도 우리 동료다. 거칠게 대해서 미안했다.':(Q.hz||0)>=1?'한조님의 시험을 받는다고? 흥, 어디 두고 보지. 숲에서 살아 돌아오기나 해라.':'한조님께서 직접 판단하실 거다. 탑 앞으로 가 봐라.')+'”',4200);return}
  if(gEsc){tip('🛡️ 경비병: “한눈팔지 말고 바짝 따라와라. 허튼짓하면 바로 베겠다.”',3000);return}
  if(gStep===0){gStep=1;tone('square',180,140,.25,.06);tip('🛡️ 경비병: “멈춰라! 균열에서 튀어나온 낯선 놈… 그림자 닌자의 첩자냐? 한 발짝만 더 다가오면 베겠다!”',4800);return}
  gStep=2;tip('🙋 나: “저는 우물 포탈을 지나 원래 세계에서 넘어온 탐험가예요! 누굴 해치러 온 게 아니에요. 돌아갈 방법도 찾고 있어요…”',4600);
  T('🛡️ 경비병: “…말로는 무슨 얘기든 할 수 있지. 네 사정이 어떻든 우린 너를 믿지 않는다. 판단은 마을 수장 한조님께서 하실 거다.”',4800);
- setTimeout(()=>{if(gEsc||Q.hzm)return;tip('🛡️ 경비병: “따라와라. 한조님께 안내하겠다. 내 창끝에서 벗어날 생각은 하지 마라!”',4600);gEsc={e,i:0,R:gdRoute(e),wt:0,back:0};tone('triangle',392,523,.2,.04)},9800)}
+ setTimeout(()=>{if(gEsc||!gdCan())return;tip('🛡️ 경비병: “따라와라. 한조님께 안내하겠다. 내 창끝에서 벗어날 생각은 하지 마라!”',4600);gEsc={e,i:0,R:gdRoute(e),wt:0,back:0};tone('triangle',392,523,.2,.04)},9800)}
 function gdMove(e,tx,tz,v,dt){const dx=tx-e.x,dz=tz-e.z,d=Math.hypot(dx,dz);if(d>.3){const k=Math.min(d,v*Math.min(dt,.1));e.x+=dx/d*k;e.z+=dz/d*k;e.gph=(e.gph||0)+k*3;e.yaw=e.face=Math.atan2(dx,dz)}const gy=svGround(e.x,e.z);e.y+=(gy-e.y)*Math.min(1,dt*10);if(Math.abs(gy-e.y)>3)e.y=gy;e.vx=e.vz=0;e.home=null;e.wy=null;e.g.position.set(e.x,e.y,e.z);e.g.rotation.y=e.yaw;e.legs.forEach((L,i)=>L.rotation.x=d>.3?Math.sin(e.gph+i*Math.PI)*.6:0);return d}
 function gdTick(dt){if(!MVA||!MVT||!inMV(P.x))return;const posts=gdPosts(),near=Math.hypot(P.x-MVA.x,P.z-MVA.z)<90||gEsc;let G=mobs.filter(m=>m.type==='ngrd');
  if(!near){for(const g of G)if(!(gEsc&&gEsc.e===g))removeMob(g);return}
  for(let i=0;i<2;i++)if(!G.some(g=>g.gi===i)){const[x,z]=posts[i],e=addMobAt('ngrd',x,svGround(x,z),z);if(e){e.gi=i;e.y=svGround(x,z);e.yaw=e.face=Math.PI/2;e.g.position.set(e.x,e.y,e.z)}}
  G=mobs.filter(m=>m.type==='ngrd');
- if(!Q.hzm&&!Q.gdw&&Math.hypot(P.x-MVA.x,P.z-MVA.z)<9){Q.gdw=1;setTimeout(()=>tip('🛡️ 귀환 균열 앞의 닌자 경비병들이 창을 겨누고 당신을 노려보고 있어요… 말을 걸어 봐요',4800),9000)}
+ if(gdCan()&&!Q.gdw&&Math.hypot(P.x-MVA.x,P.z-MVA.z)<9){Q.gdw=1;setTimeout(()=>tip('🛡️ 귀환 균열 앞의 닌자 경비병들이 창을 겨누고 당신을 노려보고 있어요… 말을 걸어 봐요',4800),9000)}
  for(const g of G){if(gEsc&&gEsc.e===g)continue;const[x,z]=posts[g.gi]||posts[0];if(Math.hypot(g.x-x,g.z-z)>.4){if(Math.hypot(g.x-x,g.z-z)>40){g.x=x;g.z=z}gdMove(g,x,z,3.6,dt)}else{g.face=Math.hypot(P.x-g.x,P.z-g.z)<8?Math.atan2(P.x-g.x,P.z-g.z):Math.PI/2;g.yaw=g.face;g.home=null;g.wy=null;g.g.rotation.y=g.face}}
  const E=gEsc;if(!E)return;const e=E.e;if(!mobs.includes(e)){gEsc=null;return}
  if(E.back){const[x,z]=E.back>0?E.R[E.R.length-1-(E.bi||0)]||posts[e.gi]:posts[e.gi];const d=gdMove(e,x,z,4.2,dt);if(d<.5){E.bi=(E.bi||0)+1;if(E.bi>=E.R.length){const[px,pz]=posts[e.gi];if(gdMove(e,px,pz,4.2,dt)<.5)gEsc=null}}if(Math.hypot(P.x-e.x,P.z-e.z)>50){const[px,pz]=posts[e.gi];e.x=px;e.z=pz;gEsc=null}return}
  const dp=Math.hypot(P.x-e.x,P.z-e.z);if(dp>9){e.face=Math.atan2(P.x-e.x,P.z-e.z);e.yaw=e.face;e.g.rotation.y=e.face;gdMove(e,e.x,e.z,0,dt);if((E.wt-=dt)<=0){E.wt=6;tip('🛡️ 경비병: “뭘 꾸물대느냐! 어서 따라와라!”',2400)}return}
- const[x,z]=E.R[E.i],d=gdMove(e,x,z,gdSpd(),dt);if(d<.5){E.i++;if(E.i>=E.R.length){const hz=mobs.find(m=>m.type==='hanzo');if(hz){hz.lookT=6;e.face=Math.atan2(hz.x-e.x,hz.z-e.z);e.yaw=e.face}
-   tip('🛡️ 경비병: “한조님! 귀환 균열에서 나타난 이방인을 데려왔습니다. 처분을 내려 주십시오.”',4600);setTimeout(()=>hzMeet(),4800);E.back=1;E.bi=0;E.R=E.R.slice();E.wt=0;E.i=0}}}
+ const[x,z]=E.R[E.i],d=gdMove(e,x,z,gdSpd(),dt);if(d<.5){E.i++;if(E.i===E.R.length-4)tip('🛡️ 경비병: “여기서부터 닌자 마을이다. 함부로 두리번거리지 말고 내 뒤에 바짝 붙어라.”',4200);if(E.i===2)tip('🛡️ 경비병: “…한조님은 우리 마을의 수장이시다. 무례하게 굴었다간 각오해라.”',4200);if(E.i>=E.R.length){const hz=mobs.find(m=>m.type==='hanzo');if(hz){hz.lookT=6;e.face=Math.atan2(hz.x-e.x,hz.z-e.z);e.yaw=e.face}
+   tip('🛡️ 경비병: “한조님! 귀환 균열에서 나타난 이방인을 데려왔습니다. 처분을 내려 주십시오.”',4600);Q.gde=1;saveDirty=true;setTimeout(()=>{const was=Q.hzm;hzMeet();if(was){const h=mobs.find(m=>m.type==='hanzo');if(h)h.lookT=8;tip('🏯 한조: “…균열에서 온 이방인이라. 수상하군. 도망칠 생각 말고 가까이 와서 직접 이야기해 봐라.”',4600)}},4800);E.back=1;E.bi=0;E.R=E.R.slice();E.wt=0;E.i=0}}}
 
-function stepMobs(dt){mvBorder();try{mvPortalTick(dt);mvShardTick(dt)}catch(_){}try{svTick(dt);kidTick(dt);gdTick(dt)}catch(err){console.error(err)}buildTick();nagaFrame(dt);demonGuard(dt);rPortalTick(dt);deepTick(dt);skyPortalTick(dt);questTick(dt);orcCannonTick(dt);structSync(dt);siegeCtl(dt);stepTShots(dt);gearAura(dt);if(orbT>0)orbT-=dt;if(petCd>0)petCd-=dt;portalTick(dt);petThink(dt);duelTick(dt);btlTick(dt);bossHud();stepHeartFx(dt);stepPetShots(dt);stepBalls(dt);for(const e of mobs.slice()){updMob(e,dt);if(e.lookT>0&&mobs.includes(e)){e.lookT-=dt;const ty=Math.atan2(P.x-e.x,P.z-e.z);e.lk=angL(e.lk??e.yaw,ty,Math.min(1,dt*8));e.yaw=e.lk;e.g.rotation.y=e.lk;if(e.lookT<=0)e.lk=null}}campTick(dt);krakGrabTick(dt);try{tabletTick(dt);arCastTick(dt);doorTick(dt);acidTick(dt);smTick(dt);resortTick(dt);tycoonNpc();hotelNpc();railTick();try{schoolTick(dt)}catch(_){}try{lpTick(dt)}catch(_){}try{maestroTick(dt)}catch(_){}try{shTick(dt)}catch(_){};gdTick(dt);volcTick(dt);yetiTick(dt)}catch(_){};stepShadows(dt);stepArrows(dt);stepFires(dt);stepPArrows(dt);
+
+/* ===== v139: 탑 나무 계단 (난간) · 닌자 마을 가축 없음 ===== */
+let mvStG=null;
+function mvStairMesh(){if(mvStG||!MVST.length)return;const g=new THREE.Group();scene.add(g);mvStG=g;
+ const wt=(a,b)=>{const c=document.createElement('canvas');c.width=32;c.height=32;const x=c.getContext('2d');x.fillStyle=a;x.fillRect(0,0,32,32);for(let i=0;i<7;i++){x.fillStyle=b;x.fillRect(0,i*5+(i%2),32,1)}const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;return t};
+ const mT=new THREE.MeshLambertMaterial({map:wt('#b9844c','#a0703e')}),mS=new THREE.MeshLambertMaterial({map:wt('#8a5a30','#764c28')}),mR=new THREE.MeshPhongMaterial({color:0x7a3a22,shininess:60}),mP=new THREE.MeshLambertMaterial({color:0x5a2e18}),mG=new THREE.MeshPhongMaterial({color:0xd9a740,shininess:90});
+ const Bx=(w,h,d,m,x,y,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.position.set(x,y,z);g.add(q);return q};
+ const posts=[];for(const s of MVST){const cx=s.x+.5,cz=s.z+.5,h=s.y-s.y0+1;Bx(.996,h-.1,.996,mS,cx,s.y0+(h-.1)/2,cz);const dx=s.ix?0:1,dz=s.ix?1:0;
+  Bx(1.03,.1,1.03,mT,cx,s.y+.95,cz);
+  const px=cx+s.ix*.43,pz=cz+s.iz*.43;posts.push([px,s.y+1,pz,s.fl]);Bx(.07,.9,.07,mP,px,s.y+1.45,pz)}
+ for(let i=0;i+1<posts.length;i++){const a=posts[i],b=posts[i+1];if(a[3]!==b[3])continue;const ax=a[0],ay=a[1]+.92,az=a[2],bx=b[0],by=b[1]+.92,bz=b[2],L=Math.hypot(bx-ax,by-ay,bz-az);const r=new THREE.Mesh(new THREE.BoxGeometry(.09,.07,L+.08),mR);r.position.set((ax+bx)/2,(ay+by)/2,(az+bz)/2);r.lookAt(bx,by,bz);g.add(r);
+  const m=new THREE.Mesh(new THREE.BoxGeometry(.04,.04,L),mP);m.position.set((ax+bx)/2,(ay+by)/2-.45,(az+bz)/2);m.lookAt(bx,by-.45,bz);g.add(m)}
+ for(const p of posts){const k=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),mG);k.position.set(p[0],p[1]+.97,p[2]);g.add(k)}}
+function mvStairTick(){if(!MVT)return;if(!mvStG)mvStairMesh();if(mvStG)mvStG.visible=inMV(P.x)&&Math.hypot(P.x-MVT.x,P.z-MVT.z)<140}
+
+function mvNoFarm(){if(!MVT||!inMV(P.x))return;for(const e of mobs.slice()){const D=MT[e.type];if(!D||D.hostile||D.npc||D.boss||D.stat||e.pet||e.caught||D.sea||e.type==='boat')continue;if(['cow','pig','sheep','chicken','horse','goat','duck','rabbit'].includes(e.type)&&Math.hypot(e.x-MVT.x,e.z-MVT.z)<34)removeMob(e)}}
+function stepMobs(dt){mvBorder();try{mvPortalTick(dt);mvShardTick(dt)}catch(_){}try{svTick(dt);kidTick(dt);gdTick(dt);mvStairTick();mvNoFarm()}catch(err){console.error(err)}buildTick();nagaFrame(dt);demonGuard(dt);rPortalTick(dt);deepTick(dt);skyPortalTick(dt);questTick(dt);orcCannonTick(dt);structSync(dt);siegeCtl(dt);stepTShots(dt);gearAura(dt);if(orbT>0)orbT-=dt;if(petCd>0)petCd-=dt;portalTick(dt);petThink(dt);duelTick(dt);btlTick(dt);bossHud();stepHeartFx(dt);stepPetShots(dt);stepBalls(dt);for(const e of mobs.slice()){updMob(e,dt);if(e.lookT>0&&mobs.includes(e)){e.lookT-=dt;const ty=Math.atan2(P.x-e.x,P.z-e.z);e.lk=angL(e.lk??e.yaw,ty,Math.min(1,dt*8));e.yaw=e.lk;e.g.rotation.y=e.lk;if(e.lookT<=0)e.lk=null}}campTick(dt);krakGrabTick(dt);try{tabletTick(dt);arCastTick(dt);doorTick(dt);acidTick(dt);smTick(dt);resortTick(dt);tycoonNpc();hotelNpc();railTick();try{schoolTick(dt)}catch(_){}try{lpTick(dt)}catch(_){}try{maestroTick(dt)}catch(_){}try{shTick(dt)}catch(_){};gdTick(dt);volcTick(dt);yetiTick(dt)}catch(_){};stepShadows(dt);stepArrows(dt);stepFires(dt);stepPArrows(dt);
  {const mv=Math.hypot(P.x-(stepMobs.rx??P.x),P.z-(stepMobs.rz??P.z))+Math.abs(P.y-(stepMobs.ry??P.y));stepMobs.rx=P.x;stepMobs.ry=P.y;stepMobs.rz=P.z;if(mine||primaryHeld||bowing||swingT<1)stepMobs.mt=performance.now();const nowR=performance.now();if(pDead||hp>=hpMax||nowR-pHurtAt<4000||nowR-pHitAt<4000)regenT=0;else{regenT+=dt;if(regenT>=(FB.reg>0?1.25:2.5)){regenT=0;if(hp>0&&sat>0){hp++;drawHearts();fxSparks(P.x,P.y+1.2,P.z,[0xff6080,0xffffff],3,.8,.2,.4,-1,STAR_TX)}}}}
  spawnT-=dt;if(spawnT>0)return;spawnT=DIFF[diff].spawn;
  if(inMV(P.x)){spawnT*=.7;mvSpawn();return}
