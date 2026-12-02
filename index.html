@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v140</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v141</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -4783,7 +4783,7 @@ function gdTalk(e){lastAtk=performance.now();swingT=0;e.lookT=5;const T=(m,d)=>s
  if(gEsc){tip('🛡️ 경비병: “한눈팔지 말고 바짝 따라와라. 허튼짓하면 바로 베겠다.”',3000);return}
  gTalkE=e;openShop('guard')}
 function gdMove(e,tx,tz,v,dt){const dx=tx-e.x,dz=tz-e.z,d=Math.hypot(dx,dz);if(d>.3){const k=Math.min(d,v*Math.min(dt,.1));e.x+=dx/d*k;e.z+=dz/d*k;e.gph=(e.gph||0)+k*3;e.yaw=e.face=Math.atan2(dx,dz)}const gy=wTop(e.x,e.z,e.y+2.2);e.y+=(gy-e.y)*Math.min(1,dt*10);if(Math.abs(gy-e.y)>3)e.y=gy;e.vx=e.vz=0;e.home=null;e.wy=null;e.g.position.set(e.x,e.y,e.z);e.g.rotation.y=e.yaw;e.legs.forEach((L,i)=>L.rotation.x=d>.3?Math.sin(e.gph+i*Math.PI)*.6:0);return d}
-function gdTick(dt){if(!MVA||!MVT||!inMV(P.x))return;const posts=gdPosts(),near=Math.hypot(P.x-MVA.x,P.z-MVA.z)<90||gEsc;let G=mobs.filter(m=>m.type==='ngrd');
+function gdTick(dt){if(!MVA||!MVT||!inMV(P.x))return;if((gdTick.n=(gdTick.n||0)-dt)<=0){gdTick.n=1;try{mvNpcs()}catch(err){console.error(err)}}const posts=gdPosts(),near=Math.hypot(P.x-MVA.x,P.z-MVA.z)<90||gEsc;let G=mobs.filter(m=>m.type==='ngrd');
  if(!near){for(const g of G)if(!(gEsc&&gEsc.e===g))removeMob(g);return}
  for(let i=0;i<2;i++)if(!G.some(g=>g.gi===i)){const[x,z]=posts[i],e=addMobAt('ngrd',x,svGround(x,z),z);if(e){e.gi=i;e.y=svGround(x,z);e.yaw=e.face=Math.PI/2;e.g.position.set(e.x,e.y,e.z)}}
  G=mobs.filter(m=>m.type==='ngrd');
@@ -4825,7 +4825,7 @@ function momTick(dt){const m=mobs.find(e=>e.type==='kmom'),K=Q.kid;if(!m||!MVT)r
 function stepMobs(dt){mvBorder();try{mvPortalTick(dt);mvShardTick(dt)}catch(_){}try{svTick(dt);kidTick(dt);gdTick(dt);gdHud();momTick(dt);mvStairTick();mvNoFarm()}catch(err){console.error(err)}buildTick();nagaFrame(dt);demonGuard(dt);rPortalTick(dt);deepTick(dt);skyPortalTick(dt);questTick(dt);orcCannonTick(dt);structSync(dt);siegeCtl(dt);stepTShots(dt);gearAura(dt);if(orbT>0)orbT-=dt;if(petCd>0)petCd-=dt;portalTick(dt);petThink(dt);duelTick(dt);btlTick(dt);bossHud();stepHeartFx(dt);stepPetShots(dt);stepBalls(dt);for(const e of mobs.slice()){updMob(e,dt);if(e.lookT>0&&mobs.includes(e)){e.lookT-=dt;const ty=Math.atan2(P.x-e.x,P.z-e.z);e.lk=angL(e.lk??e.yaw,ty,Math.min(1,dt*8));e.yaw=e.lk;e.g.rotation.y=e.lk;if(e.lookT<=0)e.lk=null}}campTick(dt);krakGrabTick(dt);try{tabletTick(dt);arCastTick(dt);doorTick(dt);acidTick(dt);smTick(dt);resortTick(dt);tycoonNpc();hotelNpc();railTick();try{schoolTick(dt)}catch(_){}try{lpTick(dt)}catch(_){}try{maestroTick(dt)}catch(_){}try{shTick(dt)}catch(_){};gdTick(dt);volcTick(dt);yetiTick(dt)}catch(_){};stepShadows(dt);stepArrows(dt);stepFires(dt);stepPArrows(dt);
  {const mv=Math.hypot(P.x-(stepMobs.rx??P.x),P.z-(stepMobs.rz??P.z))+Math.abs(P.y-(stepMobs.ry??P.y));stepMobs.rx=P.x;stepMobs.ry=P.y;stepMobs.rz=P.z;if(mine||primaryHeld||bowing||swingT<1)stepMobs.mt=performance.now();const nowR=performance.now();if(pDead||hp>=hpMax||nowR-pHurtAt<4000||nowR-pHitAt<4000)regenT=0;else{regenT+=dt;if(regenT>=(FB.reg>0?1.25:2.5)){regenT=0;if(hp>0&&sat>0){hp++;drawHearts();fxSparks(P.x,P.y+1.2,P.z,[0xff6080,0xffffff],3,.8,.2,.4,-1,STAR_TX)}}}}
  spawnT-=dt;if(spawnT>0)return;spawnT=DIFF[diff].spawn;
- if(inMV(P.x)){spawnT*=.7;mvSpawn();return}
+ if(inMV(P.x)){spawnT*=.7;mvSpawn();try{mvNpcs()}catch(err){console.error(err)}return}
  if(inDemon(P.x,P.z)){demonSpawn();return}{const V=volc();if(V&&!volTip&&Math.hypot(P.x-V.x,P.z-V.z)<V.r+2&&P.y>SEA){volTip=true;tip('🌋 화산섬의 몬스터를 처치하면 포탈 게이지가 차요 — 100%가 되면 화산 꼭대기에 「화산 심장부」로 가는 포탈이 열려요',6000)}}if(inMagma()){if(!mobs.some(e=>e.type==='magmalord')&&performance.now()>heartTipT){heartTipT=performance.now()+20000;tip('🌋 용암 지대가 조용해요… 마그마 군주는 화산 꼭대기 포탈로 「화산 심장부」에 들어가야 나타나요',4500)}return}if(inOrc(P.x,P.z)){orcSpawn();return}
  if(inVoid(P.x,P.z)){if((!dragonDown||qWant('dhead')||bossReady('dragon'))&&!mobs.some(e=>e.type==='vdragon'))spawnDragon();for(const e of mobs.slice())if(MT[e.type].hostile&&e.type!=='vdragon')removeMob(e);return}
  {const W=bIsl();if(W)for(const e of mobs.slice())if(MT[e.type].hostile&&!MT[e.type].boss&&!e.siege&&Math.hypot(e.x-W.x,e.z-W.z)<W.r+14){burst(e.x,e.y+1,e.z,[[220,220,220],[180,180,180]],8,2);removeMob(e)}}
