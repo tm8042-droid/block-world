@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v162</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v163</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -4458,9 +4458,15 @@ function drawQuest(L){const npc=qMode==='npc';$('shopT').textContent=npc?'📜 �
   if((mats.wfang||0)>=1&&!tools.includes('sw_venom')){n++;card(em('❗'),'대장장이 · 샌드웜의 독니','✅ 샌드웜의 독니 얻기<br>⬜ 주민 마을 대장간에서 대장장이에게 독니 건네기 (대장간 › 🦷 독아검)<br>🎁 보상: 사막의 독아검',[],true)}
   if((mats.dscale||0)>=1&&!elyKnown){n++;card(em('❗'),'대장장이 · 용비늘','✅ 용비늘 얻기<br>⬜ 주민 마을 대장간에서 대장장이에게 용비늘 건네기 (대장간 › 🪽 겉날개)<br>🎁 보상: 겉날개 제작법',[],true)}
   for(const k of['fish','cook'])if(Q.qc[k].a){n++;const C=QC[k],ok=qcOk(k);card(em(ok?'❗':C.ic),`연속 ${Q.qc[k].i+1}/${C.steps.length} · ${C.t}`,qcHtml(k)+(ok?'<br><b class="qc">✔ 목표 달성 — 마을 장로에게 가져가요</b>':''),[],ok)}
+  if(Q.sp>=1&&Q.sp<=3){n++;const S=shS(),g=mats.qgrass||0,ok=Q.sp===2||Q.sp===3&&g>=SHPG;card(em(ok?'❗':Q.sp===3?'🌿':'🐑'),'어린 목동 · '+(Q.sp===3?'양들의 먹이 구하기':'사라진 양 찾기'),Q.sp===1?`⬜ 초원섬 곳곳의 양을 목장으로 데려오기 <b class="qc">${S.n||0}/${SHQ}</b><br>💡 양에게 말을 걸면 따라와요 (지도 🐑)`:Q.sp===2?'✅ 사라진 양 모두 찾기<br>⬜ 초원섬의 목동 라이어에게 말 걸기':`⬜ 초원섬 나무 아래에서 신선한 풀 모으기 <b class="qc">${Math.min(g,SHPG)}/${SHPG}</b> (지도 🌿)<br>🎁 보상: 깃털 20개`+(ok?'<br><b class="qc">✔ 목표 달성 — 목동 라이어에게 가져가요</b>':''),[],ok)}
+  if(Q.prq===1){n++;const d=prDish();card(em(d?'❗':'👸'),'바다 왕국 공주 · 고향의 맛',`${d?'✅':'⬜'} 바다 왕국 요리 하나 만들기<br>${prList()}<br>⬜ 공주에게 요리 건네기<br>🎁 보상: 코인 100`+(d?'<br><b class="qc">✔ 요리 완성 — 공주에게 가져가요</b>':''),[],!!d)}
+  if(mvReady()&&Q.mv&&(Q.hz||0)<1){n++;card(em('🌀'),'메인 · 멀티버스 탐사','⬜ 장로 뒤 우물 포탈로 멀티버스에 가기<br>⬜ 균열의 원인을 찾기 — 대륙 사람들을 만나 봐요',[],false)}
+  try{n+=clueCard(card,em)}catch(_){}
+  if(Q.tsq===2&&!Q.tsr){n++;card(em('❗'),'시간의 균열 해독문 전달','✅ 고고학자가 시간의 균열 조각 5개를 해독했어요<br>⬜ 주민 마을 장로에게 「균열 해독문」 전하기<br>🎁 보상: 코인 800 · 다이아몬드 3',[],true)}
+  try{if((Q.cq||0)>=1)n+=cqCards(card,em,false)}catch(_){}
   try{n+=questMV(card,em,esc)}catch(err){console.error(err)}
   if(!n){const p=document.createElement('p');p.className='help';p.textContent='지금 진행 중인 퀘스트가 없어요';L.appendChild(p)}
-  const av=[];if(Q.m<4&&Q.ms===0)av.push(`메인 ${Q.m+1}/4 · ${QM[Q.m].t}`);if(Q.oq===0)av.push('별도 · '+QO.t);else if(Q.or===0&&Q.oq>=2)av.push('별도 · '+QR.t);if(Q.s===0&&qsOpen())av.push('별도 · '+QS.t);if(qnOpen()&&!Q.naa&&Q.na<QN.length)av.push('연계 · 나가족 섬멸 '+(Q.na+1)+'/'+QN.length+' · '+QN[Q.na].t);for(const k of['fish','cook'])if(!Q.qc[k].a&&Q.qc[k].i<QC[k].steps.length)av.push('연속 · '+QC[k].t);if(qkOpen()&&Q.kq===0)av.push('별도 · '+QK.t);if(!Q.ala&&Q.al<ALQ.length)av.push('연금술 · '+ALQ[Q.al].t+' (마을의 연금술사에게)');if(!Q.rba&&Q.rb<RB.length)av.push('시작 섬 · 로빈슨 크루소의 부탁 (모닥불 옆 로빈슨에게)');try{av.push(...mvQuestAv())}catch(_){}if(av.length){hd('📮 받을 수 있는 퀘스트');const p=document.createElement('p');p.className='help';p.innerHTML=av.map(esc).join('<br>')+'<br>— 주민 마을 섬의 <b>마을 장로</b>(머리 위 <b style="color:#ffd83a">?</b>)에게 받아요';L.appendChild(p)}
+  const av=[];if(Q.m<4&&Q.ms===0)av.push(`메인 ${Q.m+1}/4 · ${QM[Q.m].t}`);if(Q.oq===0)av.push('별도 · '+QO.t);else if(Q.or===0&&Q.oq>=2)av.push('별도 · '+QR.t);if(Q.s===0&&qsOpen())av.push('별도 · '+QS.t);if(qnOpen()&&!Q.naa&&Q.na<QN.length)av.push('연계 · 나가족 섬멸 '+(Q.na+1)+'/'+QN.length+' · '+QN[Q.na].t);for(const k of['fish','cook'])if(!Q.qc[k].a&&Q.qc[k].i<QC[k].steps.length)av.push('연속 · '+QC[k].t);if(qkOpen()&&Q.kq===0)av.push('별도 · '+QK.t);if(!Q.ala&&Q.al<ALQ.length)av.push('연금술 · '+ALQ[Q.al].t+' (마을의 연금술사에게)');if(!Q.rba&&Q.rb<RB.length)av.push('시작 섬 · 로빈슨 크루소의 부탁 (모닥불 옆 로빈슨에게)');try{av.push(...mvQuestAv())}catch(_){}if(mvReady()&&!Q.mv)av.push('메인 · 멀티버스의 균열 (마을 장로에게)');if(Q.tsr&&!Q.cq)av.push('장로 · 두 세계의 신수 (마을 장로에게)');if(!Q.sp&&seenI.has('plains'))av.push('어린 목동 · 사라진 양 찾기 (초원섬 목동 라이어에게)');if(av.length){hd('📮 받을 수 있는 퀘스트');const p=document.createElement('p');p.className='help';p.innerHTML=av.map(esc).join('<br>')+'<br>— 주민 마을 섬의 <b>마을 장로</b>(머리 위 <b style="color:#ffd83a">?</b>)에게 받아요';L.appendChild(p)}
   if(Q.m>=4&&Q.s>=2){const p=document.createElement('p');p.className='help';p.textContent='👑 모든 퀘스트를 끝냈어요!';L.appendChild(p)}
   const held=['dhead','soul','ostaff','kleg','nkey','trident'].filter(k=>Q.qi[k]>0).map(k=>ITEM[k].n);if(held.length||Q.hasPS){hd('🎒 퀘스트 아이템');const p=document.createElement('p');p.className='help';p.textContent=[...held,...(Q.hasPS?['심연의 섬 포탈석']:[])].join(' · ');L.appendChild(p)}return}
  if(npc){const p=document.createElement('p');p.className='qsay';const cur=Q.m<4?QM[Q.m]:null;p.textContent=mvReady()&&!Q.mv?'“용사여, 자네에게 꼭 들려줄 이야기가 있네… 아래 이야기를 들어 보게.”':cur&&Q.ms===1&&cur.ok()?'“오오, 해냈구먼! 어서 보여 주게.”':cur?'“'+cur.say+' '+whereTxt(cur.where)+'”':Q.s<2?'“'+QS.say+'”':'“자네 덕분에 마을이 평화로워졌네. 고맙네, 영웅이여!”';L.appendChild(p)}
@@ -5155,7 +5161,7 @@ function cqCards(card,em,npc){const c=Q.cq||0;if(!Q.tsr)return 0;
  if(!c){card(em('🐉'),'두 세계의 신수','<i>“해독문에 이런 구절도 있었네 — 「산맥 너머 하늘길은 두 세계의 신수가 함께할 때 열린다.」 우리 세계의 신수 청룡은 마을 앞바다 깊은 곳에 여의주를 숨겨 두었다는 전설이 있지.”</i><br>⬜ 마을 앞바다 깊은 곳에서 「청룡의 여의주」 찾기 (지도 💠)<br>⬜ 멀티버스 가장 높은 봉우리의 봉인 제단에 여의주 바치기<br>⬜ 산맥 너머 「시간의 탑」 꼭대기의 균열의 심장 찾기<br>🎁 보상: 코인 5000 · 다이아몬드 20 · 칭호',npc?[['신수 임무 받기',true,()=>{Q.cq=1;saveDirty=true;tone('triangle',392,587,.3,.05);tip('💠 지도의 💠 표시 — 마을 앞바다 깊은 곳에서 청룡의 여의주를 찾아요 (잠수!)',5200)}]]:go('장로에게 받기'),true);return 1}
  if(c===1){card(em('💠'),'두 세계의 신수 · 청룡의 여의주','⬜ 마을 앞바다 깊은 곳(지도 💠)에서 「청룡의 여의주」 찾기 — 물속으로 잠수해요',[],false);return 1}
  if(c===2){card(em('⛰️'),'두 세계의 신수 · 봉인 제단',`✅ 청룡의 여의주<br>${(Q.rune||0)>=3?'✅':'⬜'} 백호의 가호 (삼한 무영의 「신수의 룬」 임무)<br>⬜ 멀티버스에서 가장 높은 봉우리의 봉인 제단(지도 ⛩️)에 가기`,[],false);return 1}
- if(c===3){card(em('🗼'),'시간의 탑','✅ 하늘길이 열렸어요<br>⬜ 산맥 너머 「시간의 탑」(지도 🗼) 꼭대기에 오르기<br>⚠️ 누군가 먼저 와 있는 것 같아요…',[],false);return 1}
+ if(c===3){card(em('🗼'),'시간의 탑','✅ 하늘길이 열렸어요<br>⬜ 하늘길을 따라 산맥 너머 「시간의 탑」(지도 🗼)으로 가기<br>⬜ 탑을 지키는 자와 결투<br>⚠️ 누군가 먼저 와 있는 것 같아요…',[],false);return 1}
  if(c===4){card(em('🥷'),'핫토리 한조의 이야기','✅ 핫토리 한조와의 결투<br>⬜ 탑 꼭대기에서 무릎 꿇은 한조에게 말을 걸기 (X)',[],true);return 1}
  if(c===6){card(em('🏯'),'화해의 자리','✅ 장로에게 보고 완료<br>⬜ 삼한 탑 1층의 무영에게 가기 — 누군가 기다리고 있어요<br>🎁 칭호 「두 세계의 수호자」',[],true);return 1}
  if(c===5){card(em('❗'),'두 세계의 수호자','✅ 균열의 심장 정화 · 흑룡이 신수로 돌아옴<br>⬜ 주민 마을 장로에게 소식 전하기<br>🎁 보상: 코인 5000 · 다이아몬드 20 · 칭호 「두 세계의 수호자」',npc?[['소식 전하기',true,cqEnd]]:go('장로에게 가져가요'),true);return 1}
@@ -5183,7 +5189,14 @@ function ttTick(dt){const c=Q.cq||0,now=performance.now(),t=now/1000;if(Q.rune==
  if(c<3&&dd<M.R+4.5&&!pDead){const k=(M.R+5)/(dd||1);P.x=M.x+(P.x-M.x)*k;P.z=M.z+(P.z-M.z)*k;P.vx=P.vz=0;if(now>(ttTick.bt||0)){ttTick.bt=now+3000;tip('🔮 보랏빛 시간의 결계가 탑을 감싸고 있어요 — '+(c===2?'봉인 제단(지도 ⛩️)에서 하늘길을 열어야 해요':'아직 들어갈 수 없어요'),3000)}}
  const A=M.alt;if(c===2&&!pDead&&Math.hypot(P.x-A[0],P.z-A[2])<3&&Math.abs(P.y-A[1])<4){if((Q.rune||0)<3){if(now>(ttTick.at||0)){ttTick.at=now+4000;tip('⛩️ 제단이 여의주에 반응하지만… 백호의 가호가 부족해요 — 삼한 무영의 「신수의 룬」 임무를 먼저 마쳐요',4200)}}
   else{Q.cq=3;saveDirty=true;fxFlash(A[0],A[1]+1,A[2],0x9ae6ff,7,.7);fxRing(A[0],A[1]+.1,A[2],0x7fdcff,5,1);fxSparks(A[0],A[1]+1.5,A[2],[0x7fdcff,0xffd27a,0xffffff],60,4,.5,1.4,3,STAR_TX);[392,523,784,1046,1568].forEach((f,i)=>tone('triangle',f,f,.3,.05,i*.12));qCelebrate('하늘길이 열렸어요!');setTimeout(()=>tip('🗼 청룡의 여의주와 백호의 가호가 공명해 하늘길이 열리고 시간의 결계가 사라졌어요! 하늘길을 따라 산맥 너머 「시간의 탑」(지도 🗼)으로 가요',6600),3400)}}
- if(c===3&&!pDead&&dd<M.R&&P.y>=M.top+.5&&!mobs.some(e=>e.type==='hhanzo')){const e=addMob('hhanzo',M.x,M.z-2.5,true);if(e){e.y=M.top+1;e.g.position.y=e.y;e.home={x:M.x,z:M.z,r:3};e.anger=60;tone('sawtooth',196,98,.7,.06);shake=Math.max(shake,.3);tip('🥷 ???: “여기까지 오다니… 신수의 힘은 내가 가져가겠다! 나는 그림자 닌자의 수장, 핫토리 한조!”',5600)}}
+ if(c===3&&!pDead&&!mobs.some(e=>e.type==='hhanzo')&&now>(ttTick.hc||0)){const onG=solidAt(Math.floor(P.x),Math.floor(P.y-.3),Math.floor(P.z));
+  if(dd<M.R+12&&onG){ttTick.hc=now+1500;const Y=Math.floor(P.y+.05),a0=Math.atan2(M.x-P.x,M.z-P.z);let sp=null;
+   for(const r of[3.5,2.5,1.6])for(let k=0;k<8&&!sp;k++){const a=a0+(k%2?1:-1)*Math.ceil(k/2)*.785,X=Math.floor(P.x+Math.sin(a)*r),Z=Math.floor(P.z+Math.cos(a)*r);if(spotOK(X,Y,Z)&&solidAt(X,Y-1,Z))sp=[X,Z]}
+   if(!sp)sp=[Math.floor(P.x),Math.floor(P.z)];
+   const e=addMobAt('hhanzo',sp[0]+.5,Y,sp[1]+.5);if(e){e.mvm=1;e.home={x:sp[0]+.5,z:sp[1]+.5,r:7};e.anger=60;e.yaw=Math.atan2(P.x-e.x,P.z-e.z);e.hurtT=0;
+    fxFlash(e.x,e.y+1,e.z,0x6a2aaa,6,.6);fxRing(e.x,e.y+.1,e.z,0x9a50ff,4,.8);fxSparks(e.x,e.y+1.2,e.z,[0x2a1a3a,0x9a50ff,0x111111],50,3.5,.5,1.2,2,STAR_TX);tone('sawtooth',196,98,.7,.06);tone('square',90,60,.5,.05,.1);shake=Math.max(shake,.45);
+    if(!Q.hzMet){Q.hzMet=1;saveDirty=true;tip('🌑 탑 꼭대기에서 검은 그림자가 바람을 가르며 내려왔어요…',3000);setTimeout(()=>tip('🥷 ???: “여기까지 오다니… 신수의 힘은 내가 가져가겠다! 나는 그림자 닌자의 수장, 핫토리 한조!”',5600),3000)}
+    else tip('🥷 핫토리 한조: “또 왔느냐… 이번엔 봐주지 않겠다!”',3600)}}}
  if(c>=6&&MVT&&Math.hypot(P.x-MVT.x,P.z-MVT.z)<60&&!mobs.some(e=>e.type==='hzv')){const hx=MVT.x+2.5,hz=MVT.z+2.5,hy=wTop(Math.floor(hx),Math.floor(hz),MVT.y+3);const n=addMobAt('hzv',hx,hy,hz);if(n){n.home={x:Math.floor(hx)+.5,z:Math.floor(hz)+.5,r:0};n.yaw=0}}
  if(c>=4&&dd<M.R+6&&!mobs.some(e=>e.type==='hzn')&&Math.abs(P.y-M.top)<8){const n=addMobAt('hzn',M.x+1.5,M.top+1,M.z-2.5);if(n){n.home={x:Math.floor(M.x+1.5)+.5,z:Math.floor(M.z-2.5)+.5,r:0}}}}
 
