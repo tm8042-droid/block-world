@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v151</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v152</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -557,6 +557,8 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
  <button class="mbtn" id="invClose">닫기</button>
 </div>
 <script src="three.min.js"></script>
+<script>(function(){let n=0;function show(m){try{localStorage.setItem('bw_err',m.slice(0,400))}catch(_){}if(n++>2)return;const d=document.createElement('div');d.style.cssText='position:fixed;left:6px;bottom:6px;right:6px;z-index:99999;background:#400c;color:#fff;font:12px monospace;padding:6px 8px;border-radius:8px;white-space:pre-wrap;word-break:break-all';d.textContent='⚠️ 오류: '+m+'  (화면을 캡처해서 보내 주세요 · 누르면 닫혀요)';d.onclick=()=>d.remove();(document.body||document.documentElement).appendChild(d)}
+window.addEventListener('error',e=>{if(!e.message||/Script error/.test(e.message))return;show(e.message+' @'+(e.lineno||'?')+':'+(e.colno||'?')+' v'+((document.querySelector('.wowV')||{}).textContent||''))});window.addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&r.message&&!/play|NotAllowed|Abort|fetch|Network|Load failed|interrupted/i.test(r.message))show('P: '+r.message)})})();</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1121,6 +1123,7 @@ function buildVillage(V,hm){const S=(x,y,z,id)=>{if(x>=0&&z>=0&&x<BW&&z<BD&&y>0&
 /* ================= three setup ================= */
 const cv=$('cv');
 const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:false});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();try{localStorage.setItem('bw_err','webgl context lost')}catch(_){}const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99998;background:#0e1b10ee;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:700 16px "Noto Sans KR",sans-serif;text-align:center;padding:20px';d.innerHTML='⚠️ 휴대폰 그래픽 메모리가 부족해서 화면이 멈췄어요<br><small style="font-weight:400;opacity:.8">저장하고 다시 불러올게요</small>';const bt=document.createElement('button');bt.textContent='다시 불러오기';bt.style.cssText='font:700 16px sans-serif;padding:10px 22px;border-radius:12px;border:0;background:#ffd27a';bt.onclick=()=>{try{save()}catch(_){}location.reload()};d.appendChild(bt);document.body.appendChild(d);try{save()}catch(_){}},false);
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(72,1,.08,500);camera.rotation.order='YXZ';
@@ -4756,7 +4759,7 @@ function stagTick(dt,S,R){if(!nightNow||!inMV(P.x)||pDead||Math.hypot(P.x-S.x,P.
  if(R>0){const cx=s.x-S.x,cz=s.z-S.z,cl=Math.hypot(cx,cz)||1;if(cl<R+1.2){s.x=S.x+cx/cl*(R+1.2);s.z=S.z+cz/cl*(R+1.2)}}
  const gy=svGround(s.x,s.z);s.y+=(gy-s.y)*Math.min(1,dt*8);const g=s.m.g;g.position.set(s.x,s.y,s.z);const fx=s.stun>0||!inL?dx:P.x-s.x,fz=s.stun>0||!inL?dz:P.z-s.z;if(Math.hypot(fx,fz)>.1){const ty=Math.atan2(fx,fz);let d=ty-g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));g.rotation.y+=d*Math.min(1,dt*6)}
  s.m.legs.forEach((L,i)=>{const w=Math.sin(s.ph+(i%2?Math.PI:0)+(i>1?Math.PI/2:0))*.5,tg=s.bl>0&&i<2?-2.1:w;L.rotation.x+=(tg-L.rotation.x)*Math.min(1,dt*10)});s.m.h.rotation.x+=((s.bl>0?.55:0)-s.m.h.rotation.x)*Math.min(1,dt*8)}
-function svTick(dt){svGear();if(Q.sv&&Q.sv.on&&!Q.kid)Q.kid=kidNew(Q.sv);if(Q.sv&&Q.sv.on){const S0=Q.sv;if(!S0.lt){S0.lt=S0.d<SV_DAYS?svLoot(S0):[];if(!S0.dp&&!(Q.kid&&Q.kid.dl)){S0.dp=svSpot(S0,25,55);S0.dg=0}if(svG)svLootBuild()}}
+function svTick(dt){svGear();if(Q.sv&&Q.sv.on&&Q.sv.d>SV_DAYS){Q.sv.d=SV_DAYS;Q.sv.fl=[];Q.sv.fv=[];saveDirty=true}if(Q.sv&&Q.sv.on&&Q.sv.d>=SV_DAYS&&(svTick.c=(svTick.c||0)+dt)>1){svTick.c=0;svCheck()}if(Q.sv&&Q.sv.on&&!Q.kid)Q.kid=kidNew(Q.sv);if(Q.sv&&Q.sv.on){const S0=Q.sv;if(!S0.lt){S0.lt=S0.d<SV_DAYS?svLoot(S0):[];if(!S0.dp&&!(Q.kid&&Q.kid.dl)){S0.dp=svSpot(S0,25,55);S0.dg=0}if(svG)svLootBuild()}}
  const S=Q.sv,hud=$('svHud'),bt=$('svBtn');if(!S||!S.on||!inMV(P.x)){if(svG&&(!S||!S.on))svClear();if(stag&&(!S||!S.on||!inMV(P.x)))stagGone();if(hud)hud.hidden=true;if(bt)bt.hidden=true;return}
  if(!svG)svBuild();if(pDead){svFail();return}
  S.f=Math.max(0,S.f-dt*(nightNow?1.6:1)*100/(DAY_SEC*1.4));if(S.f<=0&&!S.out){S.out=1;tip('🌑 모닥불이 꺼졌어요! 어서 장작을 넣어요',3600);tone('sine',300,120,.5,.05)}else if(S.f>0)S.out=0;
@@ -5273,7 +5276,7 @@ function frame(now){requestAnimationFrame(frame);if(((frame.c=(frame.c||0)+1)&15
  {const on=view>=1&&!paused&&!sleep&&!pDead;av.visible=on;if(on){av.position.set(P.x,P.y+(riding?-.38:0),P.z);av.rotation.set(P.swim?1.35-P.pitch*.9:P.glide?1.15:P.fly?.35:0,(riding?riding.yaw:P.yaw)+Math.PI,0,'YXZ');if(P.swim)av.position.y+=.55;
    for(const k of['armR','armL','legR','legL'])avP[k].rotation.copy(dP[k].rotation);if(riding){avP.legR.rotation.set(-1.45,0,.08);avP.legL.rotation.set(-1.45,0,-.08);const rw=Math.abs(riding.v)>.3?Math.sin(performance.now()/1000*7)*.5:0;avP.armR.rotation.set(-.9+rw,0,.15);avP.armL.rotation.set(-.9-rw,0,-.15)}if(P.sit){avP.legR.rotation.set(-1.5,0,.06);avP.legL.rotation.set(-1.5,0,-.06);avP.armR.rotation.x=Math.min(avP.armR.rotation.x,-.35);avP.armL.rotation.set(-.35,0,0);av.position.y-=.6}if(avItemKey!==hot[sel]){avItemKey=hot[sel];if(avItem){avP.armR.remove(avItem);avItem.traverse(o=>{if(o.geometry&&o.geometry!==dropCube)o.geometry.dispose()})}const it=avItemKey;avItem=new THREE.Group();avItem.position.set(0,-.68,.02);if(it==null){}else if(typeof it==='string'){const cl=cellsOf(it),m=new THREE.Mesh(spriteGeo(cl),spriteMat),k=ITEM[it]&&ITEM[it].kind,tool=it==='rod'||it==='bow'||k==='sword'||k==='pick'||k==='axe'||k==='shovel'||k==='hoe'||(ITEM[it]&&ITEM[it].tier&&k!=='armor'),sc=it==='rod'?.9:tool?.72:.5;let gx=8,gy=8,rz=0,tilt=.25;if(it==='bow'){gx=11;gy=11;rz=Math.PI/4;tilt=0}else if(it==='torch'){let e=cl[0];for(const c of cl)if(c[1]>e[1])e=c;gx=e[0]+.5;gy=e[1]-1.5;tilt=-.35}else if(tool){let e=cl[0];for(const c of cl)if(c[1]-c[0]>e[1]-e[0])e=c;gx=e[0]+2;gy=e[1]-1.5}const sg=new THREE.Group();sg.rotation.set(tilt,-Math.PI/2,0);const rg=new THREE.Group();rg.rotation.z=rz;sg.add(rg);m.scale.setScalar(sc);m.position.set(-(gx-8)/16*sc,-(7-gy)/16*sc,0);rg.add(m);avItem.add(sg)}else{const m=new THREE.Mesh(cubeGeo(it),handBlockMat);m.scale.setScalar(.3);m.position.set(0,-.08,.1);m.rotation.set(0,.6,0);avItem.add(m)}avP.armR.add(avItem);if(avL){avP.armL.remove(avL);avL=null}if(typeof it==='string'&&ITEM[it]&&ITEM[it].twin){avL=avItem.clone();avP.armL.add(avL)}}avP.head.rotation.set(-P.pitch*.7,0,0);const hf=dHurt>0?.55:0;avMats.forEach(m=>m.emissive.setRGB(hf,0,0))}}
  renderer.clear();renderer.render(scene,camera);
- if(!paused&&!pDead){drawDoll(dt,L);const it=hot[sel];if(it!==heldKey)setHeld();{const lk=svLkW(it);if(itemMesh)itemMesh.visible=!lk;if(dollItem)dollItem.visible=!lk;if(dollL)dollL.visible=!lk;if(avItem)avItem.visible=!lk;if(avL)avL.visible=!lk}equipT=Math.min(1,equipT+dt*5);if(swingT<1)swingT=Math.min(1,swingT+dt/.3);
+ if(!paused&&!pDead){drawDoll(dt,L);const it=hot[sel];if(it!==heldKey)setHeld();try{const lk=svLkW(it);if(itemMesh)itemMesh.visible=!lk;if(dollItem)dollItem.visible=!lk;if(dollL)dollL.visible=!lk;if(avItem)avItem.visible=!lk;if(avL)avL.visible=!lk}catch(_){}equipT=Math.min(1,equipT+dt*5);if(swingT<1)swingT=Math.min(1,swingT+dt/.3);
   const sp=Math.hypot(P.vx,P.vz);if(P.ground&&!P.fly)bob+=sp*dt*2.2;const s=swingT,a1=Math.sin(Math.sqrt(s)*Math.PI),a2=Math.sin(s*Math.PI),a3=Math.sin(s*s*Math.PI);
   handRoot.position.set(.46-a1*.32+Math.sin(bob)*.012*Math.min(1,sp),-.4+Math.sin(Math.sqrt(s)*Math.PI*2)*.12-Math.abs(Math.cos(bob))*.02*Math.min(1,sp)-(1-equipT)*.45,-.62-a2*.18);
   handRoot.rotation.set(-a3*1.1,a1*.55,-a1*.2);
