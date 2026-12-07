@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v169</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v172</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -1820,7 +1820,7 @@ let custOpen=false;
  $('mCust').onclick=e=>{e.stopPropagation();ni.value=CUST.name||'';mark();$('menu').hidden=true;$('custUI').hidden=false;custOpen=true};
  $('custDone').onclick=e=>{e.stopPropagation();ni.blur();$('custUI').hidden=true;custOpen=false;$('menu').hidden=false;if(CUST.name)tip(CUST.name+', 반가워요!')};
  const vb=$('mView'),vlab=()=>{vb.textContent='시점: '+(view===2?'3인칭 확장':view===1?'3인칭':fpWide?'1인칭 확장':'1인칭');vb.classList.toggle('green',view>=1||!!fpWide)};vlab();
- window.toggleView=()=>{if(view===0&&!fpWide)fpWide=1;else if(view===0){fpWide=0;view=1}else view=(view+1)%3;try{localStorage.setItem('bw_view',view);localStorage.setItem('bw_fpw',fpWide)}catch(_){}vlab();tip(view===2?'3인칭 확장 시점 — 더 넓게 보여요':view?'3인칭 시점':fpWide?'1인칭 확장 시점 — 시야가 2배로 넓어져요':'1인칭 시점')};
+ window.toggleView=()=>{if(view===0&&!fpWide)fpWide=1;else if(view===0){fpWide=0;view=1}else view=(view+1)%3;try{localStorage.setItem('bw_view',view);localStorage.setItem('bw_fpw',fpWide)}catch(_){}vlab();tip(view===2?'3인칭 확장 시점 — 더 넓게 보여요':view?'3인칭 시점':fpWide?'1인칭 확장 시점 — 화면 왜곡 없이 시야가 넓어져요':'1인칭 시점')};
  vb.onclick=e=>{e.stopPropagation();toggleView()}}
 const isTouch=()=>document.body.classList.contains('touch');
 function setHelp(){$('helpTxt').innerHTML=isTouch()?'<b>왼쪽 조이스틱</b> 이동 · <b>오른쪽 화면 끌기</b> 둘러보기 · <b>부수기/놓기</b> 버튼으로 블록 짓기<br><b>날기</b>로 하늘을 날고, <b>가방</b>에서 블록을 골라요 · TNT를 부수면 불이 붙어요!<br><b>지도</b>로 섬 위치를 보고, 제작대에서 판자 5개로 <b>배</b>를 만들어 다른 섬으로 가요<br>밤에는 몬스터가 나와요 — <b>부수기</b>로 공격! · <b>제작</b>에서 칼과 곡괭이를 만들어요 (부수기는 꾹 누르기)<br>주민 마을 옆 <b>창작 섬</b>은 크리에이티브 섬 — 몬스터 없이 마음껏 짓고, 이름도 지어요':'<b>클릭</b>해서 시작 · <b>WASD</b> 이동 · <b>스페이스</b> 점프 · <b>마우스</b> 둘러보기<br><b>왼쪽 클릭</b> 부수기 · <b>오른쪽 클릭</b> 놓기 · <b>1~9 / 휠</b> 블록 고르기 · <b>E</b> 가방 · <b>F</b> 날기 · TNT를 부수면 불이 붙어요!<br><b>지도</b>로 섬 위치를 보고, 판자 5개로 <b>배</b>를 만들어 다른 섬으로 가요(내릴 때 Shift)<br>밤에는 몬스터가 나와요 — <b>왼쪽 클릭</b>으로 공격! · <b>C</b> 제작 · 블록은 왼쪽 버튼을 꾹 눌러 캐요<br>주민 마을 옆 <b>창작 섬</b>은 크리에이티브 섬 — 몬스터 없이 마음껏 짓고, 이름도 지어요'}
@@ -4675,8 +4675,8 @@ function drawHanzo(L){$('shopT').textContent='🏯 마을 수장 무영';$('shop
   npcCard(L,emC(on?'⛺':'🔥'),'무영의 시험 · 숲속 지대 정찰',pr+goal,[[on?'정찰 중…':Q.hzf?'모닥불 챙기기':'모닥불 다시 받기',!on,hzGive]],!on&&!Q.hzf);return}
  if(h===3){say('…살아 돌아왔구나. 사흘 밤 동안 모닥불을 지키고, 그림자 사슴까지 버텨내다니. 네 눈빛에 거짓은 없다. 의심해서 미안하다.');npcCard(L,emC('📜'),'정찰 임무 완료 · 보고하기',`✅ ${SV_DAYS}일 생존 · ✅ 매일 정찰 지점 조사<br>🎁 보상: 무영의 신임 · 코인 1000 · 다이아몬드 5 · 대장장이 모팔모 이용`,[['보고하기',true,hzReport]],true);return}
  const got=Q.tsh||[],n=got.length;
- if((Q.rune||0)<3&&!Q.hzs)say('이제 너는 우리 마을의 동료다. 하지만 쉴 틈이 없구나… 요즘 마을에 수상한 기척이 느껴진다.');else say(Q.tsq===2?'균열의 조각을 모두 모아 해독까지 했다고? 대단하구나, 동료여. 균열의 심장… 그곳엔 나도 가 본 적이 없다. 부디 조심해라.':Q.hzs?'균열의 조각은 시간이 뒤틀린 곳에 떨어진다. 지도에 ✨ 로 표시해 두었으니 찾아가 보아라.':'이제 너는 우리 마을의 동료다. 무엇이 궁금하냐? …균열의 조각 말이냐? 좋다, 내가 아는 것을 모두 알려 주마.');
- if((Q.rune||0)<3&&!Q.hzs){}else if(!Q.hzs){npcCard(L,emC('⏳'),'균열의 조각에 대해 묻기','백호상의 가호가 깨어나자 하늘의 빛 조각들이 반응했어요 — 무영은 균열이 생긴 날 떨어진 그 조각들을 보았다고 해요',[['물어보기',true,()=>{Q.hzs=1;saveDirty=true;tone('triangle',523,1046,.3,.05);tip('🗺️ 무영이 균열의 조각 위치를 알려 줬어요! 지도에 ✨ 로 표시돼요',4200);drawShop()}]],true)}
+ if(Q.tsr){}else if((Q.rune||0)<3&&!Q.hzs)say('이제 너는 우리 마을의 동료다. 하지만 쉴 틈이 없구나… 요즘 마을에 수상한 기척이 느껴진다.');else say(Q.tsq===2?'균열의 조각을 모두 모아 해독까지 했다고? 대단하구나, 동료여. 균열의 심장… 그곳엔 나도 가 본 적이 없다. 부디 조심해라.':Q.hzs?'균열의 조각은 시간이 뒤틀린 곳에 떨어진다. 지도에 ✨ 로 표시해 두었으니 찾아가 보아라.':'이제 너는 우리 마을의 동료다. 무엇이 궁금하냐? …균열의 조각 말이냐? 좋다, 내가 아는 것을 모두 알려 주마.');
+ if(Q.tsr||(Q.rune||0)<3&&!Q.hzs){}else if(!Q.hzs){npcCard(L,emC('⏳'),'균열의 조각에 대해 묻기','백호상의 가호가 깨어나자 하늘의 빛 조각들이 반응했어요 — 무영은 균열이 생긴 날 떨어진 그 조각들을 보았다고 해요',[['물어보기',true,()=>{Q.hzs=1;saveDirty=true;tone('triangle',523,1046,.3,.05);tip('🗺️ 무영이 균열의 조각 위치를 알려 줬어요! 지도에 ✨ 로 표시돼요',4200);drawShop()}]],true)}
  else{const lst=MVS.map(S2=>`${got.includes(S2.i)?'✅':'✨'} ${mvShH(S2)}<br>&nbsp;&nbsp;&nbsp;→ 마을에서 <b>${hzDir(S2.x,S2.z)}쪽</b> 약 ${Math.round(Math.hypot(S2.x-MVT.x,S2.z-MVT.z))}칸`).join('<br>');
   npcCard(L,emC('⏳'),`균열의 조각 ${Math.min(n,5)}/5 · 무영의 정보`,lst+'<br>💡 조각은 시간을 거꾸로 돌리는 힘이 있어 함부로 만지면 안 된다 — 다섯 개를 모으면 마을 도서관의 고고학자에게 보여라',[],false)}
  if(h>=4)jmQuests(L,say);
@@ -5042,7 +5042,7 @@ Object.assign(ITEM,{stpot:{kind:'orb',n:'은신 물약'},sdoc:{kind:'qitem',n:'�
 /* ----- 무영 임무 카드 ----- */
 function jmQuests(L,say){if(Q.e3&&Q.e3.st>=7&&e3MyDialog(L,say))return;const A=Q.spq||0,I=Q.inf||0;if((Q.cq||0)>=6){if(Q.cq===6){say('왔구나, 용사여! 시간의 탑에서의 일은 평생 잊지 못할 거다. 한조가 약속대로 삼한까지 찾아와 백성들 앞에서 머리를 숙였다.');say('어둠에 마음을 빼앗겼어도 한조는 끝까지 흑룡을 구하려 했을 뿐이었지. 나도 오래 묵은 미움을 내려놓았다. 오늘 백호상 앞에서 다시 맹세하마 — 삼한과 그림자 마을은 다시 이웃이다. 증인이 되어 주겠나?');
   npcCard(L,emC('🤝'),'화해의 증인','✅ 균열의 심장 정화 · 장로에게 보고<br>⬜ 무영과 핫토리 한조의 화해를 지켜보기<br>🎁 코인 2000 · 칭호 「두 세계의 수호자」',[['화해를 지켜보기',true,()=>{Q.cq=7;mats.coin=(mats.coin||0)+2000;Q.done=Q.done||[];Q.done.push({t:'무영 · 두 세계의 수호자',rw:'코인 2000 · 칭호 「두 세계의 수호자」'});saveDirty=true;coinSfx();buildBar();try{unlockAch('twin')}catch(_){}fxSparks(P.x,P.y+1.4,P.z,[0x7fdcff,0xffd27a,0xd8a0ff,0xffffff],70,4.5,.5,1.4,3,STAR_TX);[523,659,784,1046,1318,1568,2093].forEach((f,i)=>tone('triangle',f,f,.3,.05,i*.1));qCelebrate('두 세계의 수호자! 삼한과 그림자 마을이 화해했어요');setTimeout(()=>tip('🥷 한조: “고맙다, 용사여. 너는 두 세계 모두의 은인이다.” 🏯 무영: “언제든 삼한에 들러라. 이곳은 이제 너의 고향이기도 하다.”',8000),3600);setTimeout(()=>{tip('🥷 한조: “이제 나는 그림자 마을로 돌아가 백성들을 돌보겠다. 흩어졌던 마을 사람들도 하나둘 돌아오고 있다더군. 언젠가 꼭 들러 다오, 용사여.”',7000);setTimeout(()=>{const h=mobs.find(e=>e.type==='hzv');if(h){bdSmoke(h.x,h.y,h.z);removeMob(h)}tip('🌫️ 한조가 그림자 바람과 함께 사라졌어요… 그림자 닌자 마을에 주민들이 돌아왔어요! (지도 🐉)',6000)},7200)},12400)}]],true);return}
-  say('삼한과 그림자 마을이 다시 이웃이 되었다. 가끔 한조가 찾아와 백호상 앞에서 흑룡… 아니, 신룡의 안부를 전하고 간단다. 모두 네 덕분이다, 두 세계의 수호자여.');return}
+  say(e3MySay());return}
  if(!A){say('그리고… 요즘 마을에 이상한 기척이 느껴진다. 그림자 닌자의 수장 핫토리 한조가 보낸 첩자가 은신술로 숨어든 게 틀림없다. 놈은 우리 마을의 수호신, 신수 백호상을 노리는 것 같구나. 백호상 주변을 샅샅이 뒤져라!');
   npcCard(L,emC('🥷'),'무영의 임무 · 숨어든 첩자 색출','⬜ 삼한 마을 안에 은신한 그림자 닌자 첩자를 찾아 처치하기<br>🐯 힌트: 첩자는 광장의 신수 백호상을 노리는 것 같아요 — 백호상 주변을 샅샅이 뒤져요<br>👂 가까워질수록 기척이 느껴져요 · 3칸 이내면 흐릿하게 보여요<br>⚔️ 타격하면 은신이 풀리고 싸울 수 있어요<br>🎁 보상: 코인 500 · 다음 임무',[['찾아내겠습니다!',true,()=>{Q.spq=1;saveDirty=true;tone('triangle',392,587,.3,.05);tip('🥷 첩자는 신수 백호상을 노리는 것 같아요! 백호상 주변을 샅샅이 뒤져요 — 가까워지면 기척이 느껴져요',5600)}]],true);return}
  if(A===1){say('놈은 백호상을 노리고 있을 것이다. 백호상 주변을 천천히, 샅샅이 뒤져 보아라. 기척이 짙어지는 쪽에 놈이 있다.');npcCard(L,emC('🥷'),'첩자 색출 중…','🐯 힌트: 광장의 신수 백호상 주변을 샅샅이 뒤져요<br>👂 가까워질수록 기척 문구가 떠요 · 3칸 이내면 흐릿하게 보여요',[],false);return}
@@ -5478,6 +5478,17 @@ function e3HzDialog(L,say){const S=E3(),re=()=>{if(shopOpen)drawShop()};
  if(S.st===5){say('주작의 깃털…! 이로써 청룡, 백호, 신룡, 주작 — 사신의 인장이 모두 모였다.');npcCard(L,emC('✨'),'6장 · 얼어붙은 시간','✅ 사신의 인장 모으기<br>⬜ 북해의 빙산(지도 🐢)에서 무면을 막고 현무 깨우기',[['북해의 빙산으로!',true,()=>{S.st=6;delete Q.qi.jfea;remHot('jfea');saveDirty=true;closeShop();tip('🏯 무영 · 🥷 한조: “빙산에서 만나자, 용사여!” — 얼음 해안에서 얼어붙은 바닷길을 따라 빙산(지도 🐢)으로 가요',6000)}]],true);return}
  if(S.st===6){say('빙산으로 가라. 우리도 곧 그곳에 있을 것이다.');npcCard(L,emC('🐢'),'6장 · 얼어붙은 시간','⬜ 북해의 빙산(지도 🐢)에서 무면과 결전',[],false);return}
  say('현무님이 깨어나셨다… 네가 아니었다면 두 세계의 시간은 영원히 멈췄을 것이다.');say(S.st>=8?'삼한의 축제는 정말 즐거웠다. 코가네가 아직도 그 얘기만 한다니까.':'오늘 밤 삼한에서 축제가 열린다. 어서 가 보아라!')}
+function e3MySay(){const S=Q.e3||{},st=S.st||0,E=Q.e2||{};
+ if(st===1)return'북쪽 해안으로 간 정찰대 소식은 들었다. 한조가 걱정이 많더구나… 얼음에 갇힌 정찰병은 횃불로 녹일 수 있을 게다. 나도 곧 뒤따라가마.';
+ if(st===2)return'정찰병들을 구했다고? 잘했다. 하지만 그 얼음 동굴 깊은 곳… 가면 쓴 자의 기척이 느껴진다. 조심해라.';
+ if(st===3)return'금 간 가면에 모래시계라… 그자가 흑룡님을 뒤틀었던 진짜 원흉이로군. 그림자 마을 하늘에 신룡님이 와 계신다더구나. 한조에게 가 보아라.';
+ if(st===4)return'남쪽 화산섬의 봉화를 밝혀야 한다지? 주작님은 맑은 불꽃을 지닌 자에게만 모습을 보이신다. 너라면 할 수 있다.';
+ if(st===5)return'주작의 깃털까지…! 이제 사신의 인장이 모두 모였구나. 한조에게 가서 다음 일을 의논해라.';
+ if(st===6)return'북해의 빙산에서 만나자, 용사여. 이번엔 나와 한조가 처음부터 네 곁에서 싸우겠다.';
+ if(E.tr>=1&&E.tr<6)return'한조의 닌자 시험을 치르고 있다고? 하하, 그 녀석 시험은 예전부터 깐깐했지. 분신의 시험에선 발밑을 잘 보아라.';
+ if((Q.cq||0)>=7&&!E.hv)return'한조가 그림자 마을로 돌아간 뒤로 흩어졌던 사람들이 하나둘 돌아오고 있다더구나. 한번 들러 보아라 — 한조도 너를 기다리고 있을 게다.';
+ if(E.hv&&!(E.t===2&&E.k===2&&E.o===2))return'그림자 마을 사람들의 부탁을 들어주고 있다지? 텟사이의 대장간 불이 다시 켜지면 삼한까지 망치 소리가 들릴 게다.';
+ return'삼한과 그림자 마을이 다시 이웃이 되었다. 가끔 한조가 찾아와 백호상 앞에서 신룡님의 안부를 전하고 간단다. 모두 네 덕분이다, 두 세계의 수호자여.'}
 function e3MyDialog(L,say){const S=E3();if(S.st===7){say('왔구나, 사신의 벗이여! 보아라 — 삼한과 그림자 마을 사람들이 한자리에 모였다.');say('청룡과 신룡이 나란히 하늘을 날고, 백호상 앞에서는 코가네가 삼한 아이들에게 수리검을 가르치고 있구나. 이 모든 게 네 덕분이다.');npcCard(L,emC('🎆'),'에필로그 · 네 신수의 축제','✅ 현무를 깨우고 무면을 정화하기<br>⬜ 두 마을의 축제를 함께 즐기기<br>🎁 칭호 「사신의 벗」 · 코인 5000',[['축제를 즐기기',true,()=>{S.st=8;mats.coin=(mats.coin||0)+5000;Q.done=Q.done||[];Q.done.push({t:'무영 · 네 신수의 축제',rw:'코인 5000 · 칭호 「사신의 벗」'});saveDirty=true;coinSfx();buildBar();try{unlockAch('four')}catch(_){}for(let i=0;i<8;i++)setTimeout(()=>e3Firework(),i*450);qCelebrate('사신의 벗! 2부 「그림자의 맹세와 얼어붙은 북해」 완결');setTimeout(()=>tip('🥷 한조: “용사여, 그림자 마을의 문은 언제나 너에게 열려 있다.” 🏯 무영: “삼한의 문도 마찬가지다.” — ✨ 시간의 정령이 어깨 위에서 작게 반짝였어요',7600),3600);if(shopOpen)drawShop()}]],true);return true}
  say('축제의 밤은 끝나지 않았다. 하늘의 불꽃을 보아라, 사신의 벗이여!');return true}
 ACH.four={t:'사신의 벗',d:'네 신수를 모두 깨우고 시계술사 무면을 정화했다',ic:'🐢'};
@@ -5495,6 +5506,21 @@ function e3Tick(dt){if(!MVE3||!inMV(P.x)){if(E3T.boss)e3Clear();return}const S=E
 function e3Map(x){const S=E3(),M=MVE3;if(!M||!S.st)return;x.font='26px sans-serif';if(S.st===1)x.fillText('❄️',M.nc.x,M.nc.z);if(S.st===2)x.fillText('🧊',M.cave.x,M.cave.z);if(S.st===4)x.fillText('🌋',M.vo.x,M.vo.z);if(S.st===6)x.fillText('🐢',M.ib.x,M.ib.z)}
 function e3Cards(card,em){const S=E3();if(!S.st||S.st>=8)return 0;const st=S.st,T={1:['🧊','3장 · 사라진 정찰대',`⬜ 북쪽 얼음 해안(지도 ❄️)에서 정찰병 구출 <b class="qc">${S.sc.filter(Boolean).length}/3</b><br>💡 횃불을 들고 얼음 속 정찰병에게 말을 걸어요`],2:['🧊','4장 · 얼음 미궁','⬜ 얼음 동굴(지도 🧊) 미궁의 가장 깊은 곳으로 가기<br>⚠️ 서리 골렘'],3:['❗','5장 · 사신의 인장','⬜ 그림자 마을의 한조에게 돌아가 신룡의 이야기 듣기'],4:['🌋','5장 · 주작의 깃털',`⬜ 남쪽 화산섬(지도 🌋) 봉화 밝히기 <b class="qc">${S.br.filter(Boolean).length}/5</b><br>⚠️ 불꽃 정령`],5:['❗','6장 · 사신의 인장 완성','✅ 주작의 깃털<br>⬜ 그림자 마을의 한조에게 가기'],6:['🐢','6장 · 얼어붙은 시간','⬜ 얼어붙은 바닷길을 따라 북해의 빙산(지도 🐢)으로<br>⬜ 시계술사 무면을 막고 현무 깨우기'],7:['🎆','에필로그 · 네 신수의 축제','⬜ 삼한 마을의 무영에게 가기 — 두 마을의 축제가 열렸어요']}[st];if(!T)return 0;card(em(T[0]),T[1],T[2],[],T[0]==='❗'||st===7);return 1}
 
+
+/* ===== v172: 1인칭 확장 시점 — 파니니 투영(왜곡 없는 넓은 시야) ===== */
+const WPN={rt:null,w:0,h:0};
+function wideInit(){WPN.scene=new THREE.Scene();WPN.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);WPN.mat=new THREE.ShaderMaterial({uniforms:{tex:{value:null},xm:{value:1},ym:{value:1},tH:{value:1},tV:{value:1},sw:{value:0}},depthTest:false,depthWrite:false,
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:'uniform sampler2D tex;uniform float xm,ym,tH,tV,sw;varying vec2 vUv;void main(){vec2 u=vUv*2.-1.;if(sw>.5)u=u.yx;vec2 p=u*vec2(xm,ym);float th=2.*atan(p.x*.5);float S=2./(1.+cos(th));vec3 d=vec3(sin(th),p.y/S,cos(th));vec2 q=vec2(d.x/d.z/tH,d.y/d.z/tV);if(sw>.5)q=q.yx;if(abs(q.x)>1.||abs(q.y)>1.){gl_FragColor=vec4(0.,0.,0.,1.);return;}gl_FragColor=texture2D(tex,q*.5+.5);}'});
+ WPN.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),WPN.mat));WPN.ok=1}
+function wideRender(){if(!(view===0&&fpWide)){renderer.clear();renderer.render(scene,camera);return}if(!WPN.ok)wideInit();
+ const pr=renderer.getPixelRatio(),w=Math.max(2,Math.floor(innerWidth*pr)),h=Math.max(2,Math.floor(innerHeight*pr)),A=innerWidth/innerHeight,sw=A<1,L=sw?1/A:A;
+ if(!WPN.rt||WPN.w!==w||WPN.h!==h){if(WPN.rt)WPN.rt.dispose();WPN.rt=new THREE.WebGLRenderTarget(Math.floor(w*1.4),Math.floor(h*1.4),{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:true});WPN.w=w;WPN.h=h}
+ const extra=(camera.fov-72)*Math.PI/180,H=Math.min(1.32,1.2+extra*.4),xm=2*Math.tan(H/2),ym=xm/L,Se=2/(1+Math.cos(H)),tH=Math.tan(H)*1.01,tV=Math.max(ym,(ym/Se)/Math.cos(H))*1.01;
+ const f0=camera.fov,a0=camera.aspect;if(sw){camera.fov=2*Math.atan(tH)*180/Math.PI;camera.aspect=tV/tH}else{camera.fov=2*Math.atan(tV)*180/Math.PI;camera.aspect=tH/tV}camera.updateProjectionMatrix();
+ renderer.setRenderTarget(WPN.rt);renderer.clear();renderer.render(scene,camera);renderer.setRenderTarget(null);
+ camera.fov=f0;camera.aspect=a0;camera.updateProjectionMatrix();
+ const U=WPN.mat.uniforms;U.tex.value=WPN.rt.texture;U.xm.value=xm;U.ym.value=ym;U.tH.value=tH;U.tV.value=tV;U.sw.value=sw?1:0;renderer.clear();renderer.render(WPN.scene,WPN.cam)}
 /* ===== v164: 시간의 탑 결전 — 흑룡 · 정신지배 한조 · 무영의 백호 가호 ===== */
 var BDE={st:0},BDP=[];const BDV=new THREE.Vector3();
 MT.bdrg={hp:1600,w:1.4,h:1.8,speed:0,sight:80,hostile:1,boss:1,bn:'🐉 시간을 삼킨 흑룡',bc:'linear-gradient(90deg,#120818,#8a2aff)',kill:'흑룡에게 당했어요',build(e){bdDragonBuild(e)}};
@@ -5838,7 +5864,7 @@ function frame(now){requestAnimationFrame(frame);if(((frame.c=(frame.c||0)+1)&15
  else{const sp0=Math.hypot(P.vx,P.vz),gb=P.ground&&!P.fly&&!riding?Math.min(1,sp0/4):0;camera.position.set(P.x,P.y+(riding?.95:P.sit?EYE-.6:EYE)+Math.abs(Math.sin(bob))*.05*gb-.025*gb-landDip+(P.stepO||0),P.z);camera.rotation.set(P.pitch,P.yaw,Math.sin(bob)*.006*gb);landDip=Math.max(0,landDip-dt*1.2);if(P.stepO)P.stepO=Math.min(0,P.stepO+dt*7);aimO.position.copy(camera.position);aimO.rotation.set(P.pitch,P.yaw,0);
   if(view>=1){const d=new THREE.Vector3(0,0,-1).applyEuler(aimO.rotation),e=camera.position.clone();const XV=view===2,mD=(petList().length?6.6:4.2)*(XV?1.5:1),hk=XV?.12:.08;let dist=mD;for(let t=.3;t<=mD;t+=.1){const q=e.clone().addScaledVector(d,-t);q.y+=t*hk;if(solidAt(Math.floor(q.x),Math.floor(q.y),Math.floor(q.z))){dist=Math.max(.4,t-.35);break}}camD=dist<camD?dist:camD+(dist-camD)*.06;camera.position.addScaledVector(d,-camD);camera.position.y+=camD*hk;camera.rotation.set(P.pitch,P.yaw,0)}
   if(gb>.3&&!paused){stepAcc+=sp0*dt;if(stepAcc>1.7){stepAcc=0;const sid=get(Math.floor(P.x),Math.floor(P.y-.2),Math.floor(P.z));if(sid)sfx('step',sid)}}}
- {camFovB+=((view===2?78:view===0&&fpWide?111:72)-camFovB)*Math.min(1,dt*6);const fv=camFovB+fovKick+(P.glide?6:0);if(Math.abs(camera.fov-fv)>.05){camera.fov+=(fv-camera.fov)*Math.min(1,dt*14);camera.updateProjectionMatrix()}fovKick=Math.max(0,fovKick-dt*22)}
+ {camFovB+=((view===2?78:72)-camFovB)*Math.min(1,dt*6);const fv=camFovB+fovKick+(P.glide?6:0);if(Math.abs(camera.fov-fv)>.05){camera.fov+=(fv-camera.fov)*Math.min(1,dt*14);camera.updateProjectionMatrix()}fovKick=Math.max(0,fovKick-dt*22)}
  if(shake>0){camera.position.x+=(Math.random()-.5)*shake;camera.position.y+=(Math.random()-.5)*shake;shake=Math.max(0,shake-dt*1.4)}
  stepWeather(dt,L);
  const cp=camera.position,sd=new THREE.Vector3(Math.cos(a),Math.sin(a),.25).normalize();
@@ -5848,7 +5874,7 @@ function frame(now){requestAnimationFrame(frame);if(((frame.c=(frame.c||0)+1)&15
  {const tb=h?get(h.x,h.y,h.z):0,cm=!paused&&mobAt(h),hi=hot[sel],hp_=typeof hi==='string'&&ITEM[hi]&&ITEM[hi].kind==='pet'?ITEM[hi].pid:null,lb=hi==='hzfire'?'설치':hi==='hstone'?'귀환':hi==='pstone'?'이동':cm&&MT[cm.type].stat?(cm.type==='runetower'?'룬 타워':'타워'):isBall(hi)?'던지기':typeof hi==='string'&&ITEM[hi]&&ITEM[hi].kind==='tower'?'설치':cm&&cm.pet&&(hp_==null||hp_===cm.pid)?'넣기':hp_!=null?(petList().some(q=>q.pid===hp_)?'소환중':petList().length?'교체':'소환'):riding?'내리기':!paused&&boatAt()?'타기':tb===BED?'자기':heldFood()&&!(tb===FURNACE&&RAWMEAT.has(heldFood()))?'먹기':tb===FURNACE&&heldFood()?'요리':tb===TABLE?'제작':heldFood()?'먹기':hot[sel]==='boat'?'띄우기':'놓기';if(lb!==plLabel){plLabel=lb;$('bPl').textContent=lb}}
  {const on=view>=1&&!paused&&!sleep&&!pDead;av.visible=on;if(on){av.position.set(P.x,P.y+(riding?-.38:0),P.z);av.rotation.set(P.swim?1.35-P.pitch*.9:P.glide?1.15:P.fly?.35:0,(riding?riding.yaw:P.yaw)+Math.PI,0,'YXZ');if(P.swim)av.position.y+=.55;
    for(const k of['armR','armL','legR','legL'])avP[k].rotation.copy(dP[k].rotation);if(riding){avP.legR.rotation.set(-1.45,0,.08);avP.legL.rotation.set(-1.45,0,-.08);const rw=Math.abs(riding.v)>.3?Math.sin(performance.now()/1000*7)*.5:0;avP.armR.rotation.set(-.9+rw,0,.15);avP.armL.rotation.set(-.9-rw,0,-.15)}if(P.sit){avP.legR.rotation.set(-1.5,0,.06);avP.legL.rotation.set(-1.5,0,-.06);avP.armR.rotation.x=Math.min(avP.armR.rotation.x,-.35);avP.armL.rotation.set(-.35,0,0);av.position.y-=.6}if(avItemKey!==hot[sel]){avItemKey=hot[sel];if(avItem){avP.armR.remove(avItem);avItem.traverse(o=>{if(o.geometry&&o.geometry!==dropCube)o.geometry.dispose()})}const it=avItemKey;avItem=new THREE.Group();avItem.position.set(0,-.68,.02);if(it==null){}else if(typeof it==='string'){const cl=cellsOf(it),m=new THREE.Mesh(spriteGeo(cl),spriteMat),k=ITEM[it]&&ITEM[it].kind,tool=it==='rod'||it==='bow'||k==='sword'||k==='pick'||k==='axe'||k==='shovel'||k==='hoe'||(ITEM[it]&&ITEM[it].tier&&k!=='armor'),sc=it==='rod'?.9:tool?.72:.5;let gx=8,gy=8,rz=0,tilt=.25;if(it==='bow'){gx=11;gy=11;rz=Math.PI/4;tilt=0}else if(it==='torch'){let e=cl[0];for(const c of cl)if(c[1]>e[1])e=c;gx=e[0]+.5;gy=e[1]-1.5;tilt=-.35}else if(tool){let e=cl[0];for(const c of cl)if(c[1]-c[0]>e[1]-e[0])e=c;gx=e[0]+2;gy=e[1]-1.5}const sg=new THREE.Group();sg.rotation.set(tilt,-Math.PI/2,0);const rg=new THREE.Group();rg.rotation.z=rz;sg.add(rg);m.scale.setScalar(sc);m.position.set(-(gx-8)/16*sc,-(7-gy)/16*sc,0);rg.add(m);avItem.add(sg)}else{const m=new THREE.Mesh(cubeGeo(it),handBlockMat);m.scale.setScalar(.3);m.position.set(0,-.08,.1);m.rotation.set(0,.6,0);avItem.add(m)}avP.armR.add(avItem);if(avL){avP.armL.remove(avL);avL=null}if(typeof it==='string'&&ITEM[it]&&ITEM[it].twin){avL=avItem.clone();avP.armL.add(avL)}}avP.head.rotation.set(-P.pitch*.7,0,0);const hf=dHurt>0?.55:0;avMats.forEach(m=>m.emissive.setRGB(hf,0,0))}}
- renderer.clear();renderer.render(scene,camera);
+ wideRender();
  if(!paused&&!pDead){drawDoll(dt,L);const it=hot[sel];if(it!==heldKey)setHeld();try{const lk=svLkW(it);if(itemMesh)itemMesh.visible=!lk;if(dollItem)dollItem.visible=!lk;if(dollL)dollL.visible=!lk;if(avItem)avItem.visible=!lk;if(avL)avL.visible=!lk}catch(_){}equipT=Math.min(1,equipT+dt*5);if(swingT<1)swingT=Math.min(1,swingT+dt/.3);
   const sp=Math.hypot(P.vx,P.vz);if(P.ground&&!P.fly)bob+=sp*dt*2.2;const s=swingT,a1=Math.sin(Math.sqrt(s)*Math.PI),a2=Math.sin(s*Math.PI),a3=Math.sin(s*s*Math.PI);
   handRoot.position.set(.46-a1*.32+Math.sin(bob)*.012*Math.min(1,sp),-.4+Math.sin(Math.sqrt(s)*Math.PI*2)*.12-Math.abs(Math.cos(bob))*.02*Math.min(1,sp)-(1-equipT)*.45,-.62-a2*.18);
