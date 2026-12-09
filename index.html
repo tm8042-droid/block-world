@@ -157,9 +157,9 @@ body.touch #boatPad{bottom:var(--jb)}
 #invTabs,#craftBagTabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:620px}#invSub{display:flex;gap:6px;justify-content:center;margin:2px 0 4px}#invSub[hidden]{display:none}#invSub button{font:700 12px system-ui,sans-serif;padding:4px 10px;border-radius:12px;border:2px solid #1c1c1c;background:#5a5a5a;color:#fff}#invSub button.on{background:#e8b830;color:#2a1a00}
 #invTabs button,#craftBagTabs button{font:700 13px system-ui,sans-serif;padding:7px 12px;border-radius:16px;border:2px solid #1c1c1c;background:#6b6b6b;color:#fff;cursor:pointer;box-shadow:inset 0 2px 0 #ffffff40}#invTabs button.on,#craftBagTabs button.on{background:#f2b33a;color:#1c1c1c}
 #invBody{display:flex;gap:10px;align-items:stretch;justify-content:center;max-width:96vw}
-#inv .grid{width:auto!important;align-content:start}
+#inv .grid{width:auto!important;align-content:start;min-width:0;overflow-x:hidden}#inv .it canvas{max-width:100%;height:auto}#invEquip{min-width:0}#invSide .eqs span{white-space:normal}
 #invEquip{display:none;gap:8px;align-items:stretch}#invSide{padding:8px;background:#c6c6c6;border:3px solid #1c1c1c;border-radius:4px;box-shadow:inset 0 3px 0 #fff,inset 0 -3px 0 #555}#inv.eq #invEquip{display:flex}
-#invDoll{width:112px;min-height:170px;border:3px solid #f2b33a;border-radius:8px;background:radial-gradient(#ffffff30,#00000040)}
+#invDoll{width:170px;min-height:250px;flex:0 0 auto;border:3px solid #f2b33a;border-radius:8px;background:radial-gradient(#ffffff30,#00000040)}
 #invSide{display:flex;flex-direction:column;gap:6px}#invSlots{display:grid;grid-template-columns:repeat(1,auto);gap:4px}.eqs{display:flex;align-items:center;gap:6px;font:700 12px system-ui,sans-serif;color:#222}.eqs .it{width:40px;height:40px;padding:3px}.eqs span{min-width:78px}
 #invPager{display:flex;gap:8px;align-items:center}#invPager .pg{font:700 15px system-ui,sans-serif;min-width:44px;height:36px;border-radius:8px;border:2px solid #1c1c1c;background:#8b8b8b;color:#fff;cursor:pointer}#invPager .pg:disabled{opacity:.35}#invPager .wide{min-width:auto;padding:0 10px;font-size:12px;background:#5a5a5a}#invPage{font-weight:700;min-width:56px;text-align:center;text-shadow:0 2px 0 #000}
 #inv .it{position:relative}#inv .it b.c{position:absolute;right:2px;bottom:0;font:700 12px/1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000}#inv .it i.t{position:absolute;left:2px;top:1px;font:700 9px/1 system-ui,sans-serif;font-style:normal;color:#ffe060;text-shadow:0 1px 0 #000}
@@ -338,9 +338,9 @@ body.islb #bar{bottom:calc(30px + env(safe-area-inset-bottom))}body.islb #hearts
  #invTabs button,#craftBagTabs button{font-size:12px;padding:4px 9px;white-space:nowrap}
  #invBody{flex-direction:row;align-items:stretch;flex:1 1 auto;min-height:0;width:100%;max-width:960px;gap:8px}
  #invEquip{flex:0 0 auto;min-height:0;gap:6px}
- #invDoll{width:84px;min-height:0}
+ #invDoll{width:clamp(120px,19vw,180px);min-height:0}
  #invSide{min-height:0;overflow-y:auto;max-width:250px;padding:6px;gap:4px}
- #invGrid{flex:1 1 auto;min-height:0;overflow-y:auto;padding:8px;gap:6px;grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}
+ #invGrid{flex:1 1 0;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px;gap:6px;grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}
  #invPager{flex:0 0 auto;gap:6px}
  #invPager .pg{height:28px;min-width:38px;font-size:13px}
  #invName{min-height:0;font-size:12px;line-height:1.3}
@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v208</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v210</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -1680,10 +1680,10 @@ function itemInfo(e){const k=e.key!=null?e.key:e.click&&e.click.key;const it=typ
  if(e.click&&!(typeof k==='string'&&(k.startsWith('r_')||k.startsWith('m_'))))L.push('👉 한 번 더 누르면 '+(it&&it.kind==='armor'?(worn[it.slot]===k?'벗기':'입기'):'하단 칸에 등록'));
  return `<b>${e.n}</b>`+(L.length?'<small>'+L.join(' · ')+'</small>':'')}
 var matSub='base';
-function buildInv(){const box=$('inv'),g=$('invGrid'),tabs=$('invTabs');box.classList.toggle('eq',invTab==='arm');
+function buildInv(){const box=$('inv'),g=$('invGrid'),tabs=$('invTabs');box.classList.toggle('eq',invTab==='arm'||invTab==='weap');
  {let sb=$('invSub');if(!sb){sb=document.createElement('div');sb.id='invSub';tabs.after(sb)}sb.hidden=true;sb.innerHTML='';if(false)for(const[k,n]of[['base','🧱 기본 재료'],['got','⛏️ 획득·제작 재료']]){const b=document.createElement('button');b.textContent=n;b.className=k===matSub?'on':'';b.onclick=e=>{e.stopPropagation();matSub=k;invPage=0;buildInv()};sb.appendChild(b)}}
  tabs.innerHTML='';for(const[k,n]of INV_TABS){const b=document.createElement('button');b.textContent=n;b.className=k===invTab?'on':'';b.onclick=()=>{if(k==='make'){closeInv();craftFromBag=true;openCraft(false);return}if(k==='cook'){closeInv();craftFromBag=true;openCook(true);return}invTab=k;invPage=0;invSel=null;buildInv()};tabs.appendChild(b)}
- const eq=invTab==='arm',avail=Math.min(600,innerWidth-40)-(eq&&innerWidth>innerHeight?250:0);let cols=Math.max(4,Math.min(8,Math.floor((avail-24)/58)));if(innerWidth>innerHeight&&!box.hidden){g.style.gridTemplateColumns='52px';g.innerHTML='';const gw=g.clientWidth;if(gw>60)cols=Math.max(2,Math.min(cols,Math.floor((gw-16+6)/58)))}const rows=Math.max(2,Math.min(4,Math.floor((innerHeight-(eq&&innerWidth<=innerHeight?430:250))/62))),per=cols*rows;
+ const eq=invTab==='arm'||invTab==='weap',avail=Math.min(600,innerWidth-40)-(eq&&innerWidth>innerHeight?250:0);let cols=Math.max(4,Math.min(8,Math.floor((avail-24)/58)));if(innerWidth>innerHeight&&!box.hidden){g.style.gridTemplateColumns='52px';g.innerHTML='';const gw=g.clientWidth;if(gw>60)cols=Math.max(2,Math.min(cols,Math.floor((gw-16+6)/58)))}const rows=Math.max(2,Math.min(4,Math.floor((innerHeight-(eq&&innerWidth<=innerHeight?430:250))/62))),per=cols*rows;
  const L=invItems(invTab),pages=Math.max(1,Math.ceil(L.length/per));invPage=Math.max(0,Math.min(invPage,pages-1));
  g.style.gridTemplateColumns=`repeat(${cols},52px)`;g.innerHTML='';
  const pg=L.slice(invPage*per,invPage*per+per);
@@ -1693,7 +1693,12 @@ function buildInv(){const box=$('inv'),g=$('invGrid'),tabs=$('invTabs');box.clas
  for(let k=pg.length;k<per;k++){const d=document.createElement('div');d.className='it blank';g.appendChild(d)}
  {const nm=$('invName');if(!invSel||!invSel.startsWith(invTab+':')){nm.classList.remove('det');nm.textContent=L.length?'아이템을 한 번 누르면 정보, 한 번 더 누르면 장착·등록돼요':({dex:'아직 펫이 없어요 — 포획볼로 꼬마 친구를 잡아 보세요',cook:'아는 레시피가 없어요',weap:'무기가 없어요 — 제작대에서 만들어요',arm:'방어구가 없어요 — 제작대에서 만들어요',def:'디펜스 타워가 없어요 — 룬 타워 상점 「🏰 타워 사기」에서 사요',mat:'재료가 없어요 — 블록을 캐거나 동물을 잡아 보세요'}[invTab]||'')}}
  setTimeout(gnavPaint,0);$('invPage').textContent=`${invPage+1} / ${pages}`;$('invPrev').disabled=invPage<=0;$('invNext').disabled=invPage>=pages-1;
- if(eq){const sl=$('invSlots');sl.innerHTML='';for(const k in SLOTN){const r=document.createElement('div');r.className='eqs';const d=document.createElement('div');d.className='it'+(worn[k]?' worn':'');d.appendChild(itemIcon(worn[k]||null,40));
+ if(invTab==='weap'){const sl=$('invSlots');sl.innerHTML='';const cur=hot[sel],ci=typeof cur==='string'?ITEM[cur]:null,lf=worn.off||(ci&&ci.twin?cur:null);
+  const row=(lab,key,click)=>{const r=document.createElement('div');r.className='eqs';const d=document.createElement('div');d.className='it'+(key?' worn':'');d.appendChild(itemIcon(key||null,40));if(click)d.onclick=click;const sp=document.createElement('span');sp.textContent=lab+': '+(key?(ITEM[key]?ITEM[key].n:(B[key]?B[key].n:'')):'없음');r.append(d,sp);sl.appendChild(r)};
+  row('오른손 ('+(sel+1)+'번 칸)',cur!=null?cur:null);row('왼손',lf||null,worn.off?()=>{const it=ITEM[worn.off];worn.off=null;armorChanged();tip(it.n+'을(를) 내려놓았다');buildInv()}:null);
+  let info='';if(ci&&(ci.kind==='sword'||ci.kind==='pick'||ci.kind==='axe')&&typeof TIER!=='undefined'&&TIER[ci.tier]){const T=TIER[ci.tier];info=(ci.kind==='sword'?'공격력 '+T.s:'채굴력 '+(T.p||''));}
+  $('invArm').textContent=(info?info+' · ':'')+'무기를 누르면 지금 칸('+(sel+1)+'번)에 들려요'+(worn.off?' · 왼손 방패 막기 '+Math.round(ITEM[worn.off].blk*100)+'%':'')}
+ else if(eq){const sl=$('invSlots');sl.innerHTML='';for(const k in SLOTN){const r=document.createElement('div');r.className='eqs';const d=document.createElement('div');d.className='it'+(worn[k]?' worn':'');d.appendChild(itemIcon(worn[k]||null,40));
    if(worn[k])d.onclick=()=>{const it=ITEM[worn[k]];worn[k]=null;armorChanged();tip(it.n+'을(를) 벗었다');buildInv()};const sp=document.createElement('span');sp.textContent=SLOTN[k]+': '+(worn[k]?ITEM[worn[k]].n:'없음');r.append(d,sp);sl.appendChild(r)}
   $('invArm').textContent='방어력 '+Math.min(20,armorPts())+' / 20 · 피해 '+Math.round(Math.min(20,armorPts())*4)+'% 감소'+(upArmMul()<1?' · 🔨 강화 -'+Math.round((1-upArmMul())*100)+'%':'')+(curSet()?' · ✨ 세트 효과: '+HSET[curSet()].d:'')+(worn.off?' · 방패 막기 '+Math.round(ITEM[worn.off].blk*100)+'%':'')}}
 {const sw={x:null};const g=$('invGrid');g.addEventListener('pointerdown',e=>{sw.x=e.clientX});g.addEventListener('pointerup',e=>{if(sw.x==null)return;const dx=e.clientX-sw.x;sw.x=null;if(Math.abs(dx)>50){invPage+=dx<0?1:-1;buildInv()}});
@@ -6575,10 +6580,10 @@ function frame(now){requestAnimationFrame(frame);if(((frame.c=(frame.c||0)+1)&15
   renderDoll()}
  {const ph=$('petHud'),v=!paused&&!pDead?'':'none';if(ph.style.display!==v)ph.style.display=v}
  if(custOpen){drawDoll(dt,1);renderDollBig()}
- if(invOpen&&invTab==='arm'&&!custOpen){drawDoll(dt,1);renderDollIn($('invDoll'))}}
+ if(invOpen&&(invTab==='arm'||invTab==='weap')&&!custOpen){drawDoll(dt,1);renderDollIn($('invDoll'))}}
 let flLabel='',sitLabel='',plLabel='놓기',heldKey=null,equipT=1,bob=0,itemMesh=null;
 /* ---- paper doll (top-left character) ---- */
-const dollScene=new THREE.Scene(),dollCam=new THREE.PerspectiveCamera(30,.7,.1,20);dollCam.position.set(0,1.0,5.2);dollCam.lookAt(0,.98,0);
+const dollScene=new THREE.Scene(),dollCam=new THREE.PerspectiveCamera(30,.7,.1,20);dollCam.position.set(0,1.02,6.7);dollCam.lookAt(0,1.0,0);
 dollScene.add(new THREE.AmbientLight(0xffffff,.72));const dDl=new THREE.DirectionalLight(0xffffff,.6);dDl.position.set(1.5,2,3);dollScene.add(dDl);
 const doll=new THREE.Group();dollScene.add(doll);const dollMats=[];
 const CUST={name:'',skin:'#ecb890',hair:'#16120f',style:0,shirt:'#4b5ca6',pants:'#93b4da',eye:'#1a1010',hat:0,beard:0,outfit:0,sex:0,acc:0};try{Object.assign(CUST,JSON.parse(localStorage.getItem('bw_cust')||'{}'))}catch(_){}if(CUST.style===2&&!CUST.cv){CUST.style=0;CUST.hat=1}CUST.cv=2;
