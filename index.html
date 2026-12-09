@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v196</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v197</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -1183,7 +1183,7 @@ function mvMats(){if(matR)return;const c=document.createElement('canvas');c.widt
  matR=new THREE.MeshBasicMaterial({map:t,vertexColors:true,alphaTest:.5});wmatR=new THREE.MeshBasicMaterial({map:t,vertexColors:true,transparent:true,opacity:.82,depthWrite:false,side:THREE.DoubleSide});
  const NZ='\nfloat mvh(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}\nfloat mvn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mvh(i),mvh(i+vec2(1.0,0.0)),f.x),mix(mvh(i+vec2(0.0,1.0)),mvh(i+vec2(1.0,1.0)),f.x),f.y);}\n';
  const FR='\n{vec2 tq=vec2(floor(vUv.x*16.0),floor((1.0-vUv.y)*4.0));float ti=tq.x+tq.y*16.0;bool top=vTop>0.5;bool keep='+[...MVKEEP].map(k=>'ti=='+k+'.0').join('||')+';if(!keep){'+
-  'vec2 P2=top?vWp.xz:vec2(vWp.x+vWp.z,vWp.y*1.2);float n1=mvn(P2*0.055+1.7),n2=mvn(P2*0.42+7.3),n3=mvn(P2*2.1+3.1);vec3 c=diffuseColor.rgb;'+
+  'vec3 wq=floor(vWp*8.0+0.002)/8.0;vec2 P2=top?wq.xz:vec2(wq.x+wq.z,wq.y*1.2);float n1=mvn(P2*0.055+1.7),n2=mvn(P2*0.42+7.3),n3=mvn(P2*2.1+3.1);vec3 c=diffuseColor.rgb;'+
   'if(ti==1.0&&!top){float ge=0.68+0.2*mvn(vec2(vWp.x+vWp.z,vWp.y)*vec2(2.6,0.0));if(fract(vWp.y)>ge){c=vec3(0.49,0.585,0.41);ti=0.0;}}'+
   'if(ti==0.0){vec3 g1=vec3(0.45,0.565,0.40),g2=vec3(0.60,0.61,0.42),g3=vec3(0.39,0.53,0.47);c=mix(g1,g2,smoothstep(0.42,0.82,n1));c=mix(c,g3,smoothstep(0.5,0.85,mvn(P2*0.022+11.0))*0.7);c*=0.9+0.17*n2;c*=0.95+0.09*n3;}'+
   'else if(ti==3.0||ti==15.0||ti==33.0){float st=mvn(vec2(P2.x*0.12,P2.y*1.7)+4.0);c*=0.86+0.16*n2;c*=0.9+0.14*smoothstep(0.25,0.75,st);c=mix(c,c*vec3(0.95,0.98,1.03),n1);if(top)c=mix(c,vec3(0.44,0.52,0.40),smoothstep(0.58,0.82,n2)*0.55);c*=0.95+0.09*n3;}'+
@@ -1191,7 +1191,7 @@ function mvMats(){if(matR)return;const c=document.createElement('canvas');c.widt
   'else if(ti==4.0){c*=0.93+0.1*n1;c*=0.96+0.06*n2+0.04*sin(P2.x*1.3+n2*5.0);}'+
   'else if(ti==14.0||ti==49.0||ti==50.0){c*=0.94+0.07*n2;c=mix(c,c*vec3(0.93,0.96,1.0),n1);}'+
   'else if(ti==7.0||ti==51.0){float lv=mvn(vec2(vWp.x*0.9+vWp.z*0.7,vWp.y*0.9)+vWp.zx*0.35);c*=0.76+0.36*lv;c=mix(c,c*vec3(0.88,0.98,1.0),n1*0.6);}'+
-  'else{c*=0.94+0.09*n2;}diffuseColor.rgb=c;}}';
+  'else{c*=0.94+0.09*n2;}{vec2 cel=floor(P2*8.0);c*=0.8+0.3*mvh(cel+17.0);vec2 fq=fract(P2*8.0);c*=(fq.x<0.16||fq.y>0.84)?1.07:((fq.x>0.84||fq.y<0.16)?0.88:1.0);c=floor(c*22.0+0.5)/22.0;}diffuseColor.rgb=c;}}';
  matR.onBeforeCompile=sh=>{sh.uniforms.uDay=dayU;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float tl;\nvarying float vTl;varying float vTop;varying vec3 vWp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvTop=tl>1.5?1.0:0.0;vTl=tl>1.5?tl-2.0:tl;vWp=(modelMatrix*vec4(transformed,1.0)).xyz;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uDay;\nvarying float vTl;varying float vTop;varying vec3 vWp;'+NZ).replace('#include <map_fragment>','#include <map_fragment>'+FR).replace('#include <color_fragment>','#include <color_fragment>\nfloat tw=clamp(vTl-uDay,0.0,1.0);diffuseColor.rgb*=max(uDay,vTl)*mix(vec3(1.0),vec3(1.0,0.8,0.52),tw);')};
  wmatR.onBeforeCompile=wmat.onBeforeCompile}
@@ -4800,7 +4800,7 @@ function mvPortalTick(dt){const w=mvWell();if(w){if(Q.mvw===1){if(!mvWP){mvWP=mv
 let spawnT=0,animDead=[];
 function mvSpawn(){for(const e of mobs.slice()){const D=MT[e.type];if(e.pet||e.caught||e.duelFoe||D.npc||D.boss||D.stat||e.type==='boat')continue;if(!inMV(e.x)||D.hostile&&Math.hypot(e.x-P.x,e.z-P.z)>64||!D.hostile&&Math.hypot(e.x-P.x,e.z-P.z)>96)removeMob(e)}
  const ani=mobs.filter(e=>e.mvm&&!MT[e.type].hostile&&!e.pet).length,host=mobs.filter(e=>e.mvm&&MT[e.type].hostile).length;
- if(ani<22){const a=Math.random()*6.28,r=22+Math.random()*24,ax_=P.x+Math.cos(a)*r,az_=P.z+Math.sin(a)*r;if(!(MVT&&Math.hypot(ax_-MVT.x,az_-MVT.z)<34))addMob(['cow','cow','pig','sheep','chicken','pig'][Math.random()*6|0],P.x+Math.cos(a)*r,P.z+Math.sin(a)*r)}
+ if(ani<9){const a=Math.random()*6.28,r=22+Math.random()*24,ax_=P.x+Math.cos(a)*r,az_=P.z+Math.sin(a)*r;if(!(MVT&&Math.hypot(ax_-MVT.x,az_-MVT.z)<34))addMob(['cow','cow','pig','sheep','chicken','pig'][Math.random()*6|0],P.x+Math.cos(a)*r,P.z+Math.sin(a)*r)}
  if(!monsters)return;const mx=nightNow?Math.round(Math.max(4,Math.round(DIFF[diff].max*1.6))*(Q.sv&&Q.sv.on?.5:1)):0;if(host<mx){const a=Math.random()*6.28,r=14+Math.random()*16,q=Math.random(),x=P.x+Math.cos(a)*r,z=P.z+Math.sin(a)*r;if(MVA&&Math.hypot(x-MVA.x,z-MVA.z)<9)return;if(MVT&&Math.hypot(x-MVT.x,z-MVT.z)<28)return;if(Q.sv&&Q.sv.on&&Math.hypot(x-Q.sv.x,z-Q.sv.z)<svR()+3)return;addMob(q<.45?'zombie':q<.75?'skeleton':'spider',x,z)}}
 function mvBorder(){if(performance.now()-instTpT<1500)return;const pad=6,mv=P.x>=MV0,lim=mv?MV0+pad:MV0-pad;let hit=false;
  if(mv?P.x<lim:P.x>lim){P.x=lim;P.vx=0;hit=true}if(riding&&riding.x!=null&&(mv?riding.x<lim:riding.x>lim)){riding.x=lim;hit=true}
@@ -5422,7 +5422,7 @@ function e2PickSpots(n,kind){const out=[];for(let k=0;k<1500&&out.length<n;k++){
  while(out.length<n){const a=out.length*2.1,x=MVSV.x+Math.cos(a)*20,z=MVSV.z+Math.sin(a)*20;out.push([x,wTop(x,z,BH-1),z])}return out}
 function svRad(){let r=14;if(MVSV){for(const p of MVSV.posts||[])r=Math.max(r,Math.hypot(p[0]-MVSV.x,p[1]-MVSV.z)+3);if(MVSV.doc)r=Math.max(r,Math.hypot(MVSV.doc[0]-MVSV.x,MVSV.doc[2]-MVSV.z)+3)}return r}
 function e2FlowerSpots(n){const out=[],R0=svRad();for(let k=0;k<2000&&out.length<n;k++){const a=Math.random()*6.283,r=R0+Math.random()*10,x=MVSV.x+Math.cos(a)*r,z=MVSV.z+Math.sin(a)*r;if(out.some(p=>Math.hypot(p[0]-x,p[2]-z)<5))continue;const y=e2Ground(x,z);if(y==null)continue;const X=Math.floor(x),Z=Math.floor(z);if(get(X,y,Z)||get(X,y-1,Z)===WATER)continue;out.push([X+.5,y,Z+.5])}while(out.length<n){const a=out.length*1.3,x=MVSV.x+Math.cos(a)*(R0+4),z=MVSV.z+Math.sin(a)*(R0+4);out.push([x,wTop(x,z,BH-1),z])}return out}
-function mvdHideNear(x,z,r){if(!MVD||!MVD.tiles)return;const skip=new Set((MVD.nat||[]).map(q=>q.im&&q.im.uuid+':'+q.i)),m=new THREE.Matrix4(),v=new THREE.Vector3(),Z0=new THREE.Matrix4().makeScale(0,0,0);for(const t of MVD.tiles){const c=t.userData.c;if(Math.abs(c[0]-x)>60||Math.abs(c[1]-z)>60)continue;for(const im of t.children){let ch=false;for(let i=0;i<im.count;i++){im.getMatrixAt(i,m);v.setFromMatrixPosition(m);if(Math.hypot(v.x-x,v.z-z)<r&&!skip.has(im.uuid+':'+i)){im.setMatrixAt(i,Z0);ch=true}}if(ch)im.instanceMatrix.needsUpdate=true}}}
+function mvdHideNear(x,z,r){if(!MVD||!MVD.tiles)return;const skip=new Set((MVD.nat||[]).flatMap(q=>[q.im&&q.im.uuid+':'+q.i,q.im2&&q.im2.uuid+':'+q.i])),m=new THREE.Matrix4(),v=new THREE.Vector3(),Z0=new THREE.Matrix4().makeScale(0,0,0);for(const t of MVD.tiles){const c=t.userData.c;if(Math.abs(c[0]-x)>60||Math.abs(c[1]-z)>60)continue;for(const im of t.children){let ch=false;for(let i=0;i<im.count;i++){im.getMatrixAt(i,m);v.setFromMatrixPosition(m);if(Math.hypot(v.x-x,v.z-z)<r&&!skip.has(im.uuid+':'+i)){im.setMatrixAt(i,Z0);ch=true}}if(ch)im.instanceMatrix.needsUpdate=true}}}
 function e2Beam(col,h){const m=new THREE.Mesh(new THREE.CylinderGeometry(.32,.1,h,10,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.28,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.position.y=h/2;m.renderOrder=3;return m}
 function e2Mesh(kind){const g=new THREE.Group();
  if(kind==='c'){const m=new THREE.Mesh(new THREE.OctahedronGeometry(.42,0),new THREE.MeshBasicMaterial({color:0xff6a20}));m.scale.set(2.2,3.2,2.2);g.add(m);const in2=new THREE.Mesh(new THREE.OctahedronGeometry(.22,0),new THREE.MeshBasicMaterial({color:0xffe080}));in2.scale.set(2.2,3.2,2.2);m.add(in2);in2.scale.set(1,1,1);const gw=fxGlow(0xff5010,6.5);g.add(gw);const bm=e2Beam(0xff7a20,40);bm.scale.set(2.4,1,2.4);bm.position.y-=1.4;g.add(bm);g.userData.spin=m}
@@ -5766,9 +5766,12 @@ MT.panda={hp:99,w:.5,h:1.3,speed:.9,npc:1,build(e){pandaBody(e)}};
 MT.pandab={hp:99,w:.3,h:.75,speed:1.3,npc:1,build(e){pandaBody(e);e.bam.visible=false;e.sc=.5;e.g.scale.setScalar(.5)}};
 function pandaTick(){if(!inMV(P.x)||!MVS||!MVS.length)return;const F=MVS.find(S=>S.k==='forest');if(!F)return;const d=Math.hypot(P.x-F.x,P.z-F.z);
  if(d>110){for(const e of mobs.slice())if(e.type==='panda'||e.type==='pandab')removeMob(e);return}
- let M=mobs.find(e=>e.type==='panda');if(!M&&d<90){const a=h3(F.x,F.z,811)*6.28;for(const r of[5,6,4,7]){const x=F.x+Math.cos(a)*r,z=F.z+Math.sin(a)*r,y=e2Ground(x,z);if(y==null)continue;M=addMobAt('panda',Math.floor(x)+.5,y,Math.floor(z)+.5);if(M){M.home={x:M.x,z:M.z,r:4};break}}}
+ let M=mobs.find(e=>e.type==='panda'&&!e.pxtra);if(!M&&d<90){const a=h3(F.x,F.z,811)*6.28;for(const r of[5,6,4,7]){const x=F.x+Math.cos(a)*r,z=F.z+Math.sin(a)*r,y=e2Ground(x,z);if(y==null)continue;M=addMobAt('panda',Math.floor(x)+.5,y,Math.floor(z)+.5);if(M){M.home={x:M.x,z:M.z,r:4};break}}}
  if(!M)return;const bs=mobs.filter(e=>e.type==='pandab');for(let i=bs.length;i<2;i++){const x=M.x+(i?1.2:-1.2),z=M.z+.8,y=e2Ground(x,z)??M.y;const b=addMobAt('pandab',x,y,z);if(b)b.home={x:M.x,z:M.z,r:2}}
- for(const b of mobs)if(b.type==='pandab')b.home={x:M.x,z:M.z,r:2.2};if(M.bam)M.bam.rotation.y=Math.sin(performance.now()/300)*.3}
+ for(const b of mobs)if(b.type==='pandab')b.home={x:M.x,z:M.z,r:2.2};
+ if(!Q.pdx)Q.pdx=1+(Math.random()<.5?1:0);const ex=mobs.filter(e=>e.type==='panda'&&e.pxtra);if(ex.length<Q.pdx&&d<90){if(!pandaTick.bb||pandaTick.bs!==seed){pandaTick.bs=seed;const L=[];for(let dx=-60;dx<=60;dx+=2)for(let dz=-60;dz<=60;dz+=2){const X=Math.floor(F.x+dx),Z=Math.floor(F.z+dz);if(Math.hypot(dx,dz)<9)continue;const y=wTop(X,Z,BH-1);for(let k=0;k<6;k++)if(get(X,y-k,Z)===BAMBOO){L.push([X,Z]);break}}pandaTick.bb=L}
+  const L=pandaTick.bb;for(let t=0;t<8;t++){let x,z;if(L.length){const b=L[Math.random()*L.length|0];x=b[0]+(Math.random()<.5?-1.5:1.5);z=b[1]+(Math.random()-.5)*3}else{const a=Math.random()*6.28,r=10+Math.random()*10;x=F.x+Math.cos(a)*r;z=F.z+Math.sin(a)*r}const y=e2Ground(x,z);if(y==null)continue;const p=addMobAt('panda',Math.floor(x)+.5,y,Math.floor(z)+.5);if(p){p.pxtra=1;p.home={x:p.x,z:p.z,r:5};break}}}
+ if(M.bam)M.bam.rotation.y=Math.sin(performance.now()/300)*.3}
 
 /* ===== v175: 멀티버스 수묵 담채 환경 — 소나무 숲 · 산정 바위 · 원경 산맥 · 안개 ===== */
 var MVD=null,MVDC=null,MVNAT,MVTREE;
@@ -5808,10 +5811,29 @@ function mvdRidges(){const grp=new THREE.Group(),out=[];for(const[L,dd,hb,ha,amt
   const me=new THREE.Mesh(g,m);me.frustumCulled=false;me.renderOrder=-1;grp.add(me);out.push(m)}grp.visible=false;scene.add(grp);return{g:grp,mats:out}}
 function mvdExcl(){const E=[];const a=(o,r)=>{if(o&&o.x!=null)E.push([o.x,o.z,r])};a(MVA,30);a(MVT,52);a(MVSV,46);if(MVTT)a(MVTT,(MVTT.R||16)+26);if(MVTT&&MVTT.alt)E.push([MVTT.alt[0],MVTT.alt[2],10]);
  if(MVE3){a(MVE3.ib,34);a(MVE3.vo,30);a(MVE3.cave,22);a(MVE3.nc,14)}for(const S of MVS||[])a(S,10);try{const b=btHome();if(b)a(b,34)}catch(_){}return E}
+/* v197: 장식물 3D 도트 — 표면 복셀화 + 같은 면 합치기(greedy) */
+const MVDV=.28;
+function mvdVox(G0,v){const p=G0.attributes.position.array,c=G0.attributes.color.array,M=new Map();let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+ for(let t=0;t<p.length;t+=9){const A=[p[t],p[t+1],p[t+2]],B=[p[t+3],p[t+4],p[t+5]],C=[p[t+6],p[t+7],p[t+8]];const e=Math.max(Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2]),Math.hypot(A[0]-C[0],A[1]-C[1],A[2]-C[2]),Math.hypot(B[0]-C[0],B[1]-C[1],B[2]-C[2]));const n=Math.max(1,Math.ceil(e/(v*.45)));
+  const q=k=>{const r=Math.round(Math.sqrt(Math.min(1,(c[t+k]+c[t+3+k]+c[t+6+k])/3))*16)/16;return r*r},col=q(0)+','+q(1)+','+q(2);
+  for(let i=0;i<=n;i++)for(let j=0;j<=n-i;j++){const a=i/n,b=j/n,w=1-a-b,X=Math.floor((A[0]*w+B[0]*a+C[0]*b)/v),Y=Math.floor((A[1]*w+B[1]*a+C[1]*b)/v),Z=Math.floor((A[2]*w+B[2]*a+C[2]*b)/v),k=X+','+Y+','+Z;if(!M.has(k)){M.set(k,col);if(X<mn[0])mn[0]=X;if(Y<mn[1])mn[1]=Y;if(Z<mn[2])mn[2]=Z;if(X>mx[0])mx[0]=X;if(Y>mx[1])mx[1]=Y;if(Z>mx[2])mx[2]=Z}}}
+ const S=[mx[0]-mn[0]+1,mx[1]-mn[1]+1,mx[2]-mn[2]+1],cid=new Map(),cl=[],V=new Int16Array(S[0]*S[1]*S[2]),at=(x,y,z)=>x<0||y<0||z<0||x>=S[0]||y>=S[1]||z>=S[2]?0:V[x+S[0]*(y+S[1]*z)];
+ for(const[k,col]of M){if(!cid.has(col)){cid.set(col,cl.length+1);cl.push(col.split(',').map(Number))}const[x,y,z]=k.split(',').map(Number);V[(x-mn[0])+S[0]*((y-mn[1])+S[1]*(z-mn[2]))]=cid.get(col)}
+ const P=[],N=[],Cc=[];
+ for(let d=0;d<3;d++){const u=(d+1)%3,w=(d+2)%3,x=[0,0,0],nq=[0,0,0];nq[d]=1;const mask=new Int32Array(S[u]*S[w]);
+  for(const sg of[1,-1]){for(x[d]=0;x[d]<S[d];x[d]++){let n=0;for(x[w]=0;x[w]<S[w];x[w]++)for(x[u]=0;x[u]<S[u];x[u]++){const a=at(x[0],x[1],x[2]),b=at(x[0]+nq[0]*sg,x[1]+nq[1]*sg,x[2]+nq[2]*sg);mask[n++]=a&&!b?a:0}
+   n=0;for(let j=0;j<S[w];j++)for(let i=0;i<S[u];){const m=mask[n];if(!m){i++;n++;continue}let wd=1;while(i+wd<S[u]&&mask[n+wd]===m)wd++;let h=1,ok=true;while(j+h<S[w]){for(let k=0;k<wd;k++)if(mask[n+k+h*S[u]]!==m){ok=false;break}if(!ok)break;h++}
+    const o=[0,0,0];o[d]=x[d]+(sg>0?1:0);o[u]=i;o[w]=j;const du=[0,0,0],dw=[0,0,0];du[u]=wd;dw[w]=h;let q=[[o[0],o[1],o[2]],[o[0]+du[0],o[1]+du[1],o[2]+du[2]],[o[0]+du[0]+dw[0],o[1]+du[1]+dw[1],o[2]+du[2]+dw[2]],[o[0]+dw[0],o[1]+dw[1],o[2]+dw[2]]];if(sg<0)q=q.reverse();
+    const nn=[0,0,0];nn[d]=sg;const sh=d===1?(sg>0?1.06:.78):.92,cc=cl[m-1];for(const tt of[0,1,2,0,2,3]){const pp=q[tt];P.push((pp[0]+mn[0])*v,(pp[1]+mn[1])*v,(pp[2]+mn[2])*v);N.push(nn[0],nn[1],nn[2]);Cc.push(cc[0]*sh,cc[1]*sh,cc[2]*sh)}
+    for(let b=0;b<h;b++)for(let k=0;k<wd;k++)mask[n+k+b*S[u]]=0;i+=wd;n+=wd}}}}
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));G.setAttribute('color',new THREE.Float32BufferAttribute(Cc,3));G.computeBoundingSphere();return G}
+function mvdVoxMat(){const m=new THREE.MeshLambertMaterial({vertexColors:true});m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vLp;varying vec3 vLn;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLp=position;vLn=normal;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vLp;varying vec3 vLn;').replace('#include <color_fragment>','#include <color_fragment>\n{vec3 g=vLp/'+MVDV.toFixed(3)+';vec3 cel=floor(g-vLn*0.5);float hh=fract(sin(dot(cel,vec3(12.9898,78.233,37.719)))*43758.5453);vec3 f=fract(g),e=min(f,1.0-f)+abs(vLn);float mm=min(e.x,min(e.y,e.z));diffuseColor.rgb*=(0.86+0.2*hh)*(mm<0.09?0.88:1.0);}')};return m}
 function mvDecoBuild(){if(MVD){scene.remove(MVD.g);MVD.g.traverse(o=>{if(o.isMesh&&o.geometry)o.geometry.dispose()})}
- const lite=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),Kc=lite?.7:1,E=mvdExcl(),ex=(x,z,pad)=>E.some(e=>Math.hypot(x-e[0],z-e[1])<e[2]+(pad||0));
+ const lite=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),Kc=lite?.5:.8,E=mvdExcl(),ex=(x,z,pad)=>E.some(e=>Math.hypot(x-e[0],z-e[1])<e[2]+(pad||0));
  const G={pineA:mvdPine(11),pineB:mvdPine(29),pineC:mvdPine(47),broadA:mvdBroad(5,[0x65785a,0x5a7055,0x718068]),broadB:mvdBroad(17,[0x8f8a62,0x6f7c5c,0x958461]),rockA:mvdMossy(mvdMerge([[new THREE.IcosahedronGeometry(1,0),new THREE.Matrix4().makeScale(1.3,.7,1),0x8b8e89,{flat:1}]])),rockB:null,tuft:mvdTuft(),leaf:mvdLeaf(),sakA:mvdBroad(23,[0xdcc3c4,0xd0b3b6,0xe6d2d2,0xc9b2b0])};
  {const R=mvdRng(91),g=new THREE.IcosahedronGeometry(1,1),p=g.attributes.position.array,J=new Map();for(let i=0;i<p.length;i+=3){const k=Math.round(p[i]*90)+','+Math.round(p[i+1]*90)+','+Math.round(p[i+2]*90);if(!J.has(k))J.set(k,.76+R()*.44);const s=J.get(k);p[i]*=s;p[i+1]*=s*(p[i+1]<0?.55:1);p[i+2]*=s}G.rockB=mvdMossy(mvdMerge([[g,new THREE.Matrix4().makeScale(1.1,.85,1.25),0x868a86,{flat:1}]]))}
+ const VXT=['pineA','pineB','pineC','broadA','broadB','sakA','rockA','rockB'],GV={};for(const k of VXT)GV[k]=mvdVox(G[k],MVDV);const matV=mvdVoxMat();
  const CAP={pineA:260,pineB:260,pineC:240,broadA:240,broadB:140,rockA:900,rockB:900,tuft:1600,leaf:900,sakA:0},cnt={},TL=76,tiles=new Map(),col=new THREE.Color(),M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),S3=new THREE.Vector3();MVDC=new Map();
  const add=(ty,x,y,z,s,sy,ry,tint,ref)=>{if(!ref&&(cnt[ty]||0)>=CAP[ty]*Kc)return false;cnt[ty]=(cnt[ty]||0)+1;const k=Math.floor((x-MV0)/TL)+','+Math.floor(z/TL);let T=tiles.get(k);if(!T){T={cx:MV0+(Math.floor((x-MV0)/TL)+.5)*TL,cz:(Math.floor(z/TL)+.5)*TL,L:{}};tiles.set(k,T)}(T.L[ty]=T.L[ty]||[]).push([x,y,z,s,sy,ry,tint,ref]);return true};
  const clear=(X,y,Z,r,hh)=>{for(let dx=-r;dx<=r;dx++)for(let dz=-r;dz<=r;dz++)for(let dy=(dx||dz)?2:0;dy<hh;dy++)if(get(X+dx,y+dy,Z+dz))return false;return true};
@@ -5830,13 +5852,14 @@ function mvDecoBuild(){if(MVD){scene.remove(MVD.g);MVD.g.traverse(o=>{if(o.isMes
  const mat=new THREE.MeshLambertMaterial({vertexColors:true}),mat2=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});const grp=new THREE.Group(),TT=[];
  for(const T of tiles.values()){const tg=new THREE.Group();tg.userData.c=[T.cx,T.cz];for(const ty in T.L){const A=T.L[ty],im=new THREE.InstancedMesh(G[ty],ty==='tuft'||ty==='leaf'?mat2:mat,A.length);im.frustumCulled=false;
    A.forEach((q,i)=>{if(q[7]){q[7].im=im;q[7].i=i}V.set(q[0],q[1],q[2]);Q.setFromAxisAngle(MVD_UP,q[5]);S3.set(q[3],q[4],q[3]);M4.compose(V,Q,S3);im.setMatrixAt(i,M4);const t=q[6];if(ty==='leaf')col.set(t===2?0x6f8460:[0xb38a52,0x9c6a44,0xc2a160][i%3]);else if(t&&t!==1)col.setScalar(1).multiplyScalar(t);else col.setRGB(.92+h3(i,q[0]|0,433)*.16,.92+h3(i,q[2]|0,434)*.16,.92+h3(i,q[1]|0,435)*.12);im.setColorAt(i,col)});
-   im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;tg.add(im)}grp.add(tg);TT.push(tg)}
+   im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;tg.add(im);
+   if(GV[ty]){const iv=new THREE.InstancedMesh(GV[ty],matV,A.length);iv.frustumCulled=false;iv.instanceMatrix.copy(im.instanceMatrix);if(im.instanceColor){iv.instanceColor=im.instanceColor.clone()}A.forEach(q=>{if(q[7])q[7].im2=iv});iv.visible=false;tg.add(iv);(tg.userData.lod=tg.userData.lod||[]).push([im,iv])}}grp.add(tg);TT.push(tg)}
  scene.add(grp);const rid=MVD&&MVD.rg?MVD.rg:mvdRidges();MVD={g:grp,tiles:TT,rg:rid,seed,cnt,nat,nt:0,lite};grp.visible=false}
 function mvAtmo(L,w){const on=inMV(P.x)&&!paused;if(on&&(!MVD||MVD.seed!==seed)){try{mvDecoBuild()}catch(e){console.error(e);MVD={g:new THREE.Group(),tiles:[],rg:null,seed}}}if(!MVD)return;MVD.g.visible=on;if(MVD.rg)MVD.rg.g.visible=on;if(!on)return;
  const k=Math.min(1,Math.max(0,(L-.28)/.72));_mvc.copy(MVD_MISTN).lerp(MVD_MIST,k);sky.lerp(_mvc,.4*(1-Math.min(1,w||0)*.6));scene.fog.color.copy(sky);scene.fog.near=Math.min(scene.fog.near,24);scene.fog.far=Math.min(scene.fog.far,140);
  if(MVD.rg){_mvi.copy(MVD_INK).multiplyScalar(.35+.65*k);for(const m of MVD.rg.mats){m.uniforms.uSky.value.copy(sky);m.uniforms.uInk.value.copy(_mvi)}}
- if(MVD.nat&&performance.now()-MVD.nt>500){MVD.nt=performance.now();for(const r of MVD.nat){const T=r.T;if(r.gone||Math.abs(T.x-P.x)>40||Math.abs(T.z-P.z)>40)continue;if(world[I(T.x,T.y,T.z)]!==5){r.gone=1;if(r.im){r.im.setMatrixAt(r.i,new THREE.Matrix4().makeScale(0,0,0));r.im.instanceMatrix.needsUpdate=true}for(const i of T.ix)MVNAT.delete(i);for(let dx=-3;dx<=3;dx+=3)for(let dz=-3;dz<=3;dz+=3)markDirty(T.x+dx,T.z+dz)}}}
- for(const t of MVD.tiles){const c=t.userData.c;t.visible=Math.hypot(c[0]-P.x,c[1]-P.z)<scene.fog.far+(MVD.lite?0:12)}}
+ if(MVD.nat&&performance.now()-MVD.nt>500){MVD.nt=performance.now();for(const r of MVD.nat){const T=r.T;if(r.gone||Math.abs(T.x-P.x)>40||Math.abs(T.z-P.z)>40)continue;if(world[I(T.x,T.y,T.z)]!==5){r.gone=1;for(const im of[r.im,r.im2])if(im){im.setMatrixAt(r.i,new THREE.Matrix4().makeScale(0,0,0));im.instanceMatrix.needsUpdate=true}for(const i of T.ix)MVNAT.delete(i);for(let dx=-3;dx<=3;dx+=3)for(let dz=-3;dz<=3;dz+=3)markDirty(T.x+dx,T.z+dz)}}}
+ for(const t of MVD.tiles){const c=t.userData.c,dd=Math.hypot(c[0]-P.x,c[1]-P.z);t.visible=dd<scene.fog.far+(MVD.lite?0:12);if(t.visible&&t.userData.lod){const near=dd<(MVD.lite?62:80);for(const[a,b]of t.userData.lod){a.visible=!near;b.visible=near}}}}
 /* ===== v183: 기존 세계 풀·꽃 · 준연의 연애편지 퀘스트 ===== */
 var OWD=null;
 function owdFlower(petal,center){const P=[],N=[],C=[],T=(a,b,c,col)=>{P.push(...a,...b,...c);for(let i=0;i<3;i++){N.push(0,1,0);C.push(...col)}};const G=[.34,.56,.28],G2=[.5,.72,.36];
