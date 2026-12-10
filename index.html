@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v224</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v225</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -5486,7 +5486,7 @@ function e2PickTry(){if(!e2G||!inMV(P.x))return false;const S=E2();let best=null
  if(S.og[m.i])return false;S.og[m.i]=1;Q.qi.mflw=(Q.qi.mflw||0)+1;e2Hot('mflw');saveDirty=true;fxSparks(m.p[0],m.p[1]+.6,m.p[2],[0xa0c8ff,0xfff0a0],20,2.4,.4,.9,2);tone('sine',1046,1568,.25,.04);tip(`🌙 달빛 이슬꽃 ${Math.min(5,Q.qi.mflw)}/5`+(Q.qi.mflw>=5?' — 모두 모았어요! 약초꾼 오린 할머니에게 가져가요':''),2600);swingT=.3;return true}
 /* ---- 대화 ---- */
 function e2Talk(e){e2Who=e.type;if(e.type==='fsc'){e3Scout(e);return}if(e.type==='svv'){const L=['흑룡님이 신룡으로 돌아오셨대요! 마을에 다시 등불이 켜졌어요.','용사님 덕분에 숨어 지내던 가족들이 돌아왔어요. 고마워요!','한조님이 예전처럼 웃으셔서 다행이에요.','삼한 사람들과 다시 장을 열 수 있으면 좋겠어요.','밤에 숲에서 은은하게 빛나는 꽃을 본 적 있나요? 오린 할머니가 찾던데…'];tip('🥷 그림자 마을 주민: “'+L[(e.ln=((e.ln??-1)+1))%L.length]+'”',4200);return}openShop('e2')}
-function drawE2(L){const S=E2(),t=e2Who,say=x=>{const p=document.createElement('p');p.className='qsay';p.textContent='“'+x+'”';L.appendChild(p)},re=()=>{if(shopOpen)drawShop()},T={hzh:'🥷 그림자 마을 수장 · 핫토리 한조',tes:'⚒️ 닌자 대장장이 텟사이',kog:'🧒 꼬마 닌자 코가네',orin:'👵 약초꾼 오린 할머니',farmer:'🌾 사막 농부 만석'};$('shopT').textContent=T[t]||'';$('shopTabs').innerHTML='';$('shopCoin').textContent='🤝 우호';if(t==='farmer'){fmDraw(L,say,re);return}
+function drawE2(L){const S=E2(),t=e2Who,say=x=>{const p=document.createElement('p');p.className='qsay';p.textContent='“'+x+'”';L.appendChild(p)},re=()=>{if(shopOpen)drawShop()},T={hzh:'🥷 그림자 마을 수장 · 핫토리 한조',tes:'⚒️ 닌자 대장장이 텟사이',kog:'🧒 꼬마 닌자 코가네',orin:'👵 약초꾼 오린 할머니',farmer:'🌾 사막 농부 만석',fsc:'🥷 북해 정찰 닌자'};$('shopT').textContent=T[t]||'';$('shopTabs').innerHTML='';$('shopCoin').textContent='🤝 우호';if(t==='farmer'){fmDraw(L,say,re);return}if(t==='fsc'){e3ScoutDraw(L,say,re);return}
  if(t==='tes'){if(!S.t){say('용사님… 그동안 우리 마을이 저지른 무례를 용서해 주십시오. 사죄의 뜻으로 부탁 하나만 드려도 되겠습니까?');say('흑룡님이 미쳐 있던 동안 대장간의 불이 꺼져 버렸습니다. 다시 지피려면 산맥 봉우리에서 붉게 빛나는 용암 수정 세 개가 필요합니다.');npcCard(L,emC('🔥'),'대장간의 불씨','⬜ 산맥 봉우리의 용암 수정 3개 가져오기 (지도 🔥)<br>🎁 코인 600 · 다이아몬드 2',[['돕겠습니다',true,()=>{S.t=1;S.lc=e2PickSpots(3,'m');S.lg=[0,0,0];saveDirty=true;tip('🔥 지도에 🔥로 용암 수정의 위치가 표시됐어요 — 산맥 봉우리로 가요!',3600);re()}]],true);return}
   if(S.t===1){const n=Q.qi.lcry||0;say(n>=3?'오오, 이 붉은빛…! 틀림없는 용암 수정입니다!':'용암 수정은 산맥 봉우리 근처에서 붉게 빛나고 있을 겁니다. 지도에 🔥로 표시해 두었지요.');npcCard(L,emC('🔥'),'대장간의 불씨',`${n>=3?'✅':'⬜'} 용암 수정 <b class="qc">${Math.min(n,3)}/3</b>`,n>=3?[['용암 수정 건네기',true,()=>{S.t=2;delete Q.qi.lcry;remHot('lcry');mats.coin=(mats.coin||0)+600;mats.diamond=(mats.diamond||0)+2;Q.done=Q.done||[];Q.done.push({t:'텟사이 · 대장간의 불씨',rw:'코인 600 · 다이아몬드 2'});saveDirty=true;coinSfx();buildBar();const e=mobs.find(m=>m.type==='tes');if(e){fxSparks(e.x,e.y+1,e.z,[0xff6a20,0xffd060,0xffffff],40,3.5,.4,1.1,2);fxFlash(e.x,e.y+1,e.z,0xff7020,4,.4)}[392,523,659].forEach((f,i)=>tone('triangle',f,f,.25,.05,i*.1));qCelebrate('대장간에 다시 불이 붙었어요! (코인 +600 · 다이아몬드 +2)');e2AllCheck();re()}]]:[],n>=3);return}
   if(S.t===2){nsDraw(L,say,re);return}
@@ -5640,7 +5640,7 @@ function e3Ice(e,w,h){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),new TH
 MT.fsc={hp:99,w:.32,h:1.9,speed:0,npc:1,build(e){buildShNinja(e);npcLabel(e,'🥷 정찰 닌자','#a8e0ff');e.ice=e3Ice(e,1.1,2.3)}};
 MT.fgol={hp:90,w:.5,h:2.2,speed:2.2,sight:14,hostile:1,melee:7,reach:2.2,mcd:1.4,kill:'서리 골렘에게 맞았어요',build(e){const M=c=>new THREE.MeshPhongMaterial({color:c,shininess:90,specular:0xffffff}),I1=M(0xbfe6ff),I2=M(0x8ac8f0),W=M(0xf4fbff);e.mats.push(I1,I2);const B=(w,h,d,m,x,y,z,p)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.position.set(x,y,z);(p||e.g).add(q);return q};
  B(.9,.8,.6,I1,0,1.3,0);B(.7,.4,.5,I2,0,.75,0);e.head=new THREE.Group();e.head.position.set(0,1.95,0);e.g.add(e.head);B(.5,.42,.45,W,0,0,0,e.head);for(const a of[1,-1]){const ey=fxGlow(0x60c0ff,.3);ey.position.set(a*.12,.02,.24);e.head.add(ey)}
- e.arms=[];for(const a of[1,-1]){const A=new THREE.Group();A.position.set(a*.6,1.6,0);e.g.add(A);B(.3,.9,.3,I2,0,-.45,0,A);B(.38,.3,.38,W,0,-.95,0,A);e.arms.push(A)}e.legs=[];for(const a of[1,-1]){const L=new THREE.Group();L.position.set(a*.22,.6,0);e.g.add(L);B(.3,.6,.3,I1,0,-.3,0,L);e.legs.push(L)}for(let i=0;i<4;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(.08,.35,5),W);c.position.set((i-1.5)*.2,1.8,-.25);c.rotation.x=-.4;e.g.add(c)}}};
+ e.arms=[];for(const a of[1,-1]){const A=new THREE.Group();A.position.set(a*.6,1.6,0);e.g.add(A);B(.3,.9,.3,I2,0,-.45,0,A);B(.38,.3,.38,W,0,-.95,0,A);e.arms.push(A)}e.legs=[];for(const a of[1,-1]){const L=new THREE.Group();L.position.set(a*.22,.6,0);e.g.add(L);B(.3,.6,.3,I1,0,-.3,0,L);e.legs.push(L)}for(let i=0;i<4;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(.08,.35,5),W);c.position.set((i-1.5)*.2,1.8,-.25);c.rotation.x=-.4;e.g.add(c)}const ag=fxGlow(0x7fe8ff,.55);ag.position.set(0,1.3,.42);e.g.add(ag)}};
 function mumBuild(e){const R=new THREE.MeshPhongMaterial({color:0x1c2038,shininess:30}),R2=new THREE.MeshPhongMaterial({color:0x2c3460}),Gd=new THREE.MeshPhongMaterial({color:0xd9b860,shininess:100});e.mats.push(R,R2);
  const robe=new THREE.Mesh(new THREE.ConeGeometry(.55,1.7,12,1,true),R);robe.position.y=.95;e.g.add(robe);const ch=new THREE.Mesh(new THREE.CylinderGeometry(.3,.4,.6,10),R2);ch.position.y=1.55;e.g.add(ch);
  const hd=new THREE.Group();hd.position.y=2.05;e.g.add(hd);e.head=hd;const hood=new THREE.Mesh(new THREE.SphereGeometry(.3,12,10),R);hood.scale.set(1,1.15,1);hd.add(hood);
@@ -5709,11 +5709,19 @@ function e3Meshes(){const S=E3(),M=MVE3;if(!M)return;if(!e3G){e3G={br:[],tt:null
  const t=performance.now()/1000;e3G.br.forEach((g,i)=>{const lit=!!(S.br||[])[i];g.userData.f.visible=lit;if(lit)g.userData.f.scale.set(1,1+Math.sin(t*9+i)*.12,1)});
  const tt=e3G.tt;if(tt){const awake=S.st>=7;tt.userData.ice.visible=!awake&&!E3T.thaw;if(awake||E3T.thaw){const k=E3T.thaw?Math.min(1,(t-E3T.thaw)/3):1;tt.position.y=M.ib.y+k*.6}tt.userData.snakeHead.rotation.y=Math.sin(t*1.2)*.4}}
 /* ---- 3장: 정찰대 ---- */
-function e3Scout(e){const S=E3(),i=e.si;if(S.st!==1||S.sc[i]){tip('🥷 정찰 닌자: “살았습니다… 용사님, 한조님께 감사를 전해 주십시오.”',3200);return}
+function e3Scout(e){const S=E3(),i=e.si,all=S.sc.every(Boolean);
+ if(S.st===1&&S.sc[i]&&all){if(S.g4==null)S.g4=i;if(S.g4===i){e2Who='fsc';E3T.sci=i;openShop('e2')}else tip('🥷 정찰 닌자: “마지막으로 구해 주신 동료가 얼음 동굴에서 본 것을 전하고 싶어 합니다. 그 친구에게 가 보십시오.”',4200);return}
+ if(S.st!==1||S.sc[i]){tip(S.st===1?'🥷 정찰 닌자: “살았습니다… 아직 얼음 속에 갇힌 동료가 있습니다. 부디 구해 주십시오!”':'🥷 정찰 닌자: “살았습니다… 용사님, 한조님께 감사를 전해 주십시오.”',3200);return}
  if(!(torchN>0)){tip('🧊 정찰병이 두꺼운 얼음 속에 갇혀 있어요 — 횃불이 있어야 얼음을 녹일 수 있어요 (막대기 1 + 석탄 1로 제작)',4200);return}
+ if(hot[sel]!=='torch'){tip('🔥 횃불을 손에 들고 얼음 속 정찰병을 향해 ✖ X 버튼을 눌러 얼음을 녹여요',3600);return}
  torchN--;buildBar();S.sc[i]=1;saveDirty=true;if(e.ice){const m=e.ice;let k=0;const iv=setInterval(()=>{k++;m.material.opacity=Math.max(0,.55-k*.06);fxSparks(e.x,e.y+1,e.z,[0xff8a30,0xffd060,0xa8e0ff],8,2,.3,.6,2);if(k>=9){clearInterval(iv);e.g.remove(m);e.ice=null}},160)}tone('triangle',330,660,.6,.05);
- const n=S.sc.filter(Boolean).length,L=['“크흑… 몸이… 녹는다… 고맙습니다! 나머지 둘도 이 근처에 있을 겁니다!”','“용사님…! 가면을 쓴 자가 손짓하자 바다가 순식간에 얼어붙었습니다…”','“마지막으로… 저 얼음 동굴 안에서 얼음 골렘들이 쏟아져 나왔습니다. 가면 쓴 자가 만든 것들입니다… 조심하십시오!”'];
- setTimeout(()=>tip('🥷 정찰 닌자: '+L[Math.min(n,3)-1]+` (구출 ${n}/3)`,5600),1600);if(n>=3){S.st=2;saveDirty=true;setTimeout(()=>tip('🧊 정찰대를 모두 구했어요! 얼음 동굴(지도 🧊) 깊은 곳으로 들어가 봐요',5200),8200)}}
+ const n=S.sc.filter(Boolean).length,L=['크흑… 몸이… 녹는다… 고맙습니다, 용사님! 얼음 속에서도 들렸습니다 — 모래가 흘러내리는 듯한 사각사각 소리가… 나머지 둘도 이 근처에 있을 겁니다!','용사님…! 가면 쓴 자가 손짓하자 파도가 그대로 얼어붙었습니다. 그자 손엔 작은 모래시계가 들려 있었지요… 마지막 동료는 그자를 쫓아 동굴 쪽으로 갔습니다!'];
+ if(n<3){setTimeout(()=>tip('🥷 정찰 닌자: “'+L[n-1]+`” (구출 ${n}/3)`,6400),1600);return}
+ S.g4=i;saveDirty=true;setTimeout(()=>{if(pDead)return;e2Who='fsc';E3T.sci=i;openShop('e2')},1900)}
+function e3ScoutDraw(L,say,re){const S=E3();
+ if(S.st===1&&S.sc.every(Boolean)){say('하아… 하아… 얼음이 녹으니 이제야 숨이 쉬어집니다. 용사님, 동료들까지 모두 구해 주셨군요. 정말 감사합니다!');say('저는 가면 쓴 자를 쫓아 저 얼음 동굴 입구까지 갔었습니다. 그자가 모래시계를 뒤집자 동굴 벽이 저절로 자라나 길이 미궁처럼 얽혀 버렸지요.');say('미궁 안에는 그자가 얼음으로 빚은 서리 골렘들이 지키고 있습니다. 그리고 가장 깊은 곳에서… 얼음이 갈라지는 소리와 함께, 수많은 사람이 한꺼번에 웃는 듯한 목소리가 들렸습니다.');say('저희는 한조님께 이 소식을 전하겠습니다. 용사님, 부디 그자를 쫓아 주십시오 — 그자를 놓치면 북해 전체가 멈춰 버릴지도 모릅니다!');
+  npcCard(L,emC('🧊'),'4장 · 얼음 미궁','⬜ 얼음 동굴(지도 🧊) 미궁의 가장 깊은 곳으로 가기<br>⚠️ 서리 골렘을 조심해요<br>🎁 다음 이야기로 이어져요',[['얼음 동굴로 가겠습니다',true,()=>{S.st=2;saveDirty=true;closeShop();tip('🧊 지도의 🧊 얼음 동굴로 가요! 미궁 깊은 곳에 가면 쓴 자가 있어요 — 서리 골렘을 조심해요',5200)}]],true);return}
+ say(S.st===1?'아직 얼음 속에 갇힌 동료가 있습니다. 부디 구해 주십시오!':'살았습니다… 용사님, 한조님께 감사를 전해 주십시오.')}
 /* ---- 4장: 얼음 미궁 · 무면 등장 ---- */
 function e3MazeTick(dt){const S=E3(),M=MVE3,C=M.cave;const din=Math.hypot(P.x-C.x,P.z-C.z);if(din<24&&!E3T.gol){E3T.gol=1;for(const p of C.gol){const e=addMobAt('fgol',p[0],p[1],p[2]);if(e){e.mvm=1;e.home={x:p[0],z:p[2],r:4}}}tip('❄️ 차가운 숨결… 미궁 안에서 서리 골렘들의 발소리가 들려요',3200)}
  if(din>60&&E3T.gol){E3T.gol=0;for(const e of mobs.slice())if(e.type==='fgol')removeMob(e)}
@@ -5765,7 +5773,7 @@ function e3GivePet(){if(ownedPet('p_time'))return;const id=petNext++,b={id,t:'p_
 /* ---- 대화 ---- */
 function e3HzState(){const S=E3(),t2=E2().tr;if(t2!==6)return'';return!S.st?'?':S.st===3||S.st===5?'!':''}
 function e3HzDialog(L,say){const S=E3(),re=()=>{if(shopOpen)drawShop()};
- if(!S.st){say('명예 그림자 닌자여, 마음에 걸리는 일이 있다. 북쪽 해안으로 정찰을 보낸 닌자 셋의 소식이 끊겼다.');say('어젯밤 돌아온 전서구의 다리엔 얼음이 맺힌 쪽지가 묶여 있었다 — 「바다가 얼어붙고 있다. 얼음 속에 거대한 등껍질의 그림자… 가면 쓴 자가 얼음에 금을 내고 있다.」');npcCard(L,emC('🧊'),'3장 · 사라진 정찰대','⬜ 북쪽 얼음 해안(지도 ❄️)으로 가기<br>⬜ 얼음에 갇힌 정찰병 3명 구하기 — 횃불을 들고 말을 걸어 녹여요<br>🎁 다음 이야기로 이어져요',[['정찰대를 찾으러 가겠습니다',true,()=>{S.st=1;saveDirty=true;tip('🏯 천군도 삼한에서 달려왔어요: “북해라면 현무님이 잠든 곳이다. 한조, 이번엔 처음부터 함께 가자.” 🥷 한조: “물론이다, 형제여.” — 지도의 ❄️ 얼음 해안으로 가요! (횃불 3개 준비)',7000);re()}]],true);return}
+ if(!S.st){say('명예 그림자 닌자여, 마음에 걸리는 일이 있다. 북쪽 해안으로 정찰을 보낸 닌자 셋의 소식이 끊겼다.');say('어젯밤 돌아온 전서구의 다리엔 얼음이 맺힌 쪽지가 묶여 있었다 — 「바다가 얼어붙고 있다. 얼음 속에 거대한 등껍질의 그림자… 가면 쓴 자가 얼음에 금을 내고 있다.」');npcCard(L,emC('🧊'),'3장 · 사라진 정찰대','⬜ 북쪽 얼음 해안(지도 ❄️)으로 가기<br>⬜ 얼음에 갇힌 정찰병 3명 구하기 — 횃불을 손에 들고 X를 눌러 녹여요<br>🎁 다음 이야기로 이어져요',[['정찰대를 찾으러 가겠습니다',true,()=>{S.st=1;saveDirty=true;tip('🏯 천군도 삼한에서 달려왔어요: “북해라면 현무님이 잠든 곳이다. 한조, 이번엔 처음부터 함께 가자.” 🥷 한조: “물론이다, 형제여.” — 지도의 ❄️ 얼음 해안으로 가요! (횃불 3개 준비)',7000);re()}]],true);return}
  if(S.st===1){say('북쪽 얼음 해안이다. 얼음에 갇힌 정찰병은 횃불로 녹일 수 있을 것이다. 서둘러 다오.');npcCard(L,emC('🧊'),'3장 · 사라진 정찰대',`⬜ 정찰병 구출 <b class="qc">${S.sc.filter(Boolean).length}/3</b> (지도 ❄️)`,[],false);return}
  if(S.st===2){say('정찰병들이 무사히 돌아왔다. 고맙다… 하지만 얼음 동굴 깊은 곳에 가면 쓴 자가 있다고? 조심해라.');npcCard(L,emC('🧊'),'4장 · 얼음 미궁','⬜ 얼음 동굴(지도 🧊) 미궁의 가장 깊은 곳으로 가기<br>⚠️ 서리 골렘을 조심해요',[],false);return}
  if(S.st===3){say('무면… 금이 간 가면에 모래시계라. 신룡님이 말씀하신 바로 그자로군.');say('보아라, 신룡님이 마을 하늘에 와 계신다. 신룡님께서 너에게 전할 말이 있다 하셨다.');npcCard(L,emC('🐉'),'5장 · 사신의 인장','⬜ 신룡의 이야기 듣기',[['신룡의 이야기를 듣는다',true,()=>{S.st=4;saveDirty=true;closeShop();const Lq=[[0,'🐉 신룡: “용사여. 현무를 깨우려면 사신(四神)의 인장이 필요하다.”',4200],[4.4,'🐉 신룡: “청룡의 여의주와 백호의 룬은 이미 너와 인연을 맺었고, 나의 비늘도 주겠다. 하지만 마지막 하나 — 주작의 깃털은 남쪽 화산섬에 있다.”',6600],[11.2,'🐉 신룡: “화산섬 분화구 둘레의 봉화 다섯 개를 밝혀라. 그러면 주작이 너를 찾아올 것이다.” — 지도의 🌋 남쪽 화산섬으로 가요!',6400]];for(const[d,t,ms]of Lq)setTimeout(()=>tip(t,ms),d*1000);fxSparks(P.x,P.y+1.4,P.z,[0x9ae6ff,0xffffff],30,3,.4,1,2,STAR_TX)}]],true);return}
@@ -5799,7 +5807,7 @@ function e3Tick(dt){if(!MVE3||!inMV(P.x)){if(E3T.boss)e3Clear();return}const S=E
  if(S.st===6){const I=MVE3.ib,d=Math.hypot(P.x-I.x,P.z-I.z);if(!E3T.boss&&d<12&&!pDead&&P.y>SEA+1)e3BossStart();else if(E3T.boss&&!E3T.boss.fin&&(pDead||d>70)){e3Clear();tip('⏳ 무면이 시간의 틈으로 물러났어요… 빙산으로 돌아가면 결전이 다시 시작돼요',4600)}}
  if(S.st>=7&&MVT&&Math.hypot(P.x-MVT.x,P.z-MVT.z)<60){if(!mobs.some(e=>e.type==='hza'&&e.fest)){const sp=e2Spot(MVT.x-3,MVT.z+5,MVT.y);const e=addMobAt('hza',sp[0],sp[1],sp[2]);if(e){e.fest=1;e.home={x:e.x,z:e.z,r:0}}}if(!mobs.some(e=>e.type==='kog')){const sp=e2Spot(MVT.x+3,MVT.z+6,MVT.y);const e=addMobAt('kog',sp[0],sp[1],sp[2]);if(e){e.e2n=1;e.home={x:e.x,z:e.z,r:2}}}if(nightNow&&Math.random()<dt*.5)e3Firework()}}
 function e3Map(x){const S=E3(),M=MVE3;if(!M||!S.st)return;x.font='26px sans-serif';if(S.st===1)x.fillText('❄️',M.nc.x,M.nc.z);if(S.st===2)x.fillText('🧊',M.cave.x,M.cave.z);if(S.st===4)x.fillText('🌋',M.vo.x,M.vo.z);if(S.st===6)x.fillText('🐢',M.ib.x,M.ib.z)}
-function e3Cards(card,em){const S=E3();if(!S.st||S.st>=8)return 0;const st=S.st,T={1:['🧊','3장 · 사라진 정찰대',`⬜ 북쪽 얼음 해안(지도 ❄️)에서 정찰병 구출 <b class="qc">${S.sc.filter(Boolean).length}/3</b><br>💡 횃불을 들고 얼음 속 정찰병에게 말을 걸어요`],2:['🧊','4장 · 얼음 미궁','⬜ 얼음 동굴(지도 🧊) 미궁의 가장 깊은 곳으로 가기<br>⚠️ 서리 골렘'],3:['❗','5장 · 사신의 인장','⬜ 그림자 마을의 한조에게 돌아가 신룡의 이야기 듣기'],4:['🌋','5장 · 주작의 깃털',`⬜ 남쪽 화산섬(지도 🌋) 봉화 밝히기 <b class="qc">${S.br.filter(Boolean).length}/5</b><br>⚠️ 불꽃 정령`],5:['❗','6장 · 사신의 인장 완성','✅ 주작의 깃털<br>⬜ 그림자 마을의 한조에게 가기'],6:['🐢','6장 · 얼어붙은 시간','⬜ 얼어붙은 바닷길을 따라 북해의 빙산(지도 🐢)으로<br>⬜ 시계술사 무면을 막고 현무 깨우기'],7:['🎆','에필로그 · 네 신수의 축제','⬜ 삼한 마을의 천군에게 가기 — 두 마을의 축제가 열렸어요']}[st];if(!T)return 0;card(em(T[0]),T[1],T[2],[],T[0]==='❗'||st===7);return 1}
+function e3Cards(card,em){const S=E3();if(!S.st||S.st>=8)return 0;const st=S.st,T={1:S.sc.every(Boolean)?['❗','3장 · 사라진 정찰대','✅ 정찰병 구출 <b class="qc">3/3</b><br>⬜ 마지막으로 구한 정찰병의 이야기 듣기']:['🧊','3장 · 사라진 정찰대',`⬜ 북쪽 얼음 해안(지도 ❄️)에서 정찰병 구출 <b class="qc">${S.sc.filter(Boolean).length}/3</b><br>💡 횃불을 손에 들고 얼음 속 정찰병에게 ✖ X를 눌러요`],2:['🧊','4장 · 얼음 미궁','⬜ 얼음 동굴(지도 🧊) 미궁의 가장 깊은 곳으로 가기<br>⚠️ 서리 골렘'],3:['❗','5장 · 사신의 인장','⬜ 그림자 마을의 한조에게 돌아가 신룡의 이야기 듣기'],4:['🌋','5장 · 주작의 깃털',`⬜ 남쪽 화산섬(지도 🌋) 봉화 밝히기 <b class="qc">${S.br.filter(Boolean).length}/5</b><br>⚠️ 불꽃 정령`],5:['❗','6장 · 사신의 인장 완성','✅ 주작의 깃털<br>⬜ 그림자 마을의 한조에게 가기'],6:['🐢','6장 · 얼어붙은 시간','⬜ 얼어붙은 바닷길을 따라 북해의 빙산(지도 🐢)으로<br>⬜ 시계술사 무면을 막고 현무 깨우기'],7:['🎆','에필로그 · 네 신수의 축제','⬜ 삼한 마을의 천군에게 가기 — 두 마을의 축제가 열렸어요']}[st];if(!T)return 0;card(em(T[0]),T[1],T[2],[],T[0]==='❗'||st===7);return 1}
 
 
 /* ===== v172: 1인칭 확장 시점 — 파니니 투영(왜곡 없는 넓은 시야) ===== */
@@ -6546,8 +6554,25 @@ BVM.totem=()=>{const K=BVM.kit(),W1='#7a5030',W2='#5a3a20',RD='#c83a2a',BL='#3a8
 
 BVM.ds=R=>{const M=new Map(),C=new Map();for(const[k,c]of R.M){const[x,y,z]=k.split(',').map(Number);const q=Math.floor(x/2)+','+Math.floor(y/2)+','+Math.floor(z/2);let o=C.get(q);if(!o){o={};C.set(q,o)}o[c]=(o[c]||0)+1}for(const[q,o]of C){let b=null,bn=0;for(const c in o)if(o[c]>bn){bn=o[c];b=c}if(bn>=2)M.set(q,b)}return{M}};
 BVM.mir=R=>{const M=new Map();for(const[k,c]of R.M){const[x,y,z]=k.split(',');M.set((-x)+','+y+','+z,c)}return{M}};
+BVM.frostGolem=()=>{const K=BVM.kit(),N=BVM.n,I1='#bfe6ff',I2='#8ac8f0',I3='#5e9ed6',DK='#34689c',WH='#f4fbff',SN='#ffffff',GL='#7fe8ff',CO='#eaffff';
+ const ice=(x,y,z)=>{const n=N(x,y,z,11);return n===0?WH:n<3?I3:n<7?I2:I1};
+ for(const s of[1,-1]){K.box(s*1,s*4,0,7,-2,2,(x,y,z)=>y<=1?(N(x,y,z,3)?I3:DK):ice(x,y,z));K.box(s*1,s*4,0,1,2,3,I3);for(const dx of[1,3])K.put(s*(dx+.5),0,4,WH)}
+ K.box(-4,4,7,11,-3,3,ice);
+ K.ell(0,16,0,6.6,5.2,4.2,(x,y,z)=>{if(Math.abs(x+y*.6-z)%6===0&&N(x,y,z,3)===0)return DK;return ice(x,y,z)});
+ for(let y=14;y<=18;y++)for(let x=-2;x<=2;x++){const d=Math.abs(x)+Math.abs(y-16);if(d<=2)K.put(x,y,4.6,d===0?CO:d===1?GL:'#4fc8f0')}
+ K.put(0,16,5,CO);
+ K.box(-3,3,22,27,-3,3,(x,y,z)=>y===27?SN:y===26&&N(x,y,z,2)?SN:ice(x,y,z));K.box(-2,2,20,21,-2,2,I2);
+ K.box(-3,3,25,25,3,3,WH);for(const s of[1,-1]){K.put(s*1.5,24,3,GL);K.put(s*1.5,23,3,'#c8faff')}K.box(-1,1,22,22,3,3,DK);
+ for(const x of[-2,-1,0,1,2])for(let k=0;k<(x===0?3:2);k++)K.put(x,21-k,3,k?WH:I1);
+ const spike=(x,y,z,dx,dy,dz,L,c)=>{for(let i=0;i<L;i++){const r=(L-i)/L;K.put(x+dx*i,y+dy*i,z+dz*i,i>=L-2?WH:c);if(r>.6){K.put(x+dx*i+1,y+dy*i,z+dz*i,c);K.put(x+dx*i,y+dy*i,z+dz*i-1,c)}}};
+ for(const s of[1,-1]){spike(s*6,19,0,s*.35,1,0,7,I2);spike(s*7,18,-2,s*.6,.9,-.2,6,I1);spike(s*5,20,2,s*.2,1,.25,5,I1)}
+ spike(0,20,-4,0,1,-.4,6,I2);spike(-3,18,-4,-.2,.9,-.5,5,I1);spike(3,18,-4,.2,.9,-.5,5,I1);spike(0,14,-5,0,.6,-.8,4,I1);
+ for(const s of[1,-1]){K.box(s*6,s*9,18,21,-3,3,ice);K.box(s*7,s*9,11,17,-2,2,ice);K.box(s*6,s*10,5,10,-3,3,(x,y,z)=>y===5?I3:ice(x,y,z));
+  for(const z of[-2,0,2])K.put(s*8,4,z,WH);for(const z of[-2,0,2]){K.put(s*10.6,7,z,WH);K.put(s*11.4,7,z,SN)}
+  for(const[z,l]of[[-1,3],[1,2]])for(let k=1;k<=l;k++)K.put(s*7,11-k*.01-k,z,k===l?SN:WH)}
+ return{M:K.M}};
 const VXINV=new THREE.MeshBasicMaterial({visible:false});const VXSK={abyss:{b:()=>BVM.bel(),fit:'h',hideT:1},vdragon:{b:()=>BVM.ds(BVM.dragon()),fit:'z'},magmalord:{b:()=>BVM.mir(BVM.magma2()),fit:'h',excl:'ham'},orcking:{b:()=>BVM.mir(BVM.orc4()),fit:'h'},megalodon:{b:()=>BVM.mego2(1),fit:'z'},nagaq:{b:()=>BVM.naga2(1),fit:'z'},sandworm:{b:()=>BVM.ds(BVM.worm4(1)),fit:'h'},
- imp:{b:()=>BVM.imp(),fit:'h'},orc:{b:()=>BVM.orcGrunt(false),fit:'h'},orcaxe:{b:()=>BVM.orcGrunt(true),fit:'h'},magma:{b:()=>BVM.cube(),fit:'h'},naga:{b:()=>BVM.nagaGuard(),fit:'z'},otem:{b:()=>BVM.totem(),fit:'h'}};
+ imp:{b:()=>BVM.imp(),fit:'h'},orc:{b:()=>BVM.orcGrunt(false),fit:'h'},orcaxe:{b:()=>BVM.orcGrunt(true),fit:'h'},magma:{b:()=>BVM.cube(),fit:'h'},naga:{b:()=>BVM.nagaGuard(),fit:'z'},otem:{b:()=>BVM.totem(),fit:'h'},fgol:{b:()=>BVM.frostGolem(),fit:'h'}};
 const VXSKC={};
 const VXAS={vdragon:(e,v,W)=>{if(Math.abs(v.x)>.75&&v.y>1.25&&e.wings){const w=e.wings.find(q=>q.sd===Math.sign(v.x));if(w)return Math.abs(v.x)>2.5?w.w2:w.w}if(v.z<-1.5&&e.tail&&e.tail.length)return W.near(e.tail,v);if(v.z>1.6&&e.head&&v.y>1.2)return v.z>2.3?e.head:(e.neck||null);return null},
  megalodon:(e,v)=>v.z<-1.1&&e.tail?e.tail:(v.z>1.3&&e.head?e.head:null),
@@ -6588,8 +6613,10 @@ function hzJournal(plain){const t2=(Q.e2&&Q.e2.tr)||0,st=(Q.e3&&Q.e3.st)||0,E=[]
   if(trial||t2<6)return hzRender(E)}
  n('한조의 세 가지 시험을 모두 통과해 「명예 그림자 닌자」가 되었어요.');
  h('3장 · 사라진 정찰대');q(H,'명예 그림자 닌자여, 마음에 걸리는 일이 있다. 북쪽 해안으로 정찰을 보낸 닌자 셋의 소식이 끊겼다.');q(H,'어젯밤 돌아온 전서구의 다리엔 얼음이 맺힌 쪽지가 묶여 있었다 — 「바다가 얼어붙고 있다. 얼음 속에 거대한 등껍질의 그림자… 가면 쓴 자가 얼음에 금을 내고 있다.」');q(M,'북해라면 현무님이 잠든 곳이다. 한조, 이번엔 처음부터 함께 가자.');
- if(st<=1){q(H,'북쪽 얼음 해안이다. 얼음에 갇힌 정찰병은 횃불로 녹일 수 있을 것이다. 서둘러 다오.');q(M,'얼음에 갇힌 정찰병은 횃불로 녹일 수 있을 게다. 나도 곧 뒤따라가마.');n('횃불은 막대기 1개와 석탄 1개로 만들 수 있어요.');return hzRender(E)}
- q('🥷 정찰 닌자','살았습니다… 용사님, 한조님께 감사를 전해 주십시오.');
+ const SC='🥷 정찰 닌자',sn=((Q.e3&&Q.e3.sc)||[]).filter(Boolean).length,s3=[[SC,'저는 가면 쓴 자를 쫓아 저 얼음 동굴 입구까지 갔었습니다. 그자가 모래시계를 뒤집자 동굴 벽이 저절로 자라나 길이 미궁처럼 얽혀 버렸지요.'],[SC,'미궁 안에는 그자가 얼음으로 빚은 서리 골렘들이 지키고 있습니다. 그리고 가장 깊은 곳에서… 수많은 사람이 한꺼번에 웃는 듯한 목소리가 들렸습니다.']];
+ if(st<=1){q(H,'북쪽 얼음 해안이다. 얼음에 갇힌 정찰병은 횃불로 녹일 수 있을 것이다. 서둘러 다오.');q(M,'얼음에 갇힌 정찰병은 횃불로 녹일 수 있을 게다. 나도 곧 뒤따라가마.');n('횃불은 막대기 1개와 석탄 1개로 만들 수 있어요. 손에 들고 얼음을 향해 X!');
+  if(sn>=1)q(SC,'얼음 속에서도 들렸습니다 — 모래가 흘러내리는 듯한 사각사각 소리가… 나머지 둘도 이 근처에 있을 겁니다!');if(sn>=2)q(SC,'가면 쓴 자가 손짓하자 파도가 그대로 얼어붙었습니다. 그자 손엔 작은 모래시계가 들려 있었지요… 마지막 동료는 그자를 쫓아 동굴 쪽으로 갔습니다!');if(sn>=3){for(const[w,t]of s3)q(w,t);n('마지막으로 구한 정찰병이 할 이야기가 더 있는 것 같아요.')}return hzRender(E)}
+ for(const[w,t]of s3)q(w,t);q(SC,'용사님, 부디 그자를 쫓아 주십시오 — 그자를 놓치면 북해 전체가 멈춰 버릴지도 모릅니다!');
  h('4장 · 얼음 미궁');q(H,'정찰병들이 무사히 돌아왔다. 고맙다… 하지만 얼음 동굴 깊은 곳에 가면 쓴 자가 있다고? 조심해라.');
  if(st<=2){q(M,'그 얼음 동굴 깊은 곳… 가면 쓴 자의 기척이 느껴진다. 조심해라.');return hzRender(E)}
  q('⏳ 무면','청룡은 바다에, 백호는 돌 속에, 흑룡은 어둠 속에. 신수란 원래 잠들어 있어야 아름다운 법이지. 나는 그저… 영원히 멈춘 시간을 선물하고 싶을 뿐이다.');q('⏳ 무면','북쪽 바다의 현무가 깨어나기 전에 다시 만나지. 그땐 너의 시간도 멈춰 주마.');
