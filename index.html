@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v229</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v230</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -1945,10 +1945,10 @@ function glideStep(dt){if(bossFightNow()){P.glide=false;tip('🚫 보스전이 �
  const inW=get(Math.floor(P.x),Math.floor(P.y+.4),Math.floor(P.z))===WATER;
  if(P.ground||inW){P.glide=false;P.vx*=.3;P.vz*=.3;tip(inW?'첨벙!':'착지!')}}
 const pInW=()=>get(Math.floor(P.x),Math.floor(P.y+.4),Math.floor(P.z))===WATER;
-function toggleFly(){if(ferryRide||grab)return;if(P.swim&&!pInW()){P.swim=false;document.body.classList.remove('swimdive')}if(pInW()){P.swim=!P.swim;document.body.classList.toggle('swimdive',!!P.swim);if(P.swim){P.fly=false;document.body.classList.remove('flying');tip('🏊 수영 모드 — 바라보는 방향으로 헤엄쳐요 · 점프 위로 · 내려 아래로',3200);sfx('swim');fxSparks(P.x,P.y+1,P.z,[0xcff0ff,0xffffff],10,1.4,.2,.6,-1)}else tip('수영 모드 꺼짐',1400);return}if(diff>0&&!inBuild(P.x,P.z)){if(hasWings()){if(P.glide)boost();else if(P.ground){P.vy=9.4;P.ground=false;glideArm=true}else startGlide()}else tip('약간 어려움부터는 겉날개를 입어야 날 수 있어요 — 깃털 6 + 가죽 4로 제작대에서 만들어요',4200);return}
+function toggleFly(){if(ferryRide||grab)return;if(P.swim&&!pInW()){P.swim=false;document.body.classList.remove('swimdive')}if(pInW()){P.swim=!P.swim;document.body.classList.toggle('swimdive',!!P.swim);if(P.swim){P.fly=false;document.body.classList.remove('flying');tip('🏊 수영 모드 — 바라보는 방향으로 헤엄쳐요 · 점프 위로 · 내려 아래로',3200);sfx('swim');fxSparks(P.x,P.y+1,P.z,[0xcff0ff,0xffffff],10,1.4,.2,.6,-1)}else tip('수영 모드 꺼짐',1400);return}if(diff>0&&!inBuild(P.x,P.z)){if(hasWings()){if(P.glide)boost();else if(P.ground){P.vy=10.6;P.ground=false;glideArm=true}else startGlide()}else tip('약간 어려움부터는 겉날개를 입어야 날 수 있어요 — 깃털 6 + 가죽 4로 제작대에서 만들어요',4200);return}
  P.fly=!P.fly;P.vy=0;document.body.classList.toggle('flying',P.fly);tip(P.fly?'날기 켜짐 — 점프로 올라가요':'날기 꺼짐')}
 addEventListener('keydown',e=>{if(PN)return;if(EX){if(e.code==='Escape')exClose();return}if(btl){if(!e.repeat){if(e.code==='Space'||e.code==='KeyJ')btlAct('atk');else if(e.code==='KeyK'||e.code==='KeyE')btlAct('ch');else if(e.code==='KeyL'||e.code==='KeyQ')btlAct('sh')}e.preventDefault();return}if(e.code==='KeyQ'&&!e.repeat&&!shopOpen&&!nameOpen){shieldSkill()}if(shopOpen){if(e.code==='Escape')closeShop();return}if(nameOpen){if(e.code==='Enter')nameOk();else if(e.code==='Escape')nameClose();return}if(e.code==='KeyG'&&!paused&&!e.repeat){petAttack();return}if((e.code==='KeyV'||e.code==='F5')&&!paused&&!e.repeat){e.preventDefault();toggleView();return}if(e.code==='Escape'&&invOpen){closeInv();return}if(riding&&(e.code==='ShiftLeft'||e.code==='ShiftRight')&&!paused){dismount();return}if(e.code==='Escape'&&craftOpen){closeCraft();return}if(e.code==='KeyC'&&!paused&&!e.repeat&&!P.fly){craftOpen?closeCraft():openCraft(false);return}if(paused)return;keys[e.code]=1;
- if(e.code==='KeyF'&&!e.repeat)toggleFly();if(e.code==='Space'&&!e.repeat&&diff>0&&hasWings()&&!P.ground&&!P.glide&&!riding)startGlide();if(/^Digit[1-9]$/.test(e.code))select(+e.code.slice(5)-1);if(e.code==='KeyE'&&!e.repeat)invOpen?closeInv():openInv();
+ if(e.code==='KeyF'&&!e.repeat)toggleFly();if(/^Digit[1-9]$/.test(e.code))select(+e.code.slice(5)-1);if(e.code==='KeyE'&&!e.repeat)invOpen?closeInv():openInv();
  if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>{keys[e.code]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;jumpBtn=downBtn=brkHeld=plcHeld=false;releasePrimary()});
@@ -1987,7 +1987,7 @@ cv.addEventListener('touchend',tend);cv.addEventListener('touchcancel',tend);
 document.querySelectorAll('[data-b]').forEach(b=>{const k=b.dataset.b;
  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.add('on');if(paused)return;
   if(k.startsWith('b_')){BK[k.slice(2)]=1;return}
-  if(k==='jump'){jumpBtn=true;if(diff>0&&hasWings()&&!P.ground&&!P.glide&&!riding)startGlide()}else if(k==='down')downBtn=true;else if(k==='sit'){if(riding){dismount();return}if(P.fly||P.swim||P.glide||pInW())downBtn=true;else if(P.ground){P.sit=!P.sit;tone('sine',P.sit?300:420,P.sit?200:520,.12,.04)}}else if(k==='fly'){const t=performance.now();if(t-flyTapT<400&&diff>0&&hasWings()&&!pInW()&&!inBuild(P.x,P.z)){if(!P.glide)startGlide();boostCd=0;boost();flyTapT=0}else{toggleFly();flyTapT=t}}else if(k==='brk'){brkHeld=true;pressPrimary()}else if(k==='plc'){plcHeld=true;placeB();lastPlc=performance.now()}});
+  if(k==='jump'){jumpBtn=true}else if(k==='down')downBtn=true;else if(k==='sit'){if(riding){dismount();return}if(P.fly||P.swim||P.glide||pInW())downBtn=true;else if(P.ground){P.sit=!P.sit;tone('sine',P.sit?300:420,P.sit?200:520,.12,.04)}}else if(k==='fly'){const t=performance.now();if(t-flyTapT<400&&diff>0&&hasWings()&&!pInW()&&!inBuild(P.x,P.z)){if(!P.glide)startGlide();boostCd=0;boost();flyTapT=0}else{toggleFly();flyTapT=t}}else if(k==='brk'){brkHeld=true;pressPrimary()}else if(k==='plc'){plcHeld=true;placeB();lastPlc=performance.now()}});
  const off=()=>{b.classList.remove('on');if(k.startsWith('b_'))BK[k.slice(2)]=0;if(k==='jump')jumpBtn=false;if(k==='down'||k==='sit')downBtn=false;if(k==='brk'){brkHeld=false;releasePrimary()}if(k==='plc')plcHeld=false};
  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,off))});
 /* --- 실제 컨트롤러(게임패드) — 화면 가상 패드 버튼을 그대로 눌러 줘요 --- */
@@ -5723,7 +5723,7 @@ const E3LT={1:'한조, 그리고 용사에게. 북해가 얼어붙었다는 소�
  4:'서고에서 찾았다. 「주작님은 맑은 불꽃을 지닌 자에게만 모습을 보이신다. 봉화는 평범한 불로는 타오르지 않으니, 불꽃 정령이 남긴 맑은 불씨로 횃불을 정화하라.」 봉화 둘레를 떠도는 불꽃 정령들은 아마 주작님의 시험일 것이다. 용사여, 너라면 할 수 있다.',
  5:'사신의 인장이 모두 모였다니! 이번 결전만큼은 서한으로 끝낼 수 없다. 나도 삼한의 무사들을 이끌고 북해의 빙산으로 가겠다. 한조, 빙산에서 만나자. 이번엔 우리 셋이 함께다.'};
 const E3LM={1:'용사님, 삼한의 천군님께서 보내신 서한입니다. 천군님은 삼한을 지키셔야 해서, 저를 대신 보내셨지요.',2:'천군님께 정찰대 소식을 전했더니 곧바로 답장이 왔습니다.',3:'신룡님께서 오셨다는 소식에 천군님도 몹시 놀라셨습니다. 서한을 읽어 드리지요.',4:'천군님께서 삼한의 서고를 밤새 뒤지셨답니다. 주작님에 대한 기록을 찾으셨어요!',5:'천군님께서 직접 나서신답니다! 저도 먼저 빙산으로 가서 길을 살피겠습니다.'};
-function e3MjDraw(L,say){const S=E3(),st=S.st;if(!(st>=1&&st<=5)){say('천군님의 명으로 그림자 마을에 머물고 있습니다.');return}say(E3LM[st]);const p=document.createElement('p');p.className='qsay';p.style.cssText='background:#f2e6c41a;border-left:3px solid #ffd88a;padding:6px 10px;border-radius:6px;font-style:normal';p.textContent='📜 천군의 서한 — 「'+E3LT[st]+'」';L.appendChild(p);
+function e3MjDraw(L,say){const S=E3(),st=S.st;if(!(st>=1&&st<=5)){say('천군님의 명으로 그림자 마을에 머물고 있습니다.');return}say(E3LM[st]);const p=document.createElement('p');p.className='qsay';p.style.cssText='background:#f6ead0;color:#3a2a10;border:2px solid #c8a040;border-left:6px solid #a8382e;padding:8px 12px;border-radius:8px;font-style:normal;font-weight:700;opacity:1';p.textContent='📜 천군의 서한 — 「'+E3LT[st]+'」';L.appendChild(p);
  if((S.lt||0)<st){S.lt=st;saveDirty=true}}
 function e3Scout(e){const S=E3(),i=e.si,all=S.sc.every(Boolean);
  if(S.st===1&&S.sc[i]&&all){if(S.g4==null)S.g4=i;if(S.g4===i){e2Who='fsc';E3T.sci=i;openShop('e2')}else tip('🥷 정찰 닌자: “마지막으로 구해 주신 동료가 얼음 동굴에서 본 것을 전하고 싶어 합니다. 그 친구에게 가 보십시오.”',4200);return}
