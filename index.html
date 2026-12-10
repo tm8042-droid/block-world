@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v226</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v228</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -2717,7 +2717,7 @@ function updMob(e,dt){if(e.type==='mcart'){if(!cartRide||cartRide.e!==e){e.g.pos
  if(e.type==='chicken')e.arms.forEach((g,i)=>g.rotation.z=(i?1:-1)*(e.ground?.1:.9+Math.sin(e.t*30)*.6));
  if(e.type==='zombie'){const s=e.swing>0?(e.swing-=dt):0;e.arms.forEach(g=>g.rotation.x=-Math.PI/2+Math.sin(e.t*2)*.06-(s>0?.5:0))}
  if(e.head&&e.type!=='mush'&&e.type!=='spider'){e.head.rotation.y=Math.max(-.6,Math.min(.6,angL(0,Math.atan2(dx,dz)-e.yaw,1)))*(dist<8?1:0)}
- e.g.position.set(e.x,e.y,e.z);if(e.karms)krakAnim(e,dt);if(e.tents)e.tents.forEach((g,i)=>{g.rotation.x=.5+Math.sin(e.t*2.2+i*.8)*.35;let c=g.children[0];while(c){c.rotation.x=Math.sin(e.t*2.6+i)*.25;c=c.children.find(q=>q.isGroup)}});if(e.hov){e.g.position.y+=1+Math.sin(e.t*2.6)*.12;if(e.wing)e.wing.forEach((w,i)=>w.rotation.z=(i?-1:1)*(.15+Math.sin(e.t*13)*.55))}e.g.rotation.y=e.yaw;{const hs=e.hurtT>.3?(e.hurtT-.3)/.15:0;e.g.scale.set(1+hs*.14,1-hs*.16,1+hs*.14)}
+ e.g.position.set(e.x,e.y,e.z);if(e.karms)krakAnim(e,dt);if(e.tents)e.tents.forEach((g,i)=>{g.rotation.x=.5+Math.sin(e.t*2.2+i*.8)*.35;let c=g.children[0];while(c){c.rotation.x=Math.sin(e.t*2.6+i)*.25;c=c.children.find(q=>q.isGroup)}});if(e.hov){e.g.position.y+=1+Math.sin(e.t*2.6)*.12;if(e.wing)e.wing.forEach((w,i)=>w.rotation.z=(i?-1:1)*(.15+Math.sin(e.t*13)*.55))}e.g.rotation.y=e.yaw;{const hs=e.hurtT>.3?(e.hurtT-.3)/.15:0;const vs=e.vs||1;e.g.scale.set(vs*(1+hs*.14),vs*(1-hs*.16),vs*(1+hs*.14))}
  const fz=e.fuse>0;e.g.scale.setScalar((fz?1+e.fuse*.14+Math.sin(e.fuse*30)*.03:1)*(e.sc||1)*(e.capS??1));
  const tint=e.hurtT>0?.6:fz&&Math.floor(e.fuse*8)%2?.9:0;if(tint!==e.tint){e.tint=tint;e.mats.forEach(m=>m.emissive.setRGB(tint,fz&&e.hurtT<=0?tint:0,fz&&e.hurtT<=0?tint:0))}
  if(e.frostT>0){e.frostT-=dt;e.vx*=1-Math.min(1,dt*5);e.vz*=1-Math.min(1,dt*5);if(e.hurtT<=0){e.mats.forEach(m=>m.emissive.setRGB(.08,.3,.5));e.tint=-1}if(Math.random()<dt*6)fxSparks(e.x,e.y+e.h*.6,e.z,ELC.ice,1,.5,.22,.5,0,STAR_TX)}
@@ -5448,10 +5448,11 @@ function e2Ground(x,z){const c=mvColumn(x,z),X=Math.floor(x),Z=Math.floor(z);for
 function e2Put(t,dx,dz,r,f){const sp=e2Spot(MVSV.x+dx,MVSV.z+dz,MVSV.y),e=addMobAt(t,sp[0],sp[1],sp[2]);if(!e)return null;e.e2n=MT[t].npc&&t!=='sgd'&&t!=='htc'&&t!=='pcl'?1:0;e.home={x:e.x,z:e.z,r:r||0};if(f!=null){e.face=e.yaw=f}e.g.position.set(e.x,e.y,e.z);return e}
 function svNpcs(){if(!e2On()||!inMV(P.x)||Math.hypot(MVSV.x-P.x,MVSV.z-P.z)>110)return;
  if(!mobs.some(e=>e.type==='hzh')&&!E2T.cl)e2Put('hzh',2.5,0,0,Math.PI/2);if(!mobs.some(e=>e.type==='tes'))e2Put('tes',-8,6,0,0);if(!mobs.some(e=>e.type==='kog'))e2Put('kog',7,7,3,0);if(!mobs.some(e=>e.type==='orin'))e2Put('orin',-6,-8,0,Math.PI);
+ {const st=(Q.e3&&Q.e3.st)||0,mj=mobs.find(e=>e.type==='mjin');if(st>=1&&st<=5){if(!mj)e2Put('mjin',2.5,2.4,0,Math.PI/2)}else if(mj)removeMob(mj)}
  const n=mobs.filter(e=>e.type==='svv').length;for(let i=n;i<4;i++){const v=e2Put('svv',[-4,5,-9,9][i],[4,-5,-2,1][i],9);if(v)v.home={x:MVSV.x,z:MVSV.z,r:10}}}
 function e2State(t){if(t==='farmer'){const F=Q.fm||{};return!F.st?'?':F.st===1&&fmCount()>=100?'!':''}const S=E2(),all=S.t===2&&S.k===2&&S.o===2;
  if(t==='tes')return!S.t?'?':S.t===1&&(Q.qi.lcry||0)>=3?'!':S.t===2?(!Q.ns?'?':Q.ns===2?'!':''):'';if(t==='kog')return!S.k?'?':S.k===1&&Q.qi.ktre?'!':'';if(t==='orin')return!S.o?'?':S.o===1&&(Q.qi.mflw||0)>=5?'!':'';
- if(t==='hzh')return!S.hv?'!':all&&!S.tr?'?':S.tr===2||S.tr===4?'!':'';return''}
+ if(t==='hzh')return!S.hv?'!':all&&!S.tr?'?':S.tr===2||S.tr===4?'!':'';if(t==='mjin'){const T=Q.e3||{};return T.st>=1&&T.st<=5&&(T.lt||0)<T.st?'!':''}return''}
 /* ---- 퀘스트 물건 ---- */
 function e2PickSpots(n,kind){const out=[];for(let k=0;k<1500&&out.length<n;k++){const a=Math.random()*6.283,r=kind==='m'?35+Math.random()*95:kind==='c'?22+Math.random()*22:12+Math.random()*26,x=MVSV.x+Math.cos(a)*r,z=MVSV.z+Math.sin(a)*r;if(x<MV0+6||x>BW-6||z<6||z>BD-6)continue;const c=mvColumn(x,z);
   if(kind==='m'?c.t!=='mvmtn':!(c.t==='mvforest'||c.t==='mvplains'))continue;if(out.some(p=>Math.hypot(p[0]-x,p[2]-z)<(kind==='m'?18:6)))continue;let y;if(kind==='m'){y=wTop(x,z,BH-1);if(y<SEA+6)continue}else{y=e2Ground(x,z);if(y==null)continue}out.push([Math.floor(x)+.5,y,Math.floor(z)+.5])}
@@ -5487,7 +5488,7 @@ function e2PickTry(){if(!e2G||!inMV(P.x))return false;const S=E2();let best=null
  if(S.og[m.i])return false;S.og[m.i]=1;Q.qi.mflw=(Q.qi.mflw||0)+1;e2Hot('mflw');saveDirty=true;fxSparks(m.p[0],m.p[1]+.6,m.p[2],[0xa0c8ff,0xfff0a0],20,2.4,.4,.9,2);tone('sine',1046,1568,.25,.04);tip(`🌙 달빛 이슬꽃 ${Math.min(5,Q.qi.mflw)}/5`+(Q.qi.mflw>=5?' — 모두 모았어요! 약초꾼 오린 할머니에게 가져가요':''),2600);swingT=.3;return true}
 /* ---- 대화 ---- */
 function e2Talk(e){e2Who=e.type;if(e.type==='fsc'){e3Scout(e);return}if(e.type==='svv'){const L=['흑룡님이 신룡으로 돌아오셨대요! 마을에 다시 등불이 켜졌어요.','용사님 덕분에 숨어 지내던 가족들이 돌아왔어요. 고마워요!','한조님이 예전처럼 웃으셔서 다행이에요.','삼한 사람들과 다시 장을 열 수 있으면 좋겠어요.','밤에 숲에서 은은하게 빛나는 꽃을 본 적 있나요? 오린 할머니가 찾던데…'];tip('🥷 그림자 마을 주민: “'+L[(e.ln=((e.ln??-1)+1))%L.length]+'”',4200);return}openShop('e2')}
-function drawE2(L){const S=E2(),t=e2Who,say=x=>{const p=document.createElement('p');p.className='qsay';p.textContent='“'+x+'”';L.appendChild(p)},re=()=>{if(shopOpen)drawShop()},T={hzh:'🥷 그림자 마을 수장 · 핫토리 한조',tes:'⚒️ 닌자 대장장이 텟사이',kog:'🧒 꼬마 닌자 코가네',orin:'👵 약초꾼 오린 할머니',farmer:'🌾 사막 농부 만석',fsc:'🥷 북해 정찰 닌자'};$('shopT').textContent=T[t]||'';$('shopTabs').innerHTML='';$('shopCoin').textContent='🤝 우호';if(t==='farmer'){fmDraw(L,say,re);return}if(t==='fsc'){e3ScoutDraw(L,say,re);return}
+function drawE2(L){const S=E2(),t=e2Who,say=x=>{const p=document.createElement('p');p.className='qsay';p.textContent='“'+x+'”';L.appendChild(p)},re=()=>{if(shopOpen)drawShop()},T={hzh:'🥷 그림자 마을 수장 · 핫토리 한조',tes:'⚒️ 닌자 대장장이 텟사이',kog:'🧒 꼬마 닌자 코가네',orin:'👵 약초꾼 오린 할머니',farmer:'🌾 사막 농부 만석',fsc:'🥷 북해 정찰 닌자',mjin:'📜 천군의 전령 무진'};$('shopT').textContent=T[t]||'';$('shopTabs').innerHTML='';$('shopCoin').textContent='🤝 우호';if(t==='farmer'){fmDraw(L,say,re);return}if(t==='fsc'){e3ScoutDraw(L,say,re);return}if(t==='mjin'){e3MjDraw(L,say);return}
  if(t==='tes'){if(!S.t){say('용사님… 그동안 우리 마을이 저지른 무례를 용서해 주십시오. 사죄의 뜻으로 부탁 하나만 드려도 되겠습니까?');say('흑룡님이 미쳐 있던 동안 대장간의 불이 꺼져 버렸습니다. 다시 지피려면 산맥 봉우리에서 붉게 빛나는 용암 수정 세 개가 필요합니다.');npcCard(L,emC('🔥'),'대장간의 불씨','⬜ 산맥 봉우리의 용암 수정 3개 가져오기 (지도 🔥)<br>🎁 코인 600 · 다이아몬드 2',[['돕겠습니다',true,()=>{S.t=1;S.lc=e2PickSpots(3,'m');S.lg=[0,0,0];saveDirty=true;tip('🔥 지도에 🔥로 용암 수정의 위치가 표시됐어요 — 산맥 봉우리로 가요!',3600);re()}]],true);return}
   if(S.t===1){const n=Q.qi.lcry||0;say(n>=3?'오오, 이 붉은빛…! 틀림없는 용암 수정입니다!':'용암 수정은 산맥 봉우리 근처에서 붉게 빛나고 있을 겁니다. 지도에 🔥로 표시해 두었지요.');npcCard(L,emC('🔥'),'대장간의 불씨',`${n>=3?'✅':'⬜'} 용암 수정 <b class="qc">${Math.min(n,3)}/3</b>`,n>=3?[['용암 수정 건네기',true,()=>{S.t=2;delete Q.qi.lcry;remHot('lcry');mats.coin=(mats.coin||0)+600;mats.diamond=(mats.diamond||0)+2;Q.done=Q.done||[];Q.done.push({t:'텟사이 · 대장간의 불씨',rw:'코인 600 · 다이아몬드 2'});saveDirty=true;coinSfx();buildBar();const e=mobs.find(m=>m.type==='tes');if(e){fxSparks(e.x,e.y+1,e.z,[0xff6a20,0xffd060,0xffffff],40,3.5,.4,1.1,2);fxFlash(e.x,e.y+1,e.z,0xff7020,4,.4)}[392,523,659].forEach((f,i)=>tone('triangle',f,f,.25,.05,i*.1));qCelebrate('대장간에 다시 불이 붙었어요! (코인 +600 · 다이아몬드 +2)');e2AllCheck();re()}]]:[],n>=3);return}
   if(S.t===2){nsDraw(L,say,re);return}
@@ -5710,6 +5711,20 @@ function e3Meshes(){const S=E3(),M=MVE3;if(!M)return;if(!e3G){e3G={br:[],tt:null
  const t=performance.now()/1000;e3G.br.forEach((g,i)=>{const lit=!!(S.br||[])[i];g.userData.f.visible=lit;if(lit)g.userData.f.scale.set(1,1+Math.sin(t*9+i)*.12,1)});
  const tt=e3G.tt;if(tt){const awake=S.st>=7;tt.userData.ice.visible=!awake&&!E3T.thaw;if(awake||E3T.thaw){const k=E3T.thaw?Math.min(1,(t-E3T.thaw)/3):1;tt.position.y=M.ib.y+k*.6}tt.userData.snakeHead.rotation.y=Math.sin(t*1.2)*.4}}
 /* ---- 3장: 정찰대 ---- */
+/* v227: 천군의 전령 무진 — 서한으로 한조와 공조 (3~5장) */
+MT.mjin={hp:99,w:.3,h:2,speed:0,npc:1,build(e){rbHum(e,{skin:'#e0b088',torso:'#2e4a7a',arm:'#2e4a7a',leg:'#2a2a34',belt:'#c8a040',face:'smirk',collar:'#e8dcc0',hair:false});const hd=e.head;
+ for(let k=0;k<3;k++)pbx(e,.58,.03,.3,'#24385e',0,.96+k*.14,0);for(const a of[1,-1])pbx(e,.28,.05,.28,'#c8a040',a*.4,1.42,0);
+ pbx(e,.36,.22,.36,'#1a1a22',0,.36,0,hd);pbx(e,.9,.035,.9,'#22222c',0,.24,0,hd);pbx(e,.38,.04,.38,'#c8a040',0,.27,0,hd);const pl=pbx(e,.06,.12,.06,'#c8302a',0,.52,0,hd);for(const a of[1,-1])pbx(e,.03,.26,.03,'#c8302a',a*.2,.08,.2,hd);
+ const sc=new THREE.Group();sc.position.set(0,-.6,.12);e.arms[1].add(sc);pbx(e,.08,.34,.08,'#f2e6c4',0,0,0,sc);pbx(e,.1,.05,.1,'#a8382e',0,.18,0,sc);pbx(e,.1,.05,.1,'#a8382e',0,-.18,0,sc);
+ npcLabel(e,'📜 천군의 전령 무진','#ffd88a');questMark(e)}};
+const E3LT={1:'한조, 그리고 용사에게. 북해가 얼어붙었다는 소식을 들었다. 그곳은 현무님이 잠드신 곳이다. 나는 삼한을 비울 수 없어, 내 심복 무진을 남겨 둔다. 그를 통해 소식을 주고받자. 얼음에 갇힌 자는 횃불의 불꽃으로 녹일 수 있을 것이다.',
+ 2:'정찰병들이 무사하다니 다행이다. 삼한의 옛 기록에 이런 구절이 있더군 — 「모래시계를 든 가면의 사내가 나타나면, 시간이 얼어붙는다.」 미궁 깊은 곳에서 그자를 만나거든 결코 방심하지 마라.',
+ 3:'무면이라… 흑룡님을 뒤틀었던 진짜 원흉이 그자였구나. 신룡님께서 그림자 마을 하늘에 와 계신다고 들었다. 신룡님의 말씀을 한 마디도 놓치지 말고 들어라.',
+ 4:'서고에서 찾았다. 「주작님은 맑은 불꽃을 지닌 자에게만 모습을 보이신다.」 봉화 둘레를 떠도는 불꽃 정령들은 아마 주작님의 시험일 것이다. 용사여, 너라면 할 수 있다.',
+ 5:'사신의 인장이 모두 모였다니! 이번 결전만큼은 서한으로 끝낼 수 없다. 나도 삼한의 무사들을 이끌고 북해의 빙산으로 가겠다. 한조, 빙산에서 만나자. 이번엔 우리 셋이 함께다.'};
+const E3LM={1:'용사님, 삼한의 천군님께서 보내신 서한입니다. 천군님은 삼한을 지키셔야 해서, 저를 대신 보내셨지요.',2:'천군님께 정찰대 소식을 전했더니 곧바로 답장이 왔습니다.',3:'신룡님께서 오셨다는 소식에 천군님도 몹시 놀라셨습니다. 서한을 읽어 드리지요.',4:'천군님께서 삼한의 서고를 밤새 뒤지셨답니다. 주작님에 대한 기록을 찾으셨어요!',5:'천군님께서 직접 나서신답니다! 저도 먼저 빙산으로 가서 길을 살피겠습니다.'};
+function e3MjDraw(L,say){const S=E3(),st=S.st;if(!(st>=1&&st<=5)){say('천군님의 명으로 그림자 마을에 머물고 있습니다.');return}say(E3LM[st]);const p=document.createElement('p');p.className='qsay';p.style.cssText='background:#f2e6c41a;border-left:3px solid #ffd88a;padding:6px 10px;border-radius:6px;font-style:normal';p.textContent='📜 천군의 서한 — 「'+E3LT[st]+'」';L.appendChild(p);
+ if((S.lt||0)<st){S.lt=st;saveDirty=true}}
 function e3Scout(e){const S=E3(),i=e.si,all=S.sc.every(Boolean);
  if(S.st===1&&S.sc[i]&&all){if(S.g4==null)S.g4=i;if(S.g4===i){e2Who='fsc';E3T.sci=i;openShop('e2')}else tip('🥷 정찰 닌자: “마지막으로 구해 주신 동료가 얼음 동굴에서 본 것을 전하고 싶어 합니다. 그 친구에게 가 보십시오.”',4200);return}
  if(S.st!==1||S.sc[i]){tip(S.st===1?'🥷 정찰 닌자: “살았습니다… 아직 얼음 속에 갇힌 동료가 있습니다. 부디 구해 주십시오!”':'🥷 정찰 닌자: “살았습니다… 용사님, 한조님께 감사를 전해 주십시오.”',3200);return}
@@ -5745,7 +5760,7 @@ function e3PhxTick(e,dt){e.t+=dt;if(e.leave){e.y+=dt*8;e.z+=dt*4;if(e.y>e.y0+40)
 /* ---- 6장: 빙산 결전 ---- */
 function e3BossStart(){const I=MVE3.ib;E3T.boss={t:0,q:[]};const e=addMobAt('mumb',I.x,I.y,I.z+3);if(!e)return;e.mvm=1;e.inv=1;e.invMsg='⏳ 무면이 시간의 결계에 싸여 있어요…';e.cd=3;e.cd2=7;e.cl=12;e.tp=5;E3T.boss.e=e;bdSmoke(e.x,e.y,e.z);fxFlash(e.x,e.y+1.2,e.z,0xcfefff,6,.6);
  const Y=Math.floor(P.y+.05);for(const[t,k,a]of[['myg','my',1.2],['hza','ha',-1.2]]){const sp=bdSpot(P.x,P.z,2.5,Y,P.yaw+a),x=sp[0]+.5,z=sp[1]+.5,m=addMobAt(t,x,Y,z);if(!m)continue;m.mvm=1;m.home={x,z,r:0};E3T[k]=m;bdSmoke(x,Y,z)}
- const Lq=[[0,'⏳ 빙산 위 현무의 얼음 앞에 무면이 모래시계를 높이 들고 서 있어요!',3200],[3.2,'⏳ 무면: “늦었다! 현무의 시간은 이제 영원히 멈춘다!”',3800],[6.6,'🏯 천군: “늦지 않았다! 용사여, 우리가 함께한다!” 🥷 한조: “그림자 마을의 이름으로, 네놈의 모래시계를 부숴 주마!”',5200],[11.4,'⚔️ 무면과의 결전! — 공중에 멈춘 얼음 구슬은 잠시 뒤 날아와요, 미리 피하세요!',4600]];
+ const Lq=[[0,'⏳ 빙산 위 현무의 얼음 앞에 무면이 모래시계를 높이 들고 서 있어요!',3200],[3.2,'⏳ 무면: “늦었다! 현무의 시간은 이제 영원히 멈춘다!”',3800],[6.6,'🏯 천군: “약속대로 왔다, 용사여! 이번엔 서한이 아니라 내 창으로 함께한다!” 🥷 한조: “그림자 마을의 이름으로, 네놈의 모래시계를 부숴 주마!”',5200],[11.4,'⚔️ 무면과의 결전! — 공중에 멈춘 얼음 구슬은 잠시 뒤 날아와요, 미리 피하세요!',4600]];
  for(const[d,t,ms]of Lq)setTimeout(()=>tip(t,ms),d*1000);setTimeout(()=>{if(E3T.boss&&E3T.boss.e===e){e.inv=0}},11400)}
 function e3Clear(){for(const e of mobs.slice())if(['mumb','mmcl','fgol','fspr','mumn'].includes(e.type))removeMob(e);for(const k of['my','ha'])if(E3T[k]&&mobs.includes(E3T[k]))removeMob(E3T[k]);for(const o of E3T.orbs||[])scene.remove(o.m);for(const b of E3T.beams||[])bdBeamDel(b);E3T={}}
 function e3BossTick(e,dt){const B=E3T.boss;if(!B||B.e!==e){removeMob(e);return}e.t=(e.t||0)+dt;e.yaw=Math.atan2(P.x-e.x,P.z-e.z);e.g.rotation.y=e.yaw;e.g.position.set(e.x,e.y+Math.sin(e.t*2)*.15,e.z);if(e.hg)e.hg.rotation.z+=dt*(e.flip?8:.5);if(e.inv||B.fin)return;
@@ -5774,20 +5789,20 @@ function e3GivePet(){if(ownedPet('p_time'))return;const id=petNext++,b={id,t:'p_
 /* ---- 대화 ---- */
 function e3HzState(){const S=E3(),t2=E2().tr;if(t2!==6)return'';return!S.st?'?':S.st===3||S.st===5?'!':''}
 function e3HzDialog(L,say){const S=E3(),re=()=>{if(shopOpen)drawShop()};
- if(!S.st){say('명예 그림자 닌자여, 마음에 걸리는 일이 있다. 북쪽 해안으로 정찰을 보낸 닌자 셋의 소식이 끊겼다.');say('어젯밤 돌아온 전서구의 다리엔 얼음이 맺힌 쪽지가 묶여 있었다 — 「바다가 얼어붙고 있다. 얼음 속에 거대한 등껍질의 그림자… 가면 쓴 자가 얼음에 금을 내고 있다.」');npcCard(L,emC('🧊'),'3장 · 사라진 정찰대','⬜ 북쪽 얼음 해안(지도 ❄️)으로 가기<br>⬜ 얼음에 갇힌 정찰병 3명 구하기 — 횃불을 손에 들고 X를 눌러 녹여요<br>🎁 다음 이야기로 이어져요',[['정찰대를 찾으러 가겠습니다',true,()=>{S.st=1;saveDirty=true;tip('🏯 천군도 삼한에서 달려왔어요: “북해라면 현무님이 잠든 곳이다. 한조, 이번엔 처음부터 함께 가자.” 🥷 한조: “물론이다, 형제여.” — 지도의 ❄️ 얼음 해안으로 가요! (횃불 3개 준비)',7000);re()}]],true);return}
+ if(!S.st){say('명예 그림자 닌자여, 마음에 걸리는 일이 있다. 북쪽 해안으로 정찰을 보낸 닌자 셋의 소식이 끊겼다.');say('어젯밤 돌아온 전서구의 다리엔 얼음이 맺힌 쪽지가 묶여 있었다 — 「바다가 얼어붙고 있다. 얼음 속에 거대한 등껍질의 그림자… 가면 쓴 자가 얼음에 금을 내고 있다.」');npcCard(L,emC('🧊'),'3장 · 사라진 정찰대','⬜ 북쪽 얼음 해안(지도 ❄️)으로 가기<br>⬜ 얼음에 갇힌 정찰병 3명 구하기 — 횃불을 손에 들고 X를 눌러 녹여요<br>🎁 다음 이야기로 이어져요',[['정찰대를 찾으러 가겠습니다',true,()=>{S.st=1;saveDirty=true;tip('📜 삼한에서 천군의 전령 무진이 서한을 들고 도착했어요 — 한조 옆의 무진에게 말을 걸어 봐요. 그다음 지도의 ❄️ 얼음 해안으로! (횃불 3개 준비)',7000);re()}]],true);return}
  if(S.st===1){say('북쪽 얼음 해안이다. 얼음에 갇힌 정찰병은 횃불로 녹일 수 있을 것이다. 서둘러 다오.');npcCard(L,emC('🧊'),'3장 · 사라진 정찰대',`⬜ 정찰병 구출 <b class="qc">${S.sc.filter(Boolean).length}/3</b> (지도 ❄️)`,[],false);return}
  if(S.st===2){say('정찰병들이 무사히 돌아왔다. 고맙다… 하지만 얼음 동굴 깊은 곳에 가면 쓴 자가 있다고? 조심해라.');npcCard(L,emC('🧊'),'4장 · 얼음 미궁','⬜ 얼음 동굴(지도 🧊) 미궁의 가장 깊은 곳으로 가기<br>⚠️ 서리 골렘을 조심해요',[],false);return}
  if(S.st===3){say('무면… 금이 간 가면에 모래시계라. 신룡님이 말씀하신 바로 그자로군.');say('보아라, 신룡님이 마을 하늘에 와 계신다. 신룡님께서 너에게 전할 말이 있다 하셨다.');npcCard(L,emC('🐉'),'5장 · 사신의 인장','⬜ 신룡의 이야기 듣기',[['신룡의 이야기를 듣는다',true,()=>{S.st=4;saveDirty=true;closeShop();const Lq=[[0,'🐉 신룡: “용사여. 현무를 깨우려면 사신(四神)의 인장이 필요하다.”',4200],[4.4,'🐉 신룡: “청룡의 여의주와 백호의 룬은 이미 너와 인연을 맺었고, 나의 비늘도 주겠다. 하지만 마지막 하나 — 주작의 깃털은 남쪽 화산섬에 있다.”',6600],[11.2,'🐉 신룡: “화산섬 분화구 둘레의 봉화 다섯 개를 밝혀라. 그러면 주작이 너를 찾아올 것이다.” — 지도의 🌋 남쪽 화산섬으로 가요!',6400]];for(const[d,t,ms]of Lq)setTimeout(()=>tip(t,ms),d*1000);fxSparks(P.x,P.y+1.4,P.z,[0x9ae6ff,0xffffff],30,3,.4,1,2,STAR_TX)}]],true);return}
  if(S.st===4){say('남쪽 화산섬의 봉화 다섯 개를 밝히면 주작이 나타난다고 하셨다. 불꽃 정령들을 조심해라.');npcCard(L,emC('🌋'),'5장 · 주작의 깃털',`⬜ 화산섬(지도 🌋) 봉화 밝히기 <b class="qc">${S.br.filter(Boolean).length}/5</b>`,[],false);return}
- if(S.st===5){say('주작의 깃털…! 이로써 청룡, 백호, 신룡, 주작 — 사신의 인장이 모두 모였다.');npcCard(L,emC('✨'),'6장 · 얼어붙은 시간','✅ 사신의 인장 모으기<br>⬜ 북해의 빙산(지도 🐢)에서 무면을 막고 현무 깨우기',[['북해의 빙산으로!',true,()=>{S.st=6;delete Q.qi.jfea;remHot('jfea');saveDirty=true;closeShop();tip('🏯 천군 · 🥷 한조: “빙산에서 만나자, 용사여!” — 얼음 해안에서 얼어붙은 바닷길을 따라 빙산(지도 🐢)으로 가요',6000)}]],true);return}
+ if(S.st===5){say('주작의 깃털…! 이로써 청룡, 백호, 신룡, 주작 — 사신의 인장이 모두 모였다.');npcCard(L,emC('✨'),'6장 · 얼어붙은 시간','✅ 사신의 인장 모으기<br>⬜ 북해의 빙산(지도 🐢)에서 무면을 막고 현무 깨우기',[['북해의 빙산으로!',true,()=>{S.st=6;delete Q.qi.jfea;remHot('jfea');saveDirty=true;closeShop();tip('🥷 한조: “빙산에서 만나자, 용사여! 천군도 삼한의 무사들을 이끌고 직접 온다고 했다.” — 얼음 해안에서 얼어붙은 바닷길을 따라 빙산(지도 🐢)으로 가요',6000)}]],true);return}
  if(S.st===6){say('빙산으로 가라. 우리도 곧 그곳에 있을 것이다.');npcCard(L,emC('🐢'),'6장 · 얼어붙은 시간','⬜ 북해의 빙산(지도 🐢)에서 무면과 결전',[],false);return}
  say('현무님이 깨어나셨다… 네가 아니었다면 두 세계의 시간은 영원히 멈췄을 것이다.');say(S.st>=8?'삼한의 축제는 정말 즐거웠다. 코가네가 아직도 그 얘기만 한다니까.':'오늘 밤 삼한에서 축제가 열린다. 어서 가 보아라!')}
 function e3MySay(){const S=Q.e3||{},st=S.st||0,E=Q.e2||{};
- if(st===1)return'북쪽 해안으로 간 정찰대 소식은 들었다. 한조가 걱정이 많더구나… 얼음에 갇힌 정찰병은 횃불로 녹일 수 있을 게다. 나도 곧 뒤따라가마.';
+ if(st===1)return'북쪽 해안으로 간 정찰대 소식은 들었다. 나는 삼한을 비울 수 없어 심복 무진을 그림자 마을로 보냈다. 얼음에 갇힌 정찰병은 횃불로 녹일 수 있을 게다.';
  if(st===2)return'정찰병들을 구했다고? 잘했다. 하지만 그 얼음 동굴 깊은 곳… 가면 쓴 자의 기척이 느껴진다. 조심해라.';
  if(st===3)return'금 간 가면에 모래시계라… 그자가 흑룡님을 뒤틀었던 진짜 원흉이로군. 그림자 마을 하늘에 신룡님이 와 계신다더구나. 한조에게 가 보아라.';
  if(st===4)return'남쪽 화산섬의 봉화를 밝혀야 한다지? 주작님은 맑은 불꽃을 지닌 자에게만 모습을 보이신다. 너라면 할 수 있다.';
- if(st===5)return'주작의 깃털까지…! 이제 사신의 인장이 모두 모였구나. 한조에게 가서 다음 일을 의논해라.';
+ if(st===5)return'주작의 깃털까지…! 이제 사신의 인장이 모두 모였구나. 이번 결전엔 나도 직접 나서겠다. 한조에게 가서 다음 일을 의논해라.';
  if(st===6)return'북해의 빙산에서 만나자, 용사여. 이번엔 나와 한조가 처음부터 네 곁에서 싸우겠다.';
  if(E.tr>=1&&E.tr<6)return'한조의 닌자 시험을 치르고 있다고? 하하, 그 녀석 시험은 예전부터 깐깐했지. 분신의 시험에선 발밑을 잘 보아라.';
  if((Q.cq||0)>=7&&!E.hv)return'한조가 그림자 마을로 돌아간 뒤로 흩어졌던 사람들이 하나둘 돌아오고 있다더구나. 한번 들러 보아라 — 한조도 너를 기다리고 있을 게다.';
@@ -6602,33 +6617,33 @@ function vxSkin(e){const S=VXSK[e.type];if(!S)return;e.g.updateMatrixWorld(true)
 setTimeout(function vxPre(){const L=Object.keys(VXSK).filter(t=>!VXSKC[t]&&MT[t]);if(!L.length)return;const t=L[0];try{const e={type:t,g:new THREE.Group(),legs:[],arms:[],mats:[],x:0,y:0,z:0,hp:1};MT[t].build(e)}catch(_){VXSKC[t]=VXSKC[t]||{geos:[],n:-1}}setTimeout(vxPre,1500)},12000);
 for(const t in VXSK){if(!MT[t])continue;const ob=MT[t].build;MT[t].build=function(e){ob.call(this,e);try{vxSkin(e)}catch(err){console.error('vxSkin',t,err)}}}
 
-function hzJournal(plain){const t2=(Q.e2&&Q.e2.tr)||0,st=(Q.e3&&Q.e3.st)||0,E=[],H='🥷 한조',M='🏯 천군',q=(w,t)=>E.push([w,t]),n=t=>E.push([null,t]),h=t=>E.push([0,t]);
+function hzJournal(plain){const t2=(Q.e2&&Q.e2.tr)||0,st=(Q.e3&&Q.e3.st)||0,lt=(Q.e3&&Q.e3.lt)||0,E=[],H='🥷 한조',M='🏯 천군',MS='🏯 천군 (삼한)',C='📜 천군의 서한',lt_=k=>{if(lt>=k)q(C,E3LT[k]);else if(st===k)n('한조 옆의 전령 무진에게 천군의 서한이 도착했어요.')},q=(w,t)=>E.push([w,t]),n=t=>E.push([null,t]),h=t=>E.push([0,t]);
  const trial=plain.includes('시험')&&!/[3-6]장|에필로그/.test(plain);
  if(trial||t2<6){h('그림자 닌자의 시험');q(H,'마을 사람들이 너를 받아들였다. 이제 내가 너를 받아들일 차례다.');q(H,'그림자 닌자가 되는 세 가지 시험 — 잠행, 수리검, 분신. 받아들이겠나?');
   q(H,'잠행의 시험이다. 마을 남쪽 입구의 신사 문 밖으로 나가 있거라. 네가 입구에 서면 경비들이 등불을 들고 순찰을 시작한다.');
   if(t2<=1){q(H,'경비들은 등불을 들고 마을을 돈다 — 그 빛에 들어가면 들킨 것이다.');q(H,'경비들의 등불은 앞쪽 세 걸음까지만 비춘다. 등불이 좌우로 흔들리는 틈, 그 그림자 속을 걸어라.')}
   if(t2>=2)q(H,'훌륭하다. 내 경비들도 너의 기척을 눈치채지 못했군. 다음은 수리검이다 — 이걸 받아라.');
   if(t2===3)q(H,'과녁은 바람처럼 움직인다. 서두르지 말고, 숨을 고르고 던져라.');
-  if(t2>=4){q(H,'좋은 손목이다. 마지막은 분신이다. 나는 다섯으로 나뉠 것이다. 진짜 나를 찾아 한 번 베어 보아라. 단, 세 번 틀리면 다시 시작이다.');q(M,'한조의 닌자 시험을 치르고 있다고? 하하, 그 녀석 시험은 예전부터 깐깐했지. 분신의 시험에선 발밑을 잘 보아라.')}
+  if(t2>=4){q(H,'좋은 손목이다. 마지막은 분신이다. 나는 다섯으로 나뉠 것이다. 진짜 나를 찾아 한 번 베어 보아라. 단, 세 번 틀리면 다시 시작이다.');q(MS,'한조의 닌자 시험을 치르고 있다고? 하하, 그 녀석 시험은 예전부터 깐깐했지. 분신의 시험에선 발밑을 잘 보아라.')}
   if(t2===5)q(H,'분신을 가려내는 건 눈이 아니라 마음이다… 잘 살펴봐라. 진짜는 발밑에 그림자가 드리워 있다.');
   if(trial||t2<6)return hzRender(E)}
  n('한조의 세 가지 시험을 모두 통과해 「명예 그림자 닌자」가 되었어요.');
- h('3장 · 사라진 정찰대');q(H,'명예 그림자 닌자여, 마음에 걸리는 일이 있다. 북쪽 해안으로 정찰을 보낸 닌자 셋의 소식이 끊겼다.');q(H,'어젯밤 돌아온 전서구의 다리엔 얼음이 맺힌 쪽지가 묶여 있었다 — 「바다가 얼어붙고 있다. 얼음 속에 거대한 등껍질의 그림자… 가면 쓴 자가 얼음에 금을 내고 있다.」');q(M,'북해라면 현무님이 잠든 곳이다. 한조, 이번엔 처음부터 함께 가자.');
+ h('3장 · 사라진 정찰대');q(H,'명예 그림자 닌자여, 마음에 걸리는 일이 있다. 북쪽 해안으로 정찰을 보낸 닌자 셋의 소식이 끊겼다.');q(H,'어젯밤 돌아온 전서구의 다리엔 얼음이 맺힌 쪽지가 묶여 있었다 — 「바다가 얼어붙고 있다. 얼음 속에 거대한 등껍질의 그림자… 가면 쓴 자가 얼음에 금을 내고 있다.」');lt_(1);
  const SC='🥷 정찰 닌자',sn=((Q.e3&&Q.e3.sc)||[]).filter(Boolean).length,s3=[[SC,'저는 가면 쓴 자를 쫓아 저 얼음 동굴 입구까지 갔었습니다. 그자가 모래시계를 뒤집자 동굴 벽이 저절로 자라나 길이 미궁처럼 얽혀 버렸지요.'],[SC,'미궁 안에는 그자가 얼음으로 빚은 서리 골렘들이 지키고 있습니다. 그리고 가장 깊은 곳에서… 수많은 사람이 한꺼번에 웃는 듯한 목소리가 들렸습니다.']];
- if(st<=1){q(H,'북쪽 얼음 해안이다. 얼음에 갇힌 정찰병은 횃불로 녹일 수 있을 것이다. 서둘러 다오.');q(M,'얼음에 갇힌 정찰병은 횃불로 녹일 수 있을 게다. 나도 곧 뒤따라가마.');n('횃불은 막대기 1개와 석탄 1개로 만들 수 있어요. 손에 들고 얼음을 향해 X!');
+ if(st<=1){q(H,'북쪽 얼음 해안이다. 얼음에 갇힌 정찰병은 횃불로 녹일 수 있을 것이다. 서둘러 다오.');n('횃불은 막대기 1개와 석탄 1개로 만들 수 있어요. 손에 들고 얼음을 향해 X!');
   if(sn>=1)q(SC,'얼음 속에서도 들렸습니다 — 모래가 흘러내리는 듯한 사각사각 소리가… 나머지 둘도 이 근처에 있을 겁니다!');if(sn>=2)q(SC,'가면 쓴 자가 손짓하자 파도가 그대로 얼어붙었습니다. 그자 손엔 작은 모래시계가 들려 있었지요… 마지막 동료는 그자를 쫓아 동굴 쪽으로 갔습니다!');if(sn>=3){for(const[w,t]of s3)q(w,t);n('마지막으로 구한 정찰병이 할 이야기가 더 있는 것 같아요.')}return hzRender(E)}
  for(const[w,t]of s3)q(w,t);q(SC,'용사님, 부디 그자를 쫓아 주십시오 — 그자를 놓치면 북해 전체가 멈춰 버릴지도 모릅니다!');
  h('4장 · 얼음 미궁');q(H,'정찰병들이 무사히 돌아왔다. 고맙다… 하지만 얼음 동굴 깊은 곳에 가면 쓴 자가 있다고? 조심해라.');
- if(st<=2){q(M,'그 얼음 동굴 깊은 곳… 가면 쓴 자의 기척이 느껴진다. 조심해라.');return hzRender(E)}
+ lt_(2);if(st<=2)return hzRender(E);
  q('⏳ 무면','청룡은 바다에, 백호는 돌 속에, 흑룡은 어둠 속에. 신수란 원래 잠들어 있어야 아름다운 법이지. 나는 그저… 영원히 멈춘 시간을 선물하고 싶을 뿐이다.');q('⏳ 무면','북쪽 바다의 현무가 깨어나기 전에 다시 만나지. 그땐 너의 시간도 멈춰 주마.');
  h('5장 · 사신의 인장');q(H,'무면… 금이 간 가면에 모래시계라. 신룡님이 말씀하신 바로 그자로군.');q(H,'보아라, 신룡님이 마을 하늘에 와 계신다. 신룡님께서 너에게 전할 말이 있다 하셨다.');
- if(st<=3)return hzRender(E);
+ lt_(3);if(st<=3)return hzRender(E);
  q('🐉 신룡','용사여. 현무를 깨우려면 사신(四神)의 인장이 필요하다.');q('🐉 신룡','청룡의 여의주와 백호의 룬은 이미 너와 인연을 맺었고, 나의 비늘도 주겠다. 하지만 마지막 하나 — 주작의 깃털은 남쪽 화산섬에 있다.');q('🐉 신룡','화산섬 분화구 둘레의 봉화 다섯 개를 밝혀라. 그러면 주작이 너를 찾아올 것이다.');
- if(st<=4){q(H,'남쪽 화산섬의 봉화 다섯 개를 밝히면 주작이 나타난다고 하셨다. 불꽃 정령들을 조심해라.');q(M,'주작님은 맑은 불꽃을 지닌 자에게만 모습을 보이신다. 너라면 할 수 있다.');return hzRender(E)}
+ if(st<=4)q(H,'남쪽 화산섬의 봉화 다섯 개를 밝히면 주작이 나타난다고 하셨다. 불꽃 정령들을 조심해라.');lt_(4);if(st<=4)return hzRender(E);
  q('🔥 주작','이 깃털을 가져가라. 청룡과 백호, 그리고 신룡의 빛과 함께라면… 시간의 얼음도 녹일 수 있을 것이다. 내 형제를 부탁한다.');
  h('6장 · 얼어붙은 시간');q(H,'주작의 깃털…! 이로써 청룡, 백호, 신룡, 주작 — 사신의 인장이 모두 모였다.');
- if(st<=5)return hzRender(E);
- q(M,'북해의 빙산에서 만나자, 용사여. 이번엔 나와 한조가 처음부터 네 곁에서 싸우겠다.');q(H,'빙산으로 가라. 우리도 곧 그곳에 있을 것이다.');n('얼음 해안에서 얼어붙은 바닷길을 따라가면 빙산이 있어요.');
+ lt_(5);if(st<=5)return hzRender(E);
+q(H,'빙산으로 가라. 우리도 곧 그곳에 있을 것이다.');n('얼음 해안에서 얼어붙은 바닷길을 따라가면 빙산이 있어요.');
  if(st<=6)return hzRender(E);
  h('에필로그 · 네 신수의 축제');q('🐢 현무','고맙다, 작은 용사여. 흐르는 시간은 무서운 것이 아니다. 그래서 오늘이 소중한 것이다.');q(M,'오늘 밤, 삼한에서 두 마을이 함께하는 축제를 열겠다! 용사여, 꼭 와라!');q(H,'그림자 마을 사람들도 모두 데려가마.');return hzRender(E)}
 function hzRender(E){return `<div style="font-weight:800;color:#ffd060;margin-bottom:2px">📖 지금까지 들은 이야기</div>`+E.map(([w,t])=>w===0?`<div style="margin:12px 0 2px;font-weight:800;color:#9fe3ff;font-size:13px">— ${t} —</div>`:w===null?`<div style="margin:6px 0;color:#c8c8d8;font-style:italic">💭 ${t}</div>`:`<div style="margin:6px 0;padding:6px 10px;border-left:3px solid #ffd060;background:#ffffff0c;border-radius:6px"><div style="font-weight:800;color:#ffe0a0;font-size:13px">${w}</div><div>“${t}”</div></div>`).join('')+`<div style="margin-top:10px;color:#9fe3ff;font-size:13px">💭 들은 이야기를 떠올리며, 어디로 가서 무엇을 해야 할지 직접 찾아보세요.</div>`}
@@ -7373,8 +7388,11 @@ if(load()){ $('mCont').hidden=false }else{seed=(Math.random()*1e9)|0;generate();
 if(!home)home=[P.x,P.y,P.z];resetMobs(true);drawHearts();diffLabel();drawArmor();buildDollArmor();
 buildBar();setHelp();
 cv.addEventListener('click',()=>{if(!paused&&!isTouch()&&!document.pointerLockElement&&!lockFail)lockPointer()});
+/* v228: 한조·천군 위엄 — 주민보다 살짝 크게 */
+for(const t of['hanzo','hzh','hza','hzv','hzn','hzc','htc','hcl','hhanzo','myg','chiu']){if(!MT[t])continue;const ob=MT[t].build;MT[t].h=(MT[t].h||2)*1.12;MT[t].build=function(e){ob.call(this,e);e.vs=1.12}}
 requestAnimationFrame(frame);
 }
+
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 <script>document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();document.getElementById(b.dataset.close).click()}));document.querySelectorAll('[data-click]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('on');document.body.classList.add('guard');clearTimeout(window.__gT);window.__gT=setTimeout(()=>document.body.classList.remove('guard'),450);const t=document.getElementById(b.dataset.click);t&&t.click()});['pointerup','pointercancel','pointerleave'].forEach(v=>b.addEventListener(v,()=>b.classList.remove('on')));b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()})});['btns','dpad'].forEach(id=>{const c=document.getElementById(id);c&&c.addEventListener('pointerdown',e=>{if(e.target===c){e.preventDefault();e.stopPropagation()}})})</script>
