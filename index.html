@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v216</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v218</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -2161,7 +2161,7 @@ const MT={
  spider:{hp:16,w:.6,h:.85,speed:2.8,hostile:1,sight:20,build(e){bx(e,.85,.6,.85,'#3a3030',0,.58,-.4);bx(e,.55,.42,.5,'#2e2626',0,.52,.22);e.head=bx(e,.5,.45,.4,face('#2e2626',TX.spider),0,.56,.62);
    for(const sd of[1,-1])for(let i=0;i<4;i++){const g=new THREE.Group();g.position.set(sd*.25,.55,.38-i*.2);e.g.add(g);bx(e,.95,.08,.08,'#2a2222',sd*.47,0,0,g);g.rotation.z=sd*-.55;g.rotation.y=sd*(i-1.5)*.32;g.userData.b=g.rotation.y;e.legs.push(g)}}},
  villager:{hp:20,w:.3,h:1.95,speed:1.2,build(e){const rb=['#7a5230','#5a6e8a','#7a3a3a','#4f6a3a','#8a7a4a'][Math.random()*5|0];for(const a of[1,-1])e.legs.push(lb(e,.22,.7,.22,'#3a2c20',a*.12,.7,0));bx(e,.54,.85,.32,rb,0,1.12,0);bx(e,.56,.3,.34,'#e8dcc0',0,.82,0);const ar=bx(e,.62,.2,.24,'#c8946a',0,1.25,.24);e.head=bx(e,.48,.52,.48,face('#c8946a',TX.vill),0,1.8,0);bx(e,.12,.22,.12,'#b07a56',0,-.08,.3,e.head)}},
- trainer:{hp:99,w:.3,h:2,speed:1.1,npc:1,build(e){for(const a of[1,-1])e.legs.push(lb(e,.22,.7,.22,'#2a2a3a',a*.12,.7,0));bx(e,.56,.85,.34,'#c83a3a',0,1.12,0);bx(e,.58,.12,.36,'#f4f4f0',0,1.3,0);for(const a of[1,-1])e.arms.push(lb(e,.18,.7,.18,'#c83a3a',a*.38,1.5,0));e.head=bx(e,.48,.52,.48,face('#e8b48a',TX.vill),0,1.8,0);bx(e,.54,.14,.54,'#c83a3a',0,2.1,0,);bx(e,.3,.06,.3,'#c83a3a',0,2.04,.36);const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.fillStyle='#000a';x.beginPath();x.roundRect?x.roundRect(4,8,248,48,20):x.rect(4,8,248,48);x.fill();x.font='bold 30px sans-serif';x.textAlign='center';x.fillStyle='#ffd34a';x.fillText('⚔ 펫 트레이너',128,43);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));sp.scale.set(2.4,.6,1);sp.position.y=2.75;e.g.add(sp)}},
+ trainer:{hp:99,w:.3,h:2,speed:1.1,npc:1,build(e){const n=mobs.filter(m=>m.type==='trainer').length%3;trainerBody(e,n);const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.fillStyle='#000a';x.beginPath();x.roundRect?x.roundRect(4,8,248,48,20):x.rect(4,8,248,48);x.fill();x.font='bold 28px sans-serif';x.textAlign='center';x.fillStyle='#ffd34a';x.fillText('⚔ 트레이너 '+TRN[n].n,128,43);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));sp.scale.set(2.4,.6,1);sp.position.y=2.75;e.g.add(sp)}},
  vdragon:{hp:160,w:1.9,h:2.8,speed:3,hostile:1,boss:1,bn:'🐉 공허룡',sight:90,build(e){const D='#231833',D2='#3a2a52',BL='#120c1c';e.g.rotation.order='YXZ';
   for(const sx of[1,-1])for(const sz of[1,-1])e.legs.push(lb(e,.36,.95,.36,BL,sx*.55,.95,sz*.8));bx(e,1.3,1.0,2.8,D,0,1.4,0);bx(e,1.0,.3,2.2,D2,0,.95,0);for(let i=0;i<4;i++)bx(e,.16,.34,.34,'#5a4480',0,2.05,-.9+i*.6);
   const nk=new THREE.Group();nk.position.set(0,1.7,1.3);e.g.add(nk);bx(e,.6,.6,1.4,D,0,.25,.6,nk);e.neck=nk;e.head=new THREE.Group();e.head.position.set(0,.45,1.4);nk.add(e.head);bx(e,.8,.6,1.0,D,0,0,.3,e.head);bx(e,.62,.28,.7,D2,0,-.22,.75,e.head);
@@ -2194,7 +2194,7 @@ const MT={
  orc:{hp:24,w:.34,h:1.9,speed:2.7,hostile:1,orc:1,sight:22,melee:4,reach:1.7,mcd:1.1,kill:'오크 전사의 도끼에 찍혔어요',build(e){orcBody(e,0)}},
  orcaxe:{hp:18,w:.32,h:1.85,speed:2.4,hostile:1,orc:1,caster:1,sight:24,cdmg:3,cmsg:'오크 투척병의 손도끼에 맞았어요',ccol:0xb08a4a,caxe:1,build(e){orcBody(e,1)}},
  orcking:{hp:300,w:1.1,h:4.2,speed:2.4,hostile:1,boss:1,gboss:1,sc:2,bn:'⚡ 오크 족장 우르가쉬',bc:'linear-gradient(90deg,#2a6a1a,#40c0ff)',melee:6,reach:3.4,mcd:1.5,kill:'폭풍 주술왕의 토템 지팡이에 맞았어요',arena:'orc',build(e){orcKing(e)}},
- quester:{hp:99,w:.3,h:2,speed:.5,npc:1,build(e){for(const a of[1,-1])e.legs.push(lb(e,.22,.7,.22,'#4a3a2a',a*.12,.7,0));bx(e,.62,.95,.4,'#6a4aa0',0,1.12,0);bx(e,.64,.12,.42,'#ffd34a',0,.86,0);bx(e,.2,.95,.06,'#ffd34a',0,1.12,.21);for(const a of[1,-1])e.arms.push(lb(e,.2,.72,.2,'#6a4aa0',a*.41,1.5,0));bx(e,.3,.36,.1,'#8a5a2a',.0,1.2,.28);e.head=bx(e,.5,.54,.5,face('#d8a87a',TX.vill),0,1.83,0);bx(e,.14,.24,.14,'#c8946a',0,1.74,.3);bx(e,.54,.1,.54,'#e8e8e8',0,1.58,0);npcLabel(e,'📜 마을 장로','#ffe066');questMark(e)}},
+ quester:{hp:99,w:.3,h:2,speed:.5,npc:1,build(e){elderBody(e);npcLabel(e,'📜 마을 장로','#ffe066');questMark(e)}},
  abyss:{hp:460,w:1.2,h:4.4,speed:2.6,hostile:1,boss:1,gboss:1,sc:2.1,bn:'😈 심연 군주 벨카르',bc:'linear-gradient(90deg,#8a0a2a,#ff4a6a)',melee:6,reach:3.6,mcd:1.4,kill:'심연 군주의 쌍검에 베였어요',arena:'demon',build(e){const SK='#7a1424',SK2='#9a2030',OB='#140a10',RU=0xff3a2a,FM=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false});e.fl=[];
  for(const a of[1,-1]){const L=lb(e,.3,.95,.32,SK,a*.19,.95,0);e.legs.push(L);bx(e,.34,.2,.38,OB,0,-.86,.04,L);bx(e,.2,.22,.12,OB,0,-.42,.18,L);bx(e,.06,.16,.06,'#ff5a3a',0,-.34,.25,L)}
  bx(e,.74,.84,.44,SK,0,1.36,0);bx(e,.5,.5,.06,SK2,0,1.42,.23);for(const[x,y,w,h]of[[-.18,1.55,.05,.3],[.18,1.55,.05,.3],[0,1.25,.3,.05],[-.24,1.12,.05,.2],[.24,1.12,.05,.2]]){const r=new THREE.Mesh(new THREE.BoxGeometry(w,h,.03),new THREE.MeshBasicMaterial({color:RU}));r.position.set(x,y,.245);e.g.add(r)}
@@ -6095,7 +6095,7 @@ function p3OrbOff(){if(P3S.orb){scene.remove(P3S.orb.m);P3S.orb=null}}
 /* --- 대사 시퀀스 --- */
 function p3Seq(L,done){P3S.cut++;const id=P3S.cut;let t=0;for(const[d,m,ms,fn]of L){t=d;setTimeout(()=>{if(P3S.cut!==id)return;if(m)tip(m,ms||5000);if(fn)try{fn()}catch(err){console.error(err)}},d*1000)}if(done)setTimeout(()=>{if(P3S.cut===id)done()},(t+(L.length?L[L.length-1][2]||5000:0)/1000+.3)*1000)}
 /* --- NPC 타입 --- */
-MT.p3eld={hp:99,w:.3,h:2,speed:0,npc:1,build(e){MT.quester.build(e);npcLabel(e,'📜 장로 도윤','#ffe08a')}};
+MT.p3eld={hp:99,w:.3,h:2,speed:0,npc:1,build(e){elderBody(e);npcLabel(e,'📜 장로 도윤','#ffe08a')}};
 MT.p3mh={hp:99,w:.3,h:1.9,speed:0,npc:1,build(e){personBody(e,{sx:'m',sk:'#e6c4a0',hr:'#e8e8ec',st:'short',top:'#2c3460',bot:'#1c2038'});npcLabel(e,'⏳ 무현','#cfe0ff')}};
 MT.p3sori={hp:99,w:.25,h:1.3,speed:0,npc:1,build(e){personBody(e,{sx:'f',sk:'#f6d8bc',hr:'#2a1a12',st:'pony',top:'#ffd27a',bot:'#f6f0e8'});e.g.scale.setScalar(.7);npcLabel(e,'🌟 소리','#fff0b0')}};
 MT.karga={hp:99,w:.34,h:1.9,speed:0,npc:1,build(e){orcBody(e,0);npcLabel(e,'🪓 오크 전사 카르가','#c8ff90')}};
@@ -6226,6 +6226,58 @@ function p3Journal(){const S=P3()||{},st=S.st||0,E=[],q=(w,t)=>E.push(`<div styl
  if(st>=6)q('⏳📜 도윤과 무현','시간은 — 흘러야 한다!');
  return `<div style="font-weight:800;color:#ffd060;margin-bottom:2px">📖 지금까지 들은 이야기</div>${E.join('')}<div style="margin-top:10px;color:#9fe3ff;font-size:13px">💭 들은 이야기를 떠올리며, 마을에 무슨 일이 있었는지 직접 찾아가 보세요.</div>`}
 
+/* ===== v217: 마을 장로 — 3D 도트 노인 ===== */
+function elderBody(e){rbHum(e,{skin:'#e0b28a',torso:'#4e3a6e',arm:'#4e3a6e',leg:'#3a2c24',shoe:'#3a2618',belt:'#d8a83a',collar:'#efe6d0',hair:false});
+ queueMicrotask(()=>{try{elderAcc(e)}catch(err){console.error(err)}})}
+function elderAcc(e){const W='#eceae4',W2='#d4d0c8',W3='#b8b2a8',SK='#c8966e',GD='#d8a83a',GD2='#a87a20',RB='#4e3a6e',RB2='#3c2c56',WD='#7a5030',WD2='#5a3a20';
+ const V=()=>new Map(),put=(M,x,y,z,c)=>M.set(x+','+y+','+z,c),hd=e.head;
+ /* 머리: 정수리는 대머리, 옆·뒤로 흰머리, 덥수룩한 흰 눈썹, 콧수염과 긴 수염 */
+ const H=vxCached('eldH2',()=>{const M=V();
+  for(let y=-4;y<=3;y++)for(let z=-6;z<=2;z++)for(const x of[-7,7]){if(y===3&&z>0)continue;put(M,x,y,z,(y+z)%3?W:W2)}
+  for(let y=-5;y<=3;y++)for(let x=-6;x<=6;x++)put(M,x,y,-7,(x+y)%3?W:W2);
+  for(const x of[-7,7])for(let z=-5;z<=1;z++)put(M,x,4,z,W2);
+  for(const[x0,x1]of[[-5,-2],[2,5]])for(let x=x0;x<=x1;x++){put(M,x,1,6,W);if(x===x0||x===x1)put(M,x,2,6,W2)}
+  for(let x=-3;x<=3;x++)put(M,x,3,6,SK);
+  for(let x=-1;x<=1;x++)for(let y=-3;y<=-1;y++)put(M,x,y,6,y===-1?SK:'#d8a07a');
+  for(let x=-5;x<=5;x++){if(Math.abs(x)<=1)continue;put(M,x,-3,6,W);if(Math.abs(x)>=3)put(M,x,-4,6,W2)}
+  for(let x=-2;x<=2;x++)put(M,x,-4,6,W);
+  for(let y=-5;y>=-19;y--){const w=y>=-9?5:y>=-13?4:y>=-16?3:y>=-18?2:1;for(let x=-w;x<=w;x++){const zf=y>=-7?6:6,zb=y>=-7?6:2;for(let z=zb;z<=zf;z++){put(M,x,y,z,((x*7+y*3)%11===0)?W3:(Math.abs(x)===w?W2:W))}}}
+  return M});
+ const hp=vxPart(e,H,0,0,0,0,0,0,hd);
+ /* 긴 도포 자락 */
+ const R=vxCached('eldR',()=>{const M=V();for(let y=3;y<=16;y++){const w=y>=13?7:8,d=y>=13?4:5;for(let x=-w;x<=w;x++)for(let z=-d;z<=d;z++){if(Math.abs(x)<w&&Math.abs(z)<d)continue;let c=Math.abs(x)===w?RB2:RB;if(y<=4)c=y===3?GD2:GD;else if(z===d&&Math.abs(x)<=1)c=GD;put(M,x,y,z,c)}}return M});
+ const rp=vxPart(e,R,0,0,0,0,0,0);e.vxP.add(rp);
+ /* 어깨 숄 */
+ const S=vxCached('eldS',()=>{const M=V();for(let x=-8;x<=8;x++)for(let z=-4;z<=4;z++)for(let y=28;y<=31;y++){if(Math.abs(x)<7&&Math.abs(z)<4&&y<31)continue;if(Math.abs(x)<=2&&z>=3)continue;const t=y===28;put(M,x,y,z,t?GD:((x+z)%2?'#7a2a34':'#8a3440'))}return M});
+ const sp=vxPart(e,S,0,0,0,0,0,0);e.vxP.add(sp);
+ /* 허리춤의 두루마리 */
+ const C=vxCached('eldC',()=>{const M=V();for(let y=14;y<=19;y++)for(let x=6;x<=7;x++)for(let z=3;z<=4;z++)put(M,x,y,z,y===16||y===17?'#c83a3a':'#f2e8cc');put(M,6,20,3,'#c8a870');put(M,7,13,4,'#c8a870');return M});
+ const cp=vxPart(e,C,0,0,0,0,0,0);e.vxP.add(cp);
+ /* 구부정한 나무 지팡이 */
+ const K=vxCached('eldK',()=>{const M=V();for(let y=-31;y<=-11;y++)put(M,0,y,3,(y%5===0)?WD2:WD);for(const[x,y]of[[0,-10],[0,-9],[1,-8],[2,-8],[3,-9],[3,-10]])put(M,x,y,3,WD2);put(M,0,-14,4,'#6aa040');put(M,1,-15,4,'#7ab850');return M});
+ const arm=e.arms[0];if(arm){const kp=vxPart(e,K,0,0,0,0,0,0,arm);arm.userData.cane=kp}
+ e.elder=1}
+/* ===== v218: 펫 트레이너 3인방 — 3D 도트 (오리지널 디자인) ===== */
+const TRN=[{n:'새벽',c:{skin:'#f0c49c',torso:'#f08a30',arm:'#f08a30',leg:'#c8b48a',shoe:'#2e6ad0',belt:'#4a3a2a',collar:'#f4f0e0',hair:'#4a2e1c',face:'smirk'},bag:'#3a9a5a',hat:1},
+ {n:'나래',c:{skin:'#f6d2b4',torso:'#8a6ad8',arm:'#8a6ad8',leg:'#2e3a5a',shoe:'#f4f4f4',belt:'#e04a6a',collar:'#ffffff',hair:'#7a4a2a'},bag:'#e86a9a',bob:1},
+ {n:'단우',c:{skin:'#d8a070',torso:'#3a5aa0',arm:'#3a5aa0',leg:'#5a5048',shoe:'#6a4a2a',belt:'#2a2420',collar:'#e8dcc0',hair:'#1c1612'},bag:'#b07a3a',band:1}];
+function trainerBody(e,n){const T=TRN[n]||TRN[0];e.trn=n;rbHum(e,T.c);queueMicrotask(()=>{try{trainerAcc(e,T,n)}catch(err){console.error(err)}})}
+function trainerAcc(e,T,n){const put=(M,x,y,z,c)=>M.set(x+','+y+','+z,c),sh=(h,k)=>{const q=new THREE.Color(h);if(k<=1)q.multiplyScalar(k);else q.lerp(new THREE.Color(1,1,1),k-1);return'#'+q.getHexString()};
+ const H=vxCached('trH'+n,()=>{const M=new Map();
+  if(T.hat){const C1='#3ab8a0',C2='#2a8a78',BD='#f4f0e0';for(let x=-7;x<=7;x++)for(let z=-7;z<=6;z++){const ring=x===-7||x===7||z===-7||z===6;for(let y=4;y<=9;y++){if(y<=5){if(Math.abs(x)<=6&&z>=-6&&z<=5&&!ring&&y===4)continue;if(y===4&&!ring)continue;put(M,x,y,z,y===4?BD:C1)}else{if(Math.abs(x)>6||z<-6||z>5)continue;if(y<9&&Math.abs(x)<6&&z>-6&&z<5)continue;put(M,x,y,z,y===9?C2:C1)}}}
+   for(let x=-9;x<=9;x++)for(let z=-9;z<=8;z++){if(Math.abs(x)<=7&&z>=-7&&z<=6)continue;if(Math.abs(x)===9&&(z===-9||z===8))continue;put(M,x,4,z,z>=7?C2:C1)}
+   for(const x of[-6,-5,5,6])for(let y=-1;y<=3;y++)put(M,x+(x<0?-1:1),y,3,T.c.hair);for(let x=-3;x<=2;x++)put(M,x,3,6,T.c.hair);put(M,-4,2,6,T.c.hair);put(M,3,2,6,T.c.hair)}
+  if(T.bob){const HR=T.c.hair,H2=sh(HR,.82);for(let y=-5;y<=5;y++)for(let z=-7;z<=4;z++)for(const x of[-7,7]){if(y>3&&z>2)continue;put(M,x,y,z,(y+z)%3?HR:H2)}for(let y=-5;y<=5;y++)for(let x=-7;x<=7;x++)put(M,x,y,-7,(x+y)%3?HR:H2);for(let x=-7;x<=7;x++)for(let z=-7;z<=5;z++)put(M,x,6,z,(x+z)%3?HR:H2);for(let x=-6;x<=6;x++){put(M,x,5,6,HR);if(x<=-1||x>=4)put(M,x,4,6,H2)}
+   for(const[x,y]of[[5,4],[4,3],[5,3],[6,3],[5,2],[4,1],[6,1]])put(M,x+1,y,7,'#ffd84a')}
+  if(T.band){const BG='#4aa04a',BG2='#3a8a3a';for(let x=-7;x<=7;x++)for(let z=-7;z<=6;z++){if(Math.abs(x)<7&&z>-7&&z<6)continue;for(let y=2;y<=3;y++)put(M,x,y,z,(x+z)%4?BG:BG2)}for(const[x,y,z]of[[0,2,-8],[0,3,-8],[-1,1,-9],[1,1,-9],[-1,0,-10],[1,0,-10]])put(M,x,y,z,BG2);
+   const F='#2a2a2a';for(const cx of[-4,3])for(let x=cx-2;x<=cx+2;x++)for(let y=-3;y<=1;y++){if(x!==cx-2&&x!==cx+2&&y!==-3&&y!==1)continue;put(M,x+(cx<0?0:1),y,6,F)}for(let x=-1;x<=1;x++)put(M,x,-1,6,F);
+   for(let x=-6;x<=6;x++)put(M,x,5,0,T.c.hair);for(const[x,z]of[[-5,2],[-3,4],[0,3],[3,4],[5,2],[-2,-3],[2,-3],[4,-5],[-4,-5]])put(M,x,6,z,T.c.hair)}
+  return M});
+ if(e.head)vxPart(e,H,0,0,0,0,0,0,e.head);
+ const B=vxCached('trB'+n,()=>{const M=new Map(),BG=T.bag,BG2=sh(BG,.78),BG3=sh(BG,1.2);for(let x=-5;x<=5;x++)for(let y=17;y<=29;y++)for(let z=-7;z<=-4;z++){let c=BG;if(y>=26)c=BG2;if(z===-7&&y>=19&&y<=23&&Math.abs(x)<=3)c=BG3;if(y===26&&z===-7&&x===0)c='#ffd84a';put(M,x,y,z,c)}for(const x of[-4,4])for(let y=20;y<=31;y++)put(M,x,y,y>=30?-3:4,BG2);
+  for(const[bx0,top]of[[-4,'#e04040'],[-1,'#3aa0ff'],[2,'#e04040']])for(let x=bx0;x<=bx0+1;x++)for(let y=17;y<=19;y++){put(M,x,y,4,y===19?top:y===18&&x===bx0?'#1a1a1a':'#f4f4f4')}
+  return M});
+ const bp=vxPart(e,B,0,0,0,0,0,0);e.vxP.add(bp)}
 function qStory(L){return `<div style="font-weight:800;color:#ffd060;margin-bottom:2px">📖 지금까지 들은 이야기</div>`+L.map(([w,t])=>`<div style="margin:6px 0;padding:6px 10px;border-left:3px solid #ffd060;background:#ffffff0c;border-radius:6px"><div style="font-weight:800;color:#ffe0a0;font-size:13px">${w}</div><div>“${t}”</div></div>`).join('')+`<div style="margin-top:10px;color:#9fe3ff;font-size:13px">💭 들은 이야기를 떠올리며, 어디로 가서 무엇을 해야 할지 직접 찾아보세요.</div>`}
 function slJournal(){const sl=Q.sl||0,E=[],q=(w,t)=>E.push(`<div style="margin:6px 0;padding:6px 10px;border-left:3px solid #b070ff;background:#ffffff0c;border-radius:6px"><div style="font-weight:800;color:#e0c0ff;font-size:13px">${w}</div><div>“${t}”</div></div>`),n=t=>E.push(`<div style="margin:6px 0;color:#c8c8d8;font-style:italic">${t}</div>`);
  q('💌 준연 (답장을 읽고)','……나, 바닷바람 좀 쐬고 올게요. 혼자 있고 싶어요.');
@@ -6679,7 +6731,7 @@ function stepMobs(dt){mvBorder();try{mvPortalTick(dt);mvShardTick(dt)}catch(_){}
  if(inDemon(P.x,P.z)){demonSpawn();return}{const V=volc();if(V&&!volTip&&Math.hypot(P.x-V.x,P.z-V.z)<V.r+2&&P.y>SEA){volTip=true;tip('🌋 화산섬의 몬스터를 처치하면 포탈 게이지가 차요 — 100%가 되면 화산 꼭대기에 「화산 심장부」로 가는 포탈이 열려요',6000)}}if(inMagma()){if(!mobs.some(e=>e.type==='magmalord')&&performance.now()>heartTipT){heartTipT=performance.now()+20000;tip('🌋 용암 지대가 조용해요… 마그마 군주는 화산 꼭대기 포탈로 「화산 심장부」에 들어가야 나타나요',4500)}return}if(inOrc(P.x,P.z)){orcSpawn();return}
  if(inVoid(P.x,P.z)){if((!dragonDown||qWant('dhead')||bossReady('dragon'))&&!mobs.some(e=>e.type==='vdragon'))spawnDragon();for(const e of mobs.slice())if(MT[e.type].hostile&&e.type!=='vdragon')removeMob(e);return}
  {const W=bIsl();if(W)for(const e of mobs.slice())if(MT[e.type].hostile&&!MT[e.type].boss&&!e.siege&&Math.hypot(e.x-W.x,e.z-W.z)<W.r+14){burst(e.x,e.y+1,e.z,[[220,220,220],[180,180,180]],8,2);removeMob(e)}}
- {const V=ISL.find(i=>i.t==='village');if(V){for(const e of mobs.slice())if(MT[e.type].hostile&&!MT[e.type].boss&&Math.hypot(e.x-V.x,e.z-V.z)<V.r+6){burst(e.x,e.y+1,e.z,[[220,220,220],[180,180,180]],8,2);removeMob(e)}if(Math.hypot(V.x-P.x,V.z-P.z)<90){let need=2-mobs.filter(e=>e.type==='trainer').length;for(let k=0;k<60&&need>0;k++){const a=Math.random()*6.28,r=3+Math.random()*V.r*.4,m=addMob('trainer',V.x+Math.cos(a)*r,V.z+Math.sin(a)*r);if(m){m.home={x:V.x,z:V.z,r:V.r*.45};need--}}}}}
+ {const V=ISL.find(i=>i.t==='village');if(V){for(const e of mobs.slice())if(MT[e.type].hostile&&!MT[e.type].boss&&Math.hypot(e.x-V.x,e.z-V.z)<V.r+6){burst(e.x,e.y+1,e.z,[[220,220,220],[180,180,180]],8,2);removeMob(e)}if(Math.hypot(V.x-P.x,V.z-P.z)<90){let need=3-mobs.filter(e=>e.type==='trainer').length;for(let k=0;k<60&&need>0;k++){const a=Math.random()*6.28,r=3+Math.random()*V.r*.4,m=addMob('trainer',V.x+Math.cos(a)*r,V.z+Math.sin(a)*r);if(m){m.home={x:V.x,z:V.z,r:V.r*.45};need--}}}}}
  {const FI=ISL.find(i=>i.t==='forest');if(FI)for(const e of mobs.slice())if(MT[e.type].hostile&&!e.raid&&!MT[e.type].boss&&['zombie','skeleton','spider','mush'].includes(e.type)&&Math.hypot(e.x-FI.x,e.z-FI.z)<FI.r+6){burst(e.x,e.y+1,e.z,[[220,220,220],[180,180,180]],8,2);removeMob(e)}}
  const animals=mobs.filter(e=>!MT[e.type].hostile&&!MT[e.type].critter&&e.type!=='villager'&&!MT[e.type].npc&&!MT[e.type].wild&&!MT[e.type].sea).length,host=mobs.filter(e=>MT[e.type].hostile);
  penTick();
