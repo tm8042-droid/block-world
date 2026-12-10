@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v219</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v222</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -5143,10 +5143,15 @@ function mvBuildShadow(hm){const S=(x,y,z,id)=>{if(x>=MV0+2&&z>=2&&x<BW-2&&z<BD-
  house(cx-12,cz-3,3,1);house(cx+12,cz-3,3,-1);house(cx-12,cz+9,3,1);house(cx+12,cz+9,3,-1);
  /* 도리이 (흑룡 신사 문) */
  const gx=cx-18;for(const b of[-3,3])for(let yy=hv+1;yy<=hv+6;yy++)S(gx,yy,cz+b,RD);for(let d=-4;d<=4;d++)S(gx,hv+5,cz+d,RD);for(let d=-5;d<=5;d++)S(gx,hv+7,cz+d,BK);for(let d=-4;d<=4;d++)S(gx,hv+6,cz+d,d===0?BK:RD);S(gx,hv+8,cz-5,BK);S(gx,hv+8,cz+5,BK);
+ /* 남쪽 입구 도리이 (v221) */
+ {const gz=cz+19;for(let z=cz+8;z<=gz+3;z++)for(let d=-1;d<=1;d++){const x=cx+d,g0=H(x,z);S(x,g0,z,3);for(let k=1;k<=4;k++)S(x,g0+k,z,0)}
+  let gb=hv;for(const b of[-3,3])gb=Math.max(gb,H(cx+b,gz));for(const b of[-3,3]){const g0=H(cx+b,gz);for(let yy=g0-2;yy<=g0;yy++)S(cx+b,yy,gz,3);S(cx+b,g0+1,gz,BK);for(let yy=g0+2;yy<=gb+6;yy++)S(cx+b,yy,gz,RD);S(cx+b,gb+1,gz+1,14);S(cx+b,gb+1,gz-1,14)}
+  for(let d=-4;d<=4;d++)S(cx+d,gb+5,gz,RD);for(let d=-5;d<=5;d++)S(cx+d,gb+7,gz,BK);for(let d=-4;d<=4;d++)S(cx+d,gb+6,gz,d===0?BK:RD);S(cx-5,gb+8,gz,BK);S(cx+5,gb+8,gz,BK);S(cx,gb+6,gz+1,LT);
+  for(const b of[-2,2])for(let k=1;k<=2;k++)S(cx+b,H(cx+b,gz+3)+k,gz+3,k===2?LT:14);for(let z=gz-1;z<=gz+10;z++)for(let d=-3;d<=3;d++){if(Math.abs(d)===3&&z===gz)continue;if(z===gz+3&&Math.abs(d)===2)continue;const x=cx+d,g0=H(x,z);for(let k=1;k<=14;k++){const y=g0+k;if(z===gz&&y>=gb+5)continue;const id=world[I(x,y,z)];if(id&&id!==PILLAR&&id!==LANT&&id!==BK&&id!==14&&id!==3)S(x,y,z,0)}}}
  /* 대나무 숲 */
- for(const[a,b]of[[-16,-12],[-16,12],[16,-14],[16,14],[-4,17],[6,17]])for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const x=cx+a+dx,z=cz+b+dz,g0=H(x,z);if(g0<=SEA||get(x,g0+1,z)||h3(x,z,407)<.35)continue;const n=5+(h3(x,z,408)*4|0);for(let k=1;k<=n;k++)S(x,g0+k,z,BAMBOO)}
+ for(const[a,b]of[[-16,-12],[-16,12],[16,-14],[16,14],[-4,17],[6,17]])for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const x=cx+a+dx,z=cz+b+dz,g0=H(x,z);if(Math.abs(x-cx)<=6&&z-cz>=15&&z-cz<=23)continue;if(g0<=SEA||get(x,g0+1,z)||h3(x,z,407)<.35)continue;const n=5+(h3(x,z,408)*4|0);for(let k=1;k<=n;k++)S(x,g0+k,z,BAMBOO)}
  for(const q of MVST){for(let y=q.y0;y<=q.y;y++)S(q.x,y,q.z,STAIRB);for(let k=1;k<=3;k++)S(q.x,q.y+k,q.z,0)}
- MVSV={x:cx+.5,z:cz+.5,y:hv,doc:[tx+.5,tops+1,tz+.5],ty:tops,posts:[[gx+1.5,cz-1.5,-Math.PI/2],[gx+1.5,cz+2.5,-Math.PI/2],[tx-1.5,tz+6.5,0],[tx+2.5,tz+6.5,0],[tx-1.5,tz+2.5,Math.PI,tops+1]]};return}
+ MVSV={x:cx+.5,z:cz+.5,y:hv,sg:[cx+.5,cz+19.5],doc:[tx+.5,tops+1,tz+.5],ty:tops,posts:[[gx+1.5,cz-1.5,-Math.PI/2],[gx+1.5,cz+2.5,-Math.PI/2],[tx-1.5,tz+6.5,0],[tx+2.5,tz+6.5,0],[tx-1.5,tz+2.5,Math.PI,tops+1]]};return}
 const mvSym=(bg,fg,ch,bd)=>{const c=document.createElement('canvas');c.width=64;c.height=128;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,64,128);x.strokeStyle=bd;x.lineWidth=6;x.strokeRect(3,3,58,122);x.fillStyle=bd;x.beginPath();x.arc(32,56,24,0,7);x.fill();x.fillStyle=fg;x.font='900 34px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(ch,32,58);for(let i=0;i<4;i++){x.fillStyle=bd;x.beginPath();x.moveTo(i*16,128);x.lineTo(i*16+8,112);x.lineTo(i*16+16,128);x.fill()}return new THREE.CanvasTexture(c)};
 function mvBanner(g,x,y,z,tex,pc){const p=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,3.4,8),new THREE.MeshLambertMaterial({color:pc}));p.position.set(x,y+1.7,z);g.add(p);const t=new THREE.Mesh(new THREE.PlaneGeometry(.8,1.6),new THREE.MeshLambertMaterial({map:tex,side:THREE.DoubleSide}));t.position.set(x+.45,y+2.4,z);g.add(t);g.userData.fl=(g.userData.fl||[]).concat([t]);const k=new THREE.Mesh(new THREE.SphereGeometry(.1,8,6),new THREE.MeshPhongMaterial({color:0xd9a740}));k.position.set(x,y+3.45,z);g.add(k)}
 let mvShG=null,mvTgG=null;
@@ -5413,7 +5418,10 @@ MT.kog={hp:99,w:.26,h:1.45,speed:0,npc:1,build(e){rbHum(e,{skin:'#f0c8a0',torso:
 MT.orin={hp:99,w:.3,h:1.9,speed:0,npc:1,build(e){rbHum(e,{skin:'#e8c8a8',torso:'#5a3a6a',arm:'#5a3a6a',leg:'#4a3058',belt:'#c8a060',face:'smirk',collar:'#e8dcc0',hair:'#d8d8d8'});pbx(e,.22,.18,.2,'#d8d8d8',0,.3,-.12,e.head);
  const b=new THREE.Group();b.position.set(0,-.6,.1);e.arms[1].add(b);pbx(e,.3,.2,.24,'#a07a40',0,0,0,b);pbx(e,.06,.06,.06,'#c8e0ff',.06,.12,0,b);pbx(e,.06,.06,.06,'#a8e0a0',-.06,.12,.04,b);npcLabel(e,'👵 약초꾼 오린 할머니','#e0c0ff');questMark(e)}};
 MT.svv={hp:99,w:.3,h:2,speed:1.4,npc:1,build(e){const i=(MT.svv.n=(MT.svv.n||0)+1)%3,C=[['#2a2e44','#e8c8a8','#5a1e2a'],['#3a2a3a','#f0c8a0','#d9a740'],['#1e2a2a','#e0b088','#3a6a5a']][i];rbHum(e,{skin:C[1],torso:C[0],arm:C[0],leg:'#1a1a22',belt:C[2],face:'smirk',collar:'#d8d0c0',hair:'#1a1410'});if(i===1)pbx(e,.6,.06,.6,'#c8a060',0,.2,0,e.head);npcLabel(e,i===1?'👩 그림자 마을 주민':'🧑 그림자 마을 주민','#d8c8ff')}};
-MT.sgd={hp:99,w:.3,h:1.9,speed:0,npc:1,build(e){buildShNinja(e);npcLabel(e,'👁️ 경비 닌자','#ff9a9a');const c=new THREE.Mesh(new THREE.CircleGeometry(5.5,20,-Math.PI/2-.7,1.4),new THREE.MeshBasicMaterial({color:0xff4040,transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide}));c.rotation.x=-Math.PI/2;c.position.y=.06;e.g.add(c);e.cone=c}};
+MT.sgd={hp:99,w:.3,h:1.9,speed:0,npc:1,build(e){buildShNinja(e);npcLabel(e,'🏮 순찰 경비병','#ffd890');const lp=new THREE.Group();e.g.add(lp);e.lp=lp;const c=new THREE.Mesh(new THREE.CircleGeometry(3.2,22,-Math.PI/2-.55,1.1),new THREE.MeshBasicMaterial({color:0xffd070,transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));c.rotation.x=-Math.PI/2;c.position.y=.07;lp.add(c);e.cone=c;
+  const pole=new THREE.Mesh(new THREE.BoxGeometry(.04,.04,.7),new THREE.MeshLambertMaterial({color:0x4a3020}));pole.position.set(.28,1.25,.42);lp.add(pole);const ln=new THREE.Group();ln.position.set(.28,1.02,.78);lp.add(ln);
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.26,8),new THREE.MeshBasicMaterial({color:0xffb050}));ln.add(body);for(const y of[.14,-.14]){const cap=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,.05,8),new THREE.MeshLambertMaterial({color:0x2a1a10}));cap.position.y=y;ln.add(cap)}const rib=new THREE.Mesh(new THREE.TorusGeometry(.135,.012,4,10),new THREE.MeshBasicMaterial({color:0xd04020}));rib.rotation.x=Math.PI/2;ln.add(rib);
+  const gl=fxGlow(0xffc060,1.5);ln.add(gl);const st=new THREE.Mesh(new THREE.BoxGeometry(.02,.24,.02),new THREE.MeshLambertMaterial({color:0x2a1a10}));st.position.y=.26;ln.add(st)}};
 MT.htc={hp:99,w:.34,h:1.95,speed:0,npc:1,build(e){buildHanzoBoss(e);npcLabel(e,'🥷 한조?','#c8b0ff')}};
 MT.pcl={hp:99,w:.3,h:1.9,speed:0,npc:1,build(e){buildShNinja(e);e.g.traverse(o=>{if(o.isMesh&&o.material){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=.55;if(o.material.color)o.material.color.lerp(new THREE.Color(0x9a50ff),.4)}});const a=fxGlow(0x9a50ff,1.8);a.position.y=1;e.g.add(a)}};
 ACH.ninja={t:'명예 그림자 닌자',d:'한조의 세 가지 시험을 통과했다',ic:'🥷'};
@@ -5475,8 +5483,8 @@ function drawE2(L){const S=E2(),t=e2Who,say=x=>{const p=document.createElement('
   say('꽃차 덕분에 아이들이 요즘 잘 잔다오. 용사님도 피곤할 땐 쉬어 가시게.');return}
  if(t==='hzh'){if(!S.hv){S.hv=1;saveDirty=true}const all=S.t===2&&S.k===2&&S.o===2;
   if(!all){say('왔구나, 용사여. 보아라 — 흩어졌던 백성들이 하나둘 돌아오고, 마을에 다시 등불이 켜졌다.');say('마을 사람들이 너에게 갚고 싶은 마음이 큰 모양이다. 그들의 부탁을 들어주거라. 그러면 나도 너에게 줄 것이 있다.');npcCard(L,emC('🏯'),'그림자 마을의 손님',`${S.t===2?'✅':'⬜'} 대장장이 텟사이의 부탁<br>${S.k===2?'✅':'⬜'} 꼬마 닌자 코가네의 부탁<br>${S.o===2?'✅':'⬜'} 약초꾼 오린 할머니의 부탁`,[],false);return}
-  if(!S.tr){say('마을 사람들이 너를 받아들였다. 이제 내가 너를 받아들일 차례다.');say('그림자 닌자가 되는 세 가지 시험 — 잠행, 수리검, 분신. 받아들이겠나?');npcCard(L,emC('🥷'),'그림자 닌자의 시험','⬜ 1. 잠행의 시험 — 경비 닌자 여섯의 눈을 피해 깃발 가져오기<br>⬜ 2. 수리검의 시험 — 60초 안에 과녁 10개 맞히기<br>⬜ 3. 분신의 시험 — 다섯 분신 중 진짜 한조 찾기<br>🎁 칭호 「명예 그림자 닌자」 · 분신술 비전서 · 코인 1000',[['시험을 받겠습니다',true,()=>{S.tr=1;saveDirty=true;e2StealthStart();closeShop()}]],true);return}
-  if(S.tr===1){say('경비 닌자의 붉은 시야 안에 들어가면 들킨다. 등 뒤로 돌아가거나, 은신 물약을 쓰는 것도 닌자의 지혜다.');npcCard(L,emC('👁️'),'1. 잠행의 시험','⬜ 경비 닌자의 시야(붉은 부채꼴)를 피해 깃발(지도 🚩) 가져오기<br>💡 들키면 마을 입구에서 다시 시작해요',[['처음 자리로 돌아가기',true,()=>{closeShop();e2StealthReset('')}]],true);return}
+  if(!S.tr){say('마을 사람들이 너를 받아들였다. 이제 내가 너를 받아들일 차례다.');say('그림자 닌자가 되는 세 가지 시험 — 잠행, 수리검, 분신. 받아들이겠나?');npcCard(L,emC('🥷'),'그림자 닌자의 시험','⬜ 1. 잠행의 시험 — 남쪽 신사 문 밖에서 시작 · 경비병 등불을 피해 깃발 가져오기<br>⬜ 2. 수리검의 시험 — 60초 안에 과녁 10개 맞히기<br>⬜ 3. 분신의 시험 — 다섯 분신 중 진짜 한조 찾기<br>🎁 칭호 「명예 그림자 닌자」 · 분신술 비전서 · 코인 1000',[['시험을 받겠습니다',true,()=>{S.tr=1;saveDirty=true;e2StealthStart();closeShop()}]],true);return}
+  if(S.tr===1){say(E2T.run?'경비들의 등불은 앞쪽 세 걸음까지만 비춘다. 등불이 좌우로 흔들리는 틈, 그 그림자 속을 걸어라.':'마을 남쪽 신사 문 밖에 서면 시험이 시작된다. 경비들은 등불을 들고 마을을 돈다 — 그 빛에 들어가면 들킨 것이다.');npcCard(L,emC('🏮'),'1. 잠행의 시험',E2T.run?'⬜ 경비병의 등불 빛(앞쪽 3칸 · 좌우로 흔들림)을 피해 성 앞 깃발(지도 🚩) 가져오기<br>💡 들키면 남쪽 입구에서 다시 시작해요 · 은신 물약을 마시면 빛이 짧아져요':'⬜ 마을 남쪽 신사 문 밖(지도 🚪)으로 나가기 — 도착하면 시험이 시작돼요',[[E2T.run?'남쪽 입구로 돌아가기':'알겠습니다',true,()=>{closeShop();if(E2T.run)e2StealthReset('')}]],true);return}
   if(S.tr===2){say('훌륭하다. 내 경비들도 너의 기척을 눈치채지 못했군. 다음은 수리검이다 — 이걸 받아라.');npcCard(L,emC('🎯'),'2. 수리검의 시험','✅ 잠행의 시험<br>⬜ 60초 안에 움직이는 과녁 10개 맞히기<br>💡 닌자 수리검을 들고 공격 버튼을 누르면 던져요',[['수리검의 시험 시작',true,()=>{S.tr=3;saveDirty=true;Q.qi.shuri=1;e2Hot('shuri');closeShop();e2ShuriStart()}]],true);return}
   if(S.tr===3){say('과녁은 바람처럼 움직인다. 서두르지 말고, 숨을 고르고 던져라.');npcCard(L,emC('🎯'),'2. 수리검의 시험',E2T.sh?`⬜ 과녁 <b class="qc">${E2T.sh.hit}/10</b> · 남은 시간 ${Math.ceil(E2T.sh.t)}초`:'⬜ 60초 안에 과녁 10개 맞히기',E2T.sh?[]:[['다시 도전',true,()=>{if(!Q.qi.shuri){Q.qi.shuri=1}e2Hot('shuri');closeShop();e2ShuriStart()}]],true);return}
   if(S.tr===4){say('좋은 손목이다. 마지막은 분신이다. 나는 다섯으로 나뉠 것이다. 진짜 나를 찾아 한 번 베어 보아라. 단, 세 번 틀리면 다시 시작이다.');npcCard(L,emC('🌫️'),'3. 분신의 시험','✅ 잠행의 시험<br>✅ 수리검의 시험<br>⬜ 다섯 분신 중 진짜 한조 찾기',[['분신의 시험 시작',true,()=>{S.tr=5;saveDirty=true;closeShop();e2CloneStart()}]],true);return}
@@ -5484,15 +5492,25 @@ function drawE2(L){const S=E2(),t=e2Who,say=x=>{const p=document.createElement('
   e3HzDialog(L,say)}}
 function e2AllCheck(){const S=E2();if(S.t===2&&S.k===2&&S.o===2)setTimeout(()=>tip('🥷 마을 사람들의 부탁을 모두 들어주었어요! 그림자 마을 수장 한조가 당신을 찾고 있어요',5200),4200)}
 /* ---- 1. 잠행의 시험 ---- */
-function e2StealthPts(){const p0=MVSV.posts[0],p2=MVSV.posts[2],p3=MVSV.posts[3],S0=[p0[0]+2,p0[1]+2],F0=[(p2[0]+p3[0])/2,(p2[1]+p3[1])/2-2];return{S:S0,F:F0}}
-function e2StealthStart(){const{S:S0,F:F0}=e2StealthPts();const f=e2Spot(F0[0],F0[1],MVSV.y);E2T.flag=f;e2StealthGuards();tip('🥷 한조: “잠행의 시험을 시작한다! 마을 입구에서 출발해 성 앞의 깃발(지도 🚩)을 가져와라. 붉은 시야에 들어가면 실격이다.”',6000);setTimeout(()=>e2StealthReset(''),600)}
+function e2StealthPts(){const p2=MVSV.posts[2],p3=MVSV.posts[3],sg=MVSV.sg||[MVSV.x,MVSV.z+19];const S0=[sg[0],sg[1]+3];const F0=[(p2[0]+p3[0])/2,(p2[1]+p3[1])/2-2];return{S:S0,F:F0}}
+function e2StealthStart(){E2T.run=0;E2T.flag=null;for(const e of mobs.slice())if(e.type==='sgd')removeMob(e);E2T.gd=null;tip('🥷 한조: “잠행의 시험이다. 마을 남쪽 입구의 신사 문(지도 🚪) 밖으로 나가 있거라. 네가 입구에 서면 경비들이 등불을 들고 순찰을 시작한다.”',6400)}
+function e2StealthBegin(){const{F:F0}=e2StealthPts();E2T.flag=e2Spot(F0[0],F0[1],MVSV.y);E2T.run=1;e2StealthGuards();tone('sine',392,523,.3,.05);tip('🏮 잠행의 시험 시작! 경비병들이 등불을 비추며 마을을 돌아요 — 등불 빛(앞쪽 3칸)에 들어가지 말고 성 앞 깃발(지도 🚩)을 가져와요',6400)}
 function e2StealthGuards(){for(const e of mobs.slice())if(e.type==='sgd')removeMob(e);const{S:S0,F:F0}=e2StealthPts(),dx=F0[0]-S0[0],dz=F0[1]-S0[1],L=Math.hypot(dx,dz)||1,ux=dx/L,uz=dz/L,px=-uz,pz=ux;E2T.gd=[];
- [[.28,2.5],[.42,-2.5],[.56,2.2],[.7,-2.2],[.85,2.8],[.9,-2.8]].forEach(([f,o],i)=>{const sp=e2Spot(S0[0]+dx*f+px*o,S0[1]+dz*f+pz*o,MVSV.y),e=addMobAt('sgd',sp[0],sp[1],sp[2]);if(!e)return;e.home={x:e.x,z:e.z,r:0};e.b={x:e.x,z:e.z,y:e.y,px,pz,ph:i*1.7,yaw:Math.atan2(-ux,-uz)+(i%2?.5:-.5)};E2T.gd.push(e)})}
-function e2StealthReset(msg){const{S:S0}=e2StealthPts();teleportTo(S0[0],S0[1],msg);if(msg)tip(msg,4200)}
-function e2StealthTick(dt){const S=E2();if(S.tr!==1)return;if(!E2T.flag){E2T.flag=e2Spot(...((F)=>[F[0],F[1]])(e2StealthPts().F),MVSV.y)}if(!E2T.gd||E2T.gd.some(e=>!mobs.includes(e))){if(Math.hypot(P.x-MVSV.x,P.z-MVSV.z)<70)e2StealthGuards();return}
- const t=performance.now()/1000;for(const e of E2T.gd){const b=e.b,o=Math.sin(t*.55+b.ph)*2.4;e.x=b.x+b.px*o;e.z=b.z+b.pz*o;e.home={x:e.x,z:e.z,r:0};e.yaw=e.face=b.yaw+Math.sin(t*.8+b.ph)*.9;e.lookT=0;e.g.rotation.y=e.yaw;
-  if(pDead||performance.now()<(E2T.cgt||0))continue;const dx=P.x-e.x,dz=P.z-e.z,d=Math.hypot(dx,dz),dy=Math.abs(P.y-e.y),R=stlT>0?2.2:5.5;if(dy>3)continue;
-  if(d<1.3||d<R&&(Math.sin(e.yaw)*dx+Math.cos(e.yaw)*dz)/(d||1)>Math.cos(.7)){E2T.cgt=performance.now()+2500;fxFlash(e.x,e.y+1.8,e.z,0xff3030,2.5,.3);tone('square',880,440,.25,.06);e2StealthReset('👁️ 경비 닌자: “거기 누구냐!” — 들켰어요! 마을 입구에서 다시 시작해요');return}}}
+ const lanes=[[.22,0,5.5,.42],[.38,1,6,.36],[.54,0,5.5,.48],[.7,1,6.5,.33],[.86,0,5,.4],[.6,2,0,.22]];
+ lanes.forEach(([f,k,amp,sp],i)=>{const cx=S0[0]+dx*f,cz=S0[1]+dz*f,sp0=e2Spot(cx,cz,MVSV.y),e=addMobAt('sgd',sp0[0],sp0[1],sp0[2]);if(!e)return;e.home={x:e.x,z:e.z,r:0};e.b={cx,cz,k,amp,sp,ph:i*1.9,px,pz,ux,uz,L};E2T.gd.push(e)})}
+function e2StealthReset(msg){const{S:S0}=e2StealthPts();teleportTo(S0[0],S0[1]+1.5,msg);if(msg)tip(msg,4200)}
+function e2StealthTick(dt){const S=E2();if(S.tr!==1)return;const{S:S0}=e2StealthPts();
+ if(!E2T.run){if(E2T.gd){for(const e of mobs.slice())if(e.type==='sgd')removeMob(e);E2T.gd=null}if(Math.hypot(P.x-S0[0],P.z-S0[1])<4&&!pDead)e2StealthBegin();return}
+ if(Math.hypot(P.x-MVSV.x,P.z-MVSV.z)>75){E2T.run=0;E2T.flag=null;tip('🥷 마을을 멀리 벗어났어요 — 남쪽 입구로 돌아오면 시험이 다시 시작돼요',3600);return}
+ if(!E2T.gd||E2T.gd.some(e=>!mobs.includes(e))){e2StealthGuards();return}
+ const t=performance.now()/1000;for(const e of E2T.gd){const b=e.b;let x,z,hd;
+  if(b.k===2){const u=Math.sin(t*b.sp+b.ph),v=Math.cos(t*b.sp+b.ph);x=b.cx+b.ux*u*b.L*.3;z=b.cz+b.uz*u*b.L*.3;hd=v>=0?Math.atan2(b.ux,b.uz):Math.atan2(-b.ux,-b.uz)}
+  else{const u=Math.sin(t*b.sp+b.ph),v=Math.cos(t*b.sp+b.ph);x=b.cx+b.px*u*b.amp;z=b.cz+b.pz*u*b.amp;hd=v>=0?Math.atan2(b.px,b.pz):Math.atan2(-b.px,-b.pz)}
+  const gy=e2Ground(x,z);e.x=x;e.z=z;if(gy!=null)e.y=gy;e.home={x,z,r:0};e.vx=e.vz=0;
+  e.hd=e.hd==null?hd:e.hd+Math.atan2(Math.sin(hd-e.hd),Math.cos(hd-e.hd))*Math.min(1,dt*4);e.yaw=e.face=e.hd;e.lookT=0;e.g.rotation.y=e.yaw;e.g.position.set(e.x,e.y,e.z);
+  const sw=Math.sin(t*1.7+b.ph*1.3)*.75;if(e.lp)e.lp.rotation.y=sw;e.walkT=(e.walkT||0)+dt*6;if(e.legs&&e.legs.length){e.legs[0].rotation.x=Math.sin(e.walkT)*.45;if(e.legs[1])e.legs[1].rotation.x=-Math.sin(e.walkT)*.45}
+  if(pDead||performance.now()<(E2T.cgt||0))continue;const dx=P.x-e.x,dz=P.z-e.z,d=Math.hypot(dx,dz),dy=Math.abs(P.y-e.y),Rl=stlT>0?1.6:3.2;if(dy>3)continue;const a=e.yaw+sw;
+  if(d<Rl&&(Math.sin(a)*dx+Math.cos(a)*dz)/(d||1)>Math.cos(.55)){E2T.cgt=performance.now()+2500;fxFlash(e.x,e.y+1.4,e.z,0xffc040,3,.35);tone('square',880,440,.25,.06);e2StealthReset('🏮 경비병: “거기 누구냐!” — 등불 빛에 들켰어요! 남쪽 입구에서 다시 시작해요');return}}}
 function e2FlagGot(){const S=E2();if(S.tr!==1)return;S.tr=2;saveDirty=true;E2T.flag=null;for(const e of mobs.slice())if(e.type==='sgd'){bdSmoke(e.x,e.y,e.z);removeMob(e)}E2T.gd=null;fxSparks(P.x,P.y+1.2,P.z,[0xff4050,0xffd060,0xffffff],34,3,.4,1,2,STAR_TX);qCelebrate('잠행의 시험 통과!');setTimeout(()=>tip('🥷 한조: “기척 하나 없었다. 좋다 — 내게 돌아오너라.”',4200),2600)}
 /* ---- 2. 수리검 ---- */
 function shuriThrow(){if(inVil(P.x,P.z)){tip('🏘️ 주민 마을에서는 수리검을 던질 수 없어요',2000);return}const now=performance.now();if(now<(shuriThrow.cd||0))return;shuriThrow.cd=now+380;swingT=0;
@@ -5549,13 +5567,13 @@ function e2Tick(dt){try{shLanternTick()}catch(err){console.error(err)}try{fmTick
  if((e2Tick.n=(e2Tick.n||0)-dt)<=0){e2Tick.n=1;try{svNpcs()}catch(err){console.error(err)}}
  if(!inMV(P.x))return;e2PickTick(dt);e2StealthTick(dt);e2ShuriTick(dt);e2CloneTick(dt);
  if(!Q.e2v&&Math.hypot(P.x-MVSV.x,P.z-MVSV.z)<22){Q.e2v=1;saveDirty=true;tip('🏮 그림자 닌자 마을에 등불이 켜졌어요! 돌아온 주민들이 반갑게 인사해요 — 수장 한조와 주민들에게 말을 걸어 봐요',6000)}}
-function e2Map(x){try{e3Map(x)}catch(_){}try{e2Fix()}catch(_){}if(!e2On()&&!(MVSV&&(E2().t===1||E2().o===1)))return;const S=E2();x.save();x.textAlign='center';x.textBaseline='middle';if(S.t===1&&S.lc)S.lc.forEach((p,i)=>{if(S.lg[i])return;x.fillStyle='#3a0e00dd';x.beginPath();x.arc(p[0],p[2],12,0,7);x.fill();x.lineWidth=2;x.strokeStyle='#ff8a30';x.stroke();x.font='16px sans-serif';x.fillText('🔥',p[0],p[2]+1);x.font='900 12px "Noto Sans KR",sans-serif';x.lineWidth=4;x.strokeStyle='#000';x.strokeText('용암 수정',p[0],p[2]+21);x.fillStyle='#ffb070';x.fillText('용암 수정',p[0],p[2]+21)});if(S.o===1&&S.of&&(Q.qi.mflw||0)<5)S.of.forEach((p,i)=>{if(S.og[i])return;x.fillStyle='#0e1a3add';x.beginPath();x.arc(p[0],p[2],8,0,7);x.fill();x.lineWidth=1.5;x.strokeStyle='#9ac8ff';x.stroke();x.font='11px sans-serif';x.fillStyle='#fff';x.fillText('🌙',p[0],p[2]+1)});x.restore();x.font='24px sans-serif';if(S.tr===1&&E2T.flag)x.fillText('🚩',E2T.flag[0],E2T.flag[2])}
+function e2Map(x){try{e3Map(x)}catch(_){}try{e2Fix()}catch(_){}if(!e2On()&&!(MVSV&&(E2().t===1||E2().o===1)))return;const S=E2();x.save();x.textAlign='center';x.textBaseline='middle';if(S.t===1&&S.lc)S.lc.forEach((p,i)=>{if(S.lg[i])return;x.fillStyle='#3a0e00dd';x.beginPath();x.arc(p[0],p[2],12,0,7);x.fill();x.lineWidth=2;x.strokeStyle='#ff8a30';x.stroke();x.font='16px sans-serif';x.fillText('🔥',p[0],p[2]+1);x.font='900 12px "Noto Sans KR",sans-serif';x.lineWidth=4;x.strokeStyle='#000';x.strokeText('용암 수정',p[0],p[2]+21);x.fillStyle='#ffb070';x.fillText('용암 수정',p[0],p[2]+21)});if(S.o===1&&S.of&&(Q.qi.mflw||0)<5)S.of.forEach((p,i)=>{if(S.og[i])return;x.fillStyle='#0e1a3add';x.beginPath();x.arc(p[0],p[2],8,0,7);x.fill();x.lineWidth=1.5;x.strokeStyle='#9ac8ff';x.stroke();x.font='11px sans-serif';x.fillStyle='#fff';x.fillText('🌙',p[0],p[2]+1)});x.restore();x.font='24px sans-serif';if(S.tr===1&&E2T.flag)x.fillText('🚩',E2T.flag[0],E2T.flag[2]);if(S.tr===1&&!E2T.run){const q=e2StealthPts().S;x.fillText('🚪',q[0],q[1])}}
 function e2Av(){if(!e2On())return[];const S=E2(),a=[];if(!S.hv)a.push('그림자 마을 · 수장 한조 찾아가기 (지도 🐉)');if(!S.t)a.push('텟사이 · 대장간의 불씨');if(!S.k)a.push('코가네 · 꼬마의 보물 상자');if(!S.o)a.push('오린 · 달빛 이슬꽃');if(S.t===2&&S.k===2&&S.o===2&&!S.tr)a.push('한조 · 그림자 닌자의 시험');return a}
 function e2Cards(card,em){if(!e2On())return 0;const S=E2();let n=0;
  if(S.t===1){n++;const c=Q.qi.lcry||0;card(em(c>=3?'❗':'🔥'),'텟사이 · 대장간의 불씨',`${c>=3?'✅':'⬜'} 산맥 봉우리의 용암 수정 <b class="qc">${Math.min(c,3)}/3</b> (지도 🔥)`+(c>=3?'<br><b class="qc">✔ 그림자 마을 대장장이 텟사이에게 가져가요</b>':''),[],c>=3)}
  if(S.k===1){n++;const c=!!Q.qi.ktre;card(em(c?'❗':'🎁'),'코가네 · 꼬마의 보물 상자',c?'✅ 보물 상자 찾기<br><b class="qc">✔ 꼬마 닌자 코가네에게 돌려줘요</b>':'⬜ 마을 근처 숲에서 보물 상자 찾기<br>💡 방울 소리를 따라가요',[],c)}
  if(S.o===1){n++;const c=Q.qi.mflw||0;card(em(c>=5?'❗':'🌙'),'오린 · 달빛 이슬꽃',`${c>=5?'✅':'⬜'} 달빛 이슬꽃 <b class="qc">${Math.min(c,5)}/5</b><br>💡 마을 둘레 바깥 10블록 안 · 푸른 빛기둥`+(c>=5?'<br><b class="qc">✔ 오린 할머니에게 가져가요</b>':''),[],c>=5)}
- if(S.tr>=1&&S.tr<6){n++;const st=S.tr;card(em(st===2||st===4?'❗':'🥷'),'한조 · 그림자 닌자의 시험',`${st>=2?'✅':'⬜'} 1. 잠행의 시험 — 깃발 가져오기 (지도 🚩)<br>${st>=4?'✅':'⬜'} 2. 수리검의 시험 — 과녁 10개<br>⬜ 3. 분신의 시험 — 진짜 한조 찾기`+(st===2||st===4?'<br><b class="qc">✔ 그림자 마을의 한조에게 가요</b>':''),[],st===2||st===4)}
+ if(S.tr>=1&&S.tr<6){n++;const st=S.tr;card(em(st===2||st===4?'❗':'🥷'),'한조 · 그림자 닌자의 시험',`${st>=2?'✅':'⬜'} 1. 잠행의 시험 — ${st<2&&!E2T.run?'남쪽 신사 문 밖으로 나가기 (지도 🚪)':'등불을 피해 깃발 가져오기 (지도 🚩)'}<br>${st>=4?'✅':'⬜'} 2. 수리검의 시험 — 과녁 10개<br>⬜ 3. 분신의 시험 — 진짜 한조 찾기`+(st===2||st===4?'<br><b class="qc">✔ 그림자 마을의 한조에게 가요</b>':''),[],st===2||st===4)}
  return n}
 
 
@@ -5581,9 +5599,15 @@ function mvBuildE3(hm){MVE3=null;const S=(x,y,z,id)=>{if(x>=MV0+2&&z>=2&&x<BW-2&
  let Ib={x:Math.round(C.x+ox*30),z:Math.round(C.z+oz*30)};for(let k=0;k<20&&mvColumn(Ib.x,Ib.z).t!=='mvsea';k++){Ib.x=Math.round(Ib.x+ox*3);Ib.z=Math.round(Ib.z+oz*3)}const ibTop=SEA+6;
  for(let dz=-10;dz<=10;dz++)for(let dx=-10;dx<=10;dx++){const d=Math.hypot(dx,dz)+(h3(Ib.x+dx,Ib.z+dz,711)-.5)*1.5;if(d>10)continue;const x=Ib.x+dx,z=Ib.z+dz,top=d<6?ibTop:Math.round(ibTop-(d-6)*1.3);for(let y=Math.max(2,SEA-6);y<=top;y++)S(x,y,z,ICE);if(top>=SEA+2)S(x,top,z,13);for(let y=top+1;y<top+8;y++)S(x,y,z,0)}
  const steps=Math.ceil(Math.hypot(Ib.x-C.x,Ib.z-C.z));for(let i=0;i<=steps;i++){const x=Math.round(C.x+(Ib.x-C.x)*i/steps),z=Math.round(C.z+(Ib.z-C.z)*i/steps);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(G(x+a,SEA,z+b)===WATER||!G(x+a,SEA,z+b))S(x+a,SEA,z+b,ICE);if(G(x+a,SEA+1,z+b)===WATER)S(x+a,SEA+1,z+b,0)}}
- const[vx,vz]=dirOf(V),Vc={x:Math.round(V.x+vx*6),z:Math.round(V.z+vz*6)},vTop=SEA+12,br=[];
- for(let dz=-15;dz<=15;dz++)for(let dx=-15;dx<=15;dx++){const d=Math.hypot(dx,dz)+(h3(Vc.x+dx,Vc.z+dz,721)-.5)*2;if(d>15)continue;const x=Vc.x+dx,z=Vc.z+dz;let top=Math.round(SEA+1+(vTop-SEA-1)*Math.pow(1-d/15,.8));if(d<3.2)top=vTop-3;for(let y=Math.max(2,SEA-8);y<=top;y++)S(x,y,z,(h3(x,y,z+722)<.12)?36:BASALT);if(d<2.6)S(x,top,z,LAVA);for(let y=top+1;y<vTop+6;y++)S(x,y,z,0)}
- for(let i=0;i<5;i++){const a=i/5*6.283+.3,x=Math.round(Vc.x+Math.cos(a)*8.5),z=Math.round(Vc.z+Math.sin(a)*8.5);let y=vTop+5;while(y>1&&!G(x,y-1,z))y--;br.push([x+.5,y,z+.5])}
+ const[vx,vz]=dirOf(V),Vc={x:Math.round(V.x+vx*6),z:Math.round(V.z+vz*6)},vTop=SEA+22,br=[],FR=27,FP=7;
+ /* v222: 후지산 — 완만하게 오목한 원뿔 · 넓은 정상 분화구 · 줄무늬 만년설 */
+ for(let dz=-FR;dz<=FR;dz++)for(let dx=-FR;dx<=FR;dx++){const ang=Math.atan2(dz,dx),d=Math.hypot(dx,dz)+(h3(Vc.x+dx,Vc.z+dz,721)-.5)*1.4;if(d>FR)continue;const x=Vc.x+dx,z=Vc.z+dz;
+  let top;if(d<=FP)top=vTop;else{const u=(d-FP)/(FR-FP);top=Math.round(SEA+1+(vTop-SEA-1)*Math.pow(1-u,1.55))}
+  const rim=d>FP-1.6&&d<=FP+.4;if(d<FP-1.6)top=vTop-(d<3.2?3:1);
+  const ridge=Math.sin(ang*13+Math.sin(ang*5)*1.3)>.15,snowLine=vTop-(ridge?14:8)-Math.round(h3(x,1,z+723)*2);
+  for(let y=Math.max(2,SEA-8);y<=top;y++){let id=BASALT;if(y>=top-1){if(top>=snowLine)id=13;else if(top<=SEA+4)id=(h3(x,y,z+724)<.5)?1:2;else id=(h3(x,y,z+725)<.05)?36:(h3(x,y,z+726)<.3?14:BASALT)}else if(h3(x,y,z+722)<.05)id=36;S(x,y,z,id)}
+  if(rim)S(x,top+1,z,13);if(d<2.6)S(x,top,z,LAVA);for(let y=top+(rim?2:1);y<vTop+8;y++)S(x,y,z,0)}
+ for(let i=0;i<5;i++){const a=i/5*6.283+.3,x=Math.round(Vc.x+Math.cos(a)*4.8),z=Math.round(Vc.z+Math.sin(a)*4.8);let y=vTop+6;while(y>1&&!G(x,y-1,z))y--;br.push([x+.5,y,z+.5])}
  MVE3={nc:{x:C.x+.5,z:C.z+.5},ox,oz,cave:{x:K.x+.5,z:K.z+.5,y:g,ent:entP,ch,gol},sc:scouts,ib:{x:Ib.x+.5,z:Ib.z+.5,y:ibTop+1},vo:{x:Vc.x+.5,z:Vc.z+.5,y:vTop,br}}}
 /* ---- 모델 ---- */
 function e3Ice(e,w,h){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),new THREE.MeshPhongMaterial({color:0xa8e0ff,transparent:true,opacity:.55,shininess:120,specular:0xffffff}));m.position.y=h/2;e.g.add(m);return m}
