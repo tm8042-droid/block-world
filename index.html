@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v233</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v234</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -6311,7 +6311,7 @@ function p3BossTick(e,dt){const S=P3(),R=p3Room();if(!S||S.st!==5||!R||!p3InRoom
  if(S.ph===2&&!P3S.frz&&n>e.tsT){e.tsT=n+11000;const a=Math.random()*6.283,ox=P.x+Math.cos(a)*4,oz=P.z+Math.sin(a)*4,c=Math.max(R.cx-8.5,Math.min(R.cx+9.5,ox)),cz2=Math.max(R.cz-6.5,Math.min(R.cz+7.5,oz));P3S.safe=[c,R.y0,cz2];p3Orb([e.x,e.y+3,e.z],[c,R.y0+1,cz2],.8);tip('⏳ 녹스가 모래시계를 내리치려 해요! 🌟 소리의 빛 곁으로 피해요!',2600);tone('sine',1200,600,.5,.05);P3S.frzAt=n+2600}
  if(P3S.frzAt&&n>P3S.frzAt){P3S.frzAt=0;const s=P3S.safe;p3OrbOff();if(s&&Math.hypot(P.x-s[0],P.z-s[2])<2.4){tip('🌟 소리: “오빠 친구는 내가 지켜!” — 멈춘 시간을 피했어요!',2400);fxRing(P.x,P.y+.3,P.z,0xffd27a,2.4,.5)}else{P3S.frz=n+2000;P3S.fx=P.x;P3S.fz=P.z;p3Filter('grayscale(1) brightness(.85)');hurtP(3,e,'녹스의 멈춘 시간에 당했어요');tip('⏳ 시간이 멈췄어요! 움직일 수 없어요…',1800)}}}
 function p3Win(e){const S=P3();if(S.st!==5)return;S.st=6;S.ph=0;saveDirty=true;P3S.cut++;const R=p3Room();fxFlash(e.x,e.y+2,e.z,0xffffff,8,1);fxSparks(e.x,e.y+2,e.z,[0xb070ff,0xffffff,0xffd27a],60,4,.5,1.2,2);tone('sawtooth',400,60,1,.08);for(const m of mobs.slice())if(m.p3b)removeMob(m);removeMob(e);p3Gauge(-1);p3Filter('');P3S.ph3=0;P3S.sig='';
- p3Seq([[.4,'🎭 녹스: “안 돼… 시간이… 흐른다…!” — 가면이 산산조각 나며 녹스가 흩어졌어요!',4000],[4.6,'⏳ 모래시계가 바른 방향으로 흘러요… 위에서 파도 소리와 갈매기 소리가 들려와요',4200,()=>{const K=p3Crack();if(K){P.x=K[0]+1.6;P.z=K[2];P.y=slGround(P.x,P.z);P.vx=P.vy=P.vz=0;P.top=P.y}const w=mvWell();p3Rm('p3eld');S.fire=null;if(w){const m=p3Put('p3mh',w.x+2.2,w.z-1.6,null,0),s=p3Put('p3sori',w.x+2.2,w.z+1.4,null,0);if(s)fxSparks(s.x,s.y+1,s.z,[0xffd27a,0xffffff],40,3,.4,1.2,2)}fxFlash(P.x,P.y+1,P.z,0xffffff,6,.6)}],[9,'🌈 하늘의 금이 스르르 닫히고, 불타던 집이 원래 모습을 되찾았어요!',4400],[13.6,'🌟 빛이 포스스 흩어지며 어린 소녀가 나타났어요 — 「시간의 정령」이었던 소리예요!',4800],[18.6,'🌟 소리: “오빠, 할아버지 됐네! 그래도 우리 오빠 맞아. 눈이 똑같아.”',4600],[23.4,'⏳ 무현이 금 간 가면 조각을 우물에 던져요: “이제 얼굴을 숨길 이유가 없구나.”',4800],[28.4,'📜 장로 도윤: “이번엔 숨기지 않고 마을을 지키겠네. 모두… 고맙네.”',4600],[33.2,'🎆 그날 밤 마을 광장에서 잔치가 열렸어요. 한조와 천군, 카르가의 오크들, 골드먼… 모두가 함께했어요',5200,()=>{mats.coin=(mats.coin||0)+5000;mats.diamond=(mats.diamond||0)+10;Q.done=Q.done||[];Q.done.push({t:'3부 · 귀환 — 멈춘 시계의 마을',rw:'코인 5000 · 다이아몬드 10 · 칭호 「시간을 흐르게 한 영웅」'});coinSfx();buildBar();try{unlockAch('p3hero')}catch(_){};[523,659,784,1046,1318,1568,2093].forEach((f,i)=>tone('triangle',f,f,.3,.05,i*.1));qCelebrate('3부 「귀환」 완료! 시간을 흐르게 한 영웅 (코인 +5000 · 다이아몬드 +10)')}],[39,'⏳ 무현은 우물 옆에 작은 시계포를 열었어요 — 멈춘 시계를 고쳐 주는 가게래요. — 3부 「귀환」 끝',6000]])}
+ p3Seq([[.4,'🎭 녹스: “안 돼… 시간이… 흐른다…!” — 가면이 산산조각 나며 녹스가 흩어졌어요!',4000],[4.6,'⏳ 모래시계가 바른 방향으로 흘러요… 위에서 파도 소리와 갈매기 소리가 들려와요',4200,()=>{const K=p3Crack();if(K){P.x=K[0]+1.6;P.z=K[2];P.y=slGround(P.x,P.z);P.vx=P.vy=P.vz=0;P.top=P.y}const w=mvWell();p3Rm('p3eld');S.fire=null;if(w){const m=p3Put('p3mh',w.x+2.2,w.z-1.6,null,0),s=p3Put('p3sori',w.x+2.2,w.z+1.4,null,0);if(s)fxSparks(s.x,s.y+1,s.z,[0xffd27a,0xffffff],40,3,.4,1.2,2)}fxFlash(P.x,P.y+1,P.z,0xffffff,6,.6)}],[9,'🌈 하늘의 금이 스르르 닫히고, 불타던 집이 원래 모습을 되찾았어요!',4400],[13.6,'🌟 빛이 포스스 흩어지며 어린 소녀가 나타났어요 — 「시간의 정령」이었던 소리예요!',4800],[18.6,'🌟 소리: “오빠, 할아버지 됐네! 그래도 우리 오빠 맞아. 눈이 똑같아.”',4600],[23.4,'⏳ 무현이 금 간 가면 조각을 우물에 던져요: “이제 얼굴을 숨길 이유가 없구나.”',4800],[28.4,'📜 장로 도윤: “이번엔 숨기지 않고 마을을 지키겠네. 모두… 고맙네.”',4600],[33.2,'🎆 그날 밤 마을 광장에서 잔치가 열렸어요. 한조와 천군, 카르가의 오크들, 골드먼… 모두가 함께했어요',5200,()=>{mats.coin=(mats.coin||0)+5000;mats.diamond=(mats.diamond||0)+10;Q.done=Q.done||[];Q.done.push({t:'3부 · 귀환 — 멈춘 시계의 마을',rw:'코인 5000 · 다이아몬드 10 · 칭호 「시간을 흐르게 한 영웅」'});coinSfx();buildBar();try{unlockAch('p3hero')}catch(_){};[523,659,784,1046,1318,1568,2093].forEach((f,i)=>tone('triangle',f,f,.3,.05,i*.1));qCelebrate('3부 「귀환」 완료! 시간을 흐르게 한 영웅 (코인 +5000 · 다이아몬드 +10)')}],[39,'⏳ 무현은 우물 옆에 작은 시계포를 열었어요 — 멈춘 시계를 고쳐 주는 가게래요. — 3부 「귀환」 끝',6000],[45.5,'✨ 소리가 남긴 작은 빛 조각이 펫 가방에 남았어요 — 「시간의 정령」이 「소리의 빛」이 되었어요',5200]])}
 /* --- 틱 · 지도 · 카드 · 일지 --- */
 function p3Tick(dt){const S=P3(),V=p3V();if(!V)return;
  if(!S){if(Q.e3&&Q.e3.st>=8&&p3Near()&&!(Q.sl>=2&&Q.sl<7)){Q.p3={st:1,k:0,d0:gDay,a:{}};saveDirty=true;setTimeout(()=>tip('🌀 우물물이 보랏빛으로 일렁이고, 마을 하늘 한가운데 가느다란 금이 그어져 있어요…',5200),800);setTimeout(()=>tip('👂 현무의 빙산에서 무면의 가면이 갈라지던 순간, 아주 먼 곳에서 들렸던 노인의 목소리가 떠올라요 — “…주민 마을의 도윤에게 전해 다오. 우물 밑의 모래시계는… 아직 멈추지 않았다고.”',7000),6400);setTimeout(()=>tip('❗ 3부 「귀환」 — 마을 장로에게 무면의 말을 전해요',4200),13600)}return}
@@ -7446,6 +7446,56 @@ if(load()){ $('mCont').hidden=false }else{seed=(Math.random()*1e9)|0;generate();
 if(!home)home=[P.x,P.y,P.z];resetMobs(true);drawHearts();diffLabel();drawArmor();buildDollArmor();
 buildBar();setHelp();
 cv.addEventListener('click',()=>{if(!paused&&!isTouch()&&!document.pointerLockElement&&!lockFail)lockPointer()});
+/* v234: 시간의 정령 · 녹스 · 소리 — 3D 도트 */
+function vxFitMesh(e,key,fn,H,par,emis){const C=VXC[key]||(VXC[key]=(()=>{let M=fn();if(M.M)M=M.M;for(const[k,v]of[...M])if(!v)M.delete(k);let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(const k of M.keys()){const p=k.split(',').map(Number);for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],p[i]);mx[i]=Math.max(mx[i],p[i])}}return{geo:vxGeo(M,(mn[0]+mx[0]+1)/2,mn[1],(mn[2]+mx[2]+1)/2),h:(mx[1]-mn[1]+1)*VXU}})());
+ const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0,emissive:emis||0});e.mats.push(mat);const m=new THREE.Mesh(C.geo,mat);const g=new THREE.Group();g.add(m);g.scale.setScalar(H/C.h);(par||e.g).add(g);return g}
+BVM.timeSpirit=()=>{const K=BVM.kit(),SK='#f8dcc0',HR='#f2c860',HR2='#e0a840',HR3='#c88a2a',DR='#ffc040',DR2='#f0a020',WH='#ffffff',EY='#2a1e3a',BL='#ffb0b8',GD='#d9b860',GL='#cfefff',SD='#ffcf6a',WG='#bfe6ff',WG2='#8ccaf4',LT='#fff6c8';
+ K.ell(0,21,0,7,6.6,6.4,SK);K.ell(0,22.2,-.6,7.6,6.8,6.8,(x,y,z)=>{if(z>3.2&&y<25)return null;if(z>1&&y<20)return null;return(x+y)%4?HR:HR2});
+ for(let x=-6;x<=6;x++){const h=Math.abs(x)%3===0?1:0;for(let y=24-h;y<=26;y++)K.put(x,y,5,y===24-h?HR2:HR)}for(const s of[1,-1])for(let y=15;y<=21;y++)K.put(s*7,y,2,y<17?HR2:HR);
+ for(let i=0;i<9;i++){const x=8+Math.round(i*.5),y=23-i,r=i<6?1.6:1;K.ell(x,y,-1,r,1,r,i%3?HR:HR3)}
+ const hx=5,hy=26;K.box(hx-2,hx+2,hy,hy,-2,2,GD);K.box(hx-2,hx+2,hy+6,hy+6,-2,2,GD);for(let y=hy+1;y<=hy+5;y++){const w=Math.abs(y-hy-3)<1?0:1;for(let x=hx-w;x<=hx+w;x++)for(let z=-w;z<=w;z++)K.put(x,y,z,y<=hy+2?SD:GL)}for(const[x,z]of[[hx-2,-2],[hx+2,-2],[hx-2,2],[hx+2,2]])for(let y=hy+1;y<=hy+5;y++)K.put(x,y,z,'#a8883a');
+ for(const s of[1,-1]){K.box(s>0?2:-4,s>0?4:-2,19,21,6,6,EY);K.put(s>0?3:-3,21,6,WH);K.put(s>0?2:-4,19,6,'#5a4a8a');K.box(s>0?4:-6,s>0?6:-4,17,17,5,5,BL)}K.put(-1,16,6,'#b04858');K.put(1,16,6,'#b04858');K.put(0,15,6,'#b04858');
+ K.ell(0,10.5,0,4,3.5,3.4,(x,y,z)=>y>=13?WH:(x+y)%5?DR:DR2);for(const s of[1,-1]){K.box(s*4,s*5,10,12,-1,1,DR);K.put(s*5,9,0,SK)}
+ for(let y=7;y>=0;y--){const r=3.2-(7-y)*.38;K.ell(Math.sin(y*.6)*1.2,y,-(7-y)*.3,Math.max(.6,r),.6,Math.max(.6,r),(x,yy,z,d)=>d<.4?LT:y>3?'#ffd870':'#ffeaa8')}
+ for(const s of[1,-1])for(let i=0;i<7;i++)for(let j=0;j<5-Math.floor(i/2);j++)K.put(s*(3+i),12+j+Math.floor(i/2),-4,(i+j)%2?WG:WG2);
+ return{M:K.M}};
+BVM.nox2=()=>{const K=BVM.kit(),N=BVM.n,S1='#1a0e26',S2='#24123a',S3='#0e0816',CK='#c080ff',CK2='#e8c8ff',RM='#6a5a3a',RM2='#8a7448',FC='#e8e0f4',FC2='#c8bce0',HN='#1a0e26',GL='#bfe8ff',SD='#ffcf6a',GD='#b8963a';
+ const sh=(x,y,z)=>{const n=N(x,y,z,13);return n<4?S3:n<9?S1:S2};
+ for(let y=0;y<=18;y++){const r=7+Math.sin(y*.5)*1.5+(18-y)*.15;for(let x=-12;x<=12;x++)for(let z=-12;z<=12;z++){const a=Math.atan2(z,x),d=Math.hypot(x,z)/(r+Math.sin(a*5+y*.7)*1.8);if(d>1)continue;if(y<8&&N(x,y,z,10)<(8-y)*.9)continue;K.put(x,y,z,sh(x,y,z))}}
+ K.ell(0,30,-1,11,12,8.5,(x,y,z)=>{const c=z>4&&(Math.abs(x-Math.round(Math.sin(y*.45)*3))===0&&y<38||Math.abs(y-24-Math.round(Math.sin(x*.5)*2))===0&&Math.abs(x)<7);return c?CK:sh(x,y,z)});
+ const spike=(x,y,z,dx,dy,dz,L,c)=>{for(let i=0;i<L;i++){const r=(L-i)/L*2.2;K.ell(x+dx*i,y+dy*i,z+dz*i,Math.max(.6,r),Math.max(.6,r),Math.max(.6,r),i>L-3?c:S2)}};
+ for(const s of[1,-1]){spike(s*9,38,-3,s*.5,.9,-.3,10,CK);spike(s*5,40,-6,s*.2,1,-.5,8,CK)}
+ const cy=46,cz=5;for(let x=-9;x<=9;x++)for(let y=cy-9;y<=cy+9;y++){const d=Math.hypot(x,y-cy);if(d>9.2)continue;let c=d>7.9?((x+y)%3?RM:RM2):d>7.2?S3:((x+y)%5?FC:FC2);
+  if(d<=7.2){for(let k=0;k<12;k++){const a=k/12*6.283,px=Math.round(Math.sin(a)*6),py=Math.round(Math.cos(a)*6);if(x===px&&y-cy===py)c=k%3===0?CK:HN}
+   const t=y-cy;if(x===0&&t<=0&&t>=-5)c=HN;if(t===0&&x<=0&&x>=-4)c=HN;if(Math.abs(x-t*.15)<.6&&t>0&&t<5)c=HN;const crk=Math.round(2-(y-cy)*.45+Math.sin(y)*1.1);if(x===crk||x===crk+1&&N(x,y,0,3)===0)c=CK;if((x===-3||x===3)&&y===cy+2)c='#ff4fd8'}
+  K.put(x,y,cz,c);if(d>7.9)K.put(x,y,cz-1,RM)}
+ for(let x=-8;x<=8;x++)for(let y=cy-8;y<=cy+8;y++)if(Math.hypot(x,y-cy)<=8)for(let z=-6;z<cz-1;z++)if(!K.has(x,y,z))K.put(x,y,z,sh(x,y,z));K.put(0,cy,cz+1,CK2);
+ for(const[x,h]of[[-7,6],[-4,9],[0,12],[4,8],[7,6]])for(let i=0;i<h;i++)K.put(x+Math.round(Math.sin(i*.8)*.6),cy+8+i,cz-2-Math.floor(i/3),i>h-3?CK:S2);
+ const arm=(s,y0,len,dy)=>{const pts=[];for(let i=0;i<=len;i++){const x=s*(9+i),y=y0+Math.sin(i*.35)*3+i*dy,z=2+Math.sin(i*.5)*2;pts.push([x,y,z]);const r=2.6-i/len*1.4;K.ell(x,y,z,r,r,r,(X,Y,Z)=>i%4===0&&Y>y+r-1?CK:S1)}const[hx,hy,hz]=pts[pts.length-1];for(const[a,b]of[[1,2],[1,-1],[2,0],[1,1]])for(let k=0;k<3;k++)K.put(hx+s*(k+1)*a/2,hy+b*k*.6,hz+(k-1),S3);return[hx+s*2,hy,hz]};
+ const Hd=[arm(1,34,14,.35),arm(-1,34,14,.35),arm(1,24,11,-.5),arm(-1,24,11,-.5)];
+ const hg=(x,y,z,brk)=>{K.box(x-1,x+1,y,y,z-1,z+1,GD);for(let k=1;k<=3;k++){if(brk&&k===3)continue;K.put(x,y+k,z,k===1?SD:GL);if(k<3)K.put(x+1,y+k,z,GL)}if(!brk)K.box(x-1,x+1,y+4,y+4,z-1,z+1,GD);else{K.put(x+2,y+5,z,GL);K.put(x-2,y+6,z+1,GL)}};
+ Hd.forEach(([x,y,z],i)=>hg(Math.round(x),Math.round(y)+1,Math.round(z),i%2===1));
+ for(const[x,y,z]of[[-17,56,0],[18,54,2],[0,66,-4]]){for(let k=0;k<8;k++){const a=k/8*6.283;K.put(x+Math.round(Math.cos(a)*2),y+Math.round(Math.sin(a)*2),z,k%2?GD:RM)}K.put(x,y,z,CK)}
+ return{M:K.M}};
+BVM.soriGirl=()=>{const K=BVM.kit(),SK='#f8dcc0',SK2='#ecc8a6',HR='#f2c860',HR2='#e0a840',HR3='#c88a2a',DR='#ffc040',DR2='#f0a020',WH='#ffffff',EY='#2a1e3a',BL='#ffb0b8',GD='#d9b860',GL='#cfefff',SD='#ffcf6a',SO='#ffffff',SH='#a8683a';
+ // 다리·신발
+ for(const s of[1,-1]){K.box(s>0?1:-3,s>0?3:-1,0,1,-1,2,SH);K.box(s>0?1:-3,s>0?3:-1,2,5,-1,1,SO);K.box(s>0?1:-3,s>0?3:-1,6,7,-1,1,SK)}
+ // 원피스 (아래로 퍼짐)
+ for(let y=8;y<=17;y++){const r=y<=11?5.4-(y-8)*.2:4.6-(y-11)*.25;for(let x=-6;x<=6;x++)for(let z=-5;z<=5;z++){const d=Math.hypot(x,z*1.15);if(d>r)continue;K.put(x,y,z,y===8?DR2:(y>=16?WH:((x+y)%5?DR:DR2)))}}
+ for(let x=-1;x<=1;x++)K.put(x,15,4,'#ff8aa8');
+ // 팔
+ for(const s of[1,-1]){K.box(s*5,s*6,12,17,-1,1,DR);K.box(s*5,s*6,10,11,-1,1,SK)}
+ // 머리
+ K.ell(0,24,0,6.4,6,6,SK);K.ell(0,25.2,-.6,7,6.2,6.4,(x,y,z)=>{if(z>3&&y<28)return null;if(z>1&&y<23)return null;return(x+y)%4?HR:HR2});
+ for(let x=-5;x<=5;x++){const h=Math.abs(x)%3===0?1:0;for(let y=27-h;y<=29;y++)K.put(x,y,5,y===27-h?HR2:HR)}for(const s of[1,-1])for(let y=19;y<=24;y++)K.put(s*7,y,1,y<21?HR2:HR);
+ for(let i=0;i<10;i++){const x=7+Math.round(i*.45),y=27-i*1.1,r=i<6?1.6:1;K.ell(x,y,-1,r,1,r,i%3?HR:HR3)}
+ const hx=5,hy=29;K.box(hx-1,hx+1,hy,hy,-1,1,GD);K.box(hx-1,hx+1,hy+4,hy+4,-1,1,GD);for(let y=hy+1;y<=hy+3;y++)K.put(hx,y,0,y===hy+1?SD:GL);
+ for(const s of[1,-1]){K.box(s>0?1:-3,s>0?3:-1,22,24,6,6,EY);K.put(s>0?2:-2,24,6,WH);K.box(s>0?4:-5,s>0?5:-4,21,21,5,5,BL)}K.put(-1,20,6,'#b04858');K.put(1,20,6,'#b04858');K.put(0,19,6,'#b04858');
+ return{M:K.M}};
+MT.p_time.build=function(e){const g=vxFitMesh(e,'vxSpirit',BVM.timeSpirit,1.05,null,0x2a1a00);g.position.y=.12;e.head=g;const g2=fxGlow(0xffe9a0,1.4);g2.position.y=.6;e.g.add(g2);e.legs=[];e.arms=[]};
+{const ob=MT.p3sori.build;MT.p3sori.build=function(e){vxFitMesh(e,'vxSori',BVM.soriGirl,1.3);e.legs=[];e.arms=[];npcLabel(e,'🌟 소리','#ffd27a');const gl=fxGlow(0xffe9a0,.9);gl.position.y=.9;gl.material.opacity=.4;e.g.add(gl)}}
+MT.nox.h=4.8;MT.nox.build=function(e){vxFitMesh(e,'vxNox',BVM.nox2,4.8,null,0x0a0010);for(let i=0;i<6;i++){const s=fxGlow(0x8a30e0,2.2);s.position.set((Math.random()-.5)*2.4,.6+Math.random()*3.2,(Math.random()-.5)*1.4);e.g.add(s)}const sh=fxGlow(0xc080ff,7);sh.position.y=2.6;sh.visible=false;e.g.add(sh);e.shield=sh;e.legs=[];e.arms=[];e.head=e.g};
+try{Object.defineProperty(CRIT,'p_time',{get(){return Q&&Q.p3&&Q.p3.st>=6?'소리의 빛':'시간의 정령'},configurable:true})}catch(_){}
 /* v228: 한조·천군 위엄 — 주민보다 살짝 크게 */
 for(const t of['hanzo','hzh','hza','hzv','hzn','hzc','htc','hcl','hhanzo','myg','chiu','p3mh','mumn']){if(!MT[t])continue;const ob=MT[t].build;MT[t].h=(MT[t].h||2)*1.12;MT[t].build=function(e){ob.call(this,e);e.vs=1.12}}
 var MUMSC=1.6;{const ob=MT.mumb.build;MT.mumb.h=MT.mumb.h*MUMSC;MT.mumb.w=MT.mumb.w*1.6;MT.mumb.build=function(e){ob.call(this,e);const sg=new THREE.Group();for(const c of[...e.g.children])sg.add(c);sg.scale.setScalar(MUMSC);e.g.add(sg);e.bsg=sg}}
