@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v222</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v223</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -5608,7 +5608,17 @@ function mvBuildE3(hm){MVE3=null;const S=(x,y,z,id)=>{if(x>=MV0+2&&z>=2&&x<BW-2&
   for(let y=Math.max(2,SEA-8);y<=top;y++){let id=BASALT;if(y>=top-1){if(top>=snowLine)id=13;else if(top<=SEA+4)id=(h3(x,y,z+724)<.5)?1:2;else id=(h3(x,y,z+725)<.05)?36:(h3(x,y,z+726)<.3?14:BASALT)}else if(h3(x,y,z+722)<.05)id=36;S(x,y,z,id)}
   if(rim)S(x,top+1,z,13);if(d<2.6)S(x,top,z,LAVA);for(let y=top+(rim?2:1);y<vTop+8;y++)S(x,y,z,0)}
  for(let i=0;i<5;i++){const a=i/5*6.283+.3,x=Math.round(Vc.x+Math.cos(a)*4.8),z=Math.round(Vc.z+Math.sin(a)*4.8);let y=vTop+6;while(y>1&&!G(x,y-1,z))y--;br.push([x+.5,y,z+.5])}
- MVE3={nc:{x:C.x+.5,z:C.z+.5},ox,oz,cave:{x:K.x+.5,z:K.z+.5,y:g,ent:entP,ch,gol},sc:scouts,ib:{x:Ib.x+.5,z:Ib.z+.5,y:ibTop+1},vo:{x:Vc.x+.5,z:Vc.z+.5,y:vTop,br}}}
+ /* v223: 화산과 초원을 잇는 넓은 평원 (큰 나무 없음) */
+ const icx=MVCX-Vc.x,icz=BD/2-Vc.z,il=Math.hypot(icx,icz)||1,ix=icx/il,iz=icz/il,PR=FR+34;
+ for(let dz=-PR-6;dz<=PR+6;dz++)for(let dx=-PR-6;dx<=PR+6;dx++){const x=Vc.x+dx,z=Vc.z+dz;if(x<MV0+8||x>BW-8||z<8||z>BD-8)continue;const d=Math.hypot(dx,dz);if(d<FR-3)continue;
+  const al=(dx*ix+dz*iz)/(d||1),re=PR*(.55+.45*Math.max(0,al+.35)/1.35)+(h3(x,0,z+731)-.5)*10;if(al<-.45||d>re)continue;const edge=re-d;
+  let top=SEA+8;while(top>1&&(!G(x,top,z)||G(x,top,z)===26))top--;const tid=G(x,top,z);
+  for(let y=top+1;y<=SEA+22;y++){const q=G(x,y,z);if(q===5||q===6||q===45||q===SAKURA||q===BAMBOO)S(x,y,z,0)}
+  const mct=mvColumn(x,z).t;if(mct==='mvmtn')continue;if(mct==='mvdesert'){const bl=(FR+14+(h3(x,1,z+733)-.5)*8-d)/7;if(tid===4&&bl>h3(x,2,z+737)){S(x,top,z,1);if(get(x,top-1,z)===4)S(x,top-1,z,2);for(let y=top+1;y<top+4;y++)if(get(x,y,z)===26)S(x,y,z,0)}continue}
+  if(tid===WATER||top<=SEA+1){const lvl=SEA+1+((edge>5&&h3(x,1,z+732)>.45)?1:0);for(let y=Math.max(2,SEA-6);y<=lvl;y++)S(x,y,z,y===lvl?(edge<2.5?4:1):(y>=lvl-2?2:3));for(let y=lvl+1;y<=SEA+3;y++)if(G(x,y,z)===WATER)S(x,y,z,0)}
+  else if(tid===4&&edge>3)S(x,top,z,1)}
+ const PLN={x:Vc.x+ix*(FR+16)+.5,z:Vc.z+iz*(FR+16)+.5,r:PR-10};
+ MVE3={pl:PLN,nc:{x:C.x+.5,z:C.z+.5},ox,oz,cave:{x:K.x+.5,z:K.z+.5,y:g,ent:entP,ch,gol},sc:scouts,ib:{x:Ib.x+.5,z:Ib.z+.5,y:ibTop+1},vo:{x:Vc.x+.5,z:Vc.z+.5,y:vTop,br}}}
 /* ---- 모델 ---- */
 function e3Ice(e,w,h){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),new THREE.MeshPhongMaterial({color:0xa8e0ff,transparent:true,opacity:.55,shininess:120,specular:0xffffff}));m.position.y=h/2;e.g.add(m);return m}
 MT.fsc={hp:99,w:.32,h:1.9,speed:0,npc:1,build(e){buildShNinja(e);npcLabel(e,'🥷 정찰 닌자','#a8e0ff');e.ice=e3Ice(e,1.1,2.3)}};
@@ -5849,7 +5859,7 @@ function mvdRidges(){const grp=new THREE.Group(),out=[];for(const[L,dd,hb,ha,amt
    fragmentShader:'uniform vec3 uSky,uInk;uniform float uAmt;varying float vH;varying vec3 vP;void main(){float k=uAmt*smoothstep(0.0,1.0,pow(vH,0.75));float st=0.94+0.06*sin(vP.x*0.7+vP.z*0.5+vH*3.0);gl_FragColor=vec4(mix(uSky,uInk,k*st),1.0);}'});
   const me=new THREE.Mesh(g,m);me.frustumCulled=false;me.renderOrder=-1;grp.add(me);out.push(m)}grp.visible=false;scene.add(grp);return{g:grp,mats:out}}
 function mvdExcl(){const E=[];const a=(o,r)=>{if(o&&o.x!=null)E.push([o.x,o.z,r])};a(MVA,30);a(MVT,52);a(MVSV,46);if(MVTT)a(MVTT,(MVTT.R||16)+26);if(MVTT&&MVTT.alt)E.push([MVTT.alt[0],MVTT.alt[2],10]);
- if(MVE3){a(MVE3.ib,34);a(MVE3.vo,30);a(MVE3.cave,22);a(MVE3.nc,14)}for(const S of MVS||[])a(S,10);try{const b=btHome();if(b)a(b,34)}catch(_){}return E}
+ if(MVE3){a(MVE3.ib,34);a(MVE3.vo,30);if(MVE3.pl)a(MVE3.pl,MVE3.pl.r);a(MVE3.cave,22);a(MVE3.nc,14)}for(const S of MVS||[])a(S,10);try{const b=btHome();if(b)a(b,34)}catch(_){}return E}
 /* v197: 장식물 3D 도트 — 표면 복셀화 + 같은 면 합치기(greedy) */
 const MVDV=.28;
 function mvdVox(G0,v){const p=G0.attributes.position.array,c=G0.attributes.color.array,M=new Map();let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
