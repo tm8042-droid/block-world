@@ -442,7 +442,8 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 #craftInfo .ci{width:24px;height:24px}#craftInfo .cn{font-size:13px}#craftInfo .cm{font-size:12px;padding:1px 7px 1px 3px}#craftInfo .cm canvas{width:18px;height:18px}#craftInfo .hint{font-size:10px}
 #craftNote{font-size:9.5px!important;line-height:1.2!important;opacity:.8}
 }
-</style><style>#lowHp{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;transition:opacity .35s;box-shadow:inset 0 0 40px 6px rgba(255,20,30,.8),inset 0 0 90px 10px rgba(200,0,0,.3)}#lowHp.on{animation:lowHpP 1.1s ease-in-out infinite}#lowHp.crit{animation-duration:.6s}@keyframes lowHpP{0%,100%{opacity:.45}45%{opacity:1}}body.cine #lowHp{display:none}
+</style><style>#shoutB{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%) scale(.4);pointer-events:none;z-index:46;font:400 clamp(30px,9vw,62px)/1.05 "Black Han Sans","Noto Sans KR",sans-serif;color:#fff;text-align:center;-webkit-text-stroke:2px #1a0a20;text-shadow:0 0 14px var(--sc),0 0 32px var(--sc),0 4px 0 #000;opacity:0;white-space:nowrap;letter-spacing:1px}#shoutB small{display:block;font:700 clamp(12px,3.2vw,17px)/1.4 "Noto Sans KR",sans-serif;-webkit-text-stroke:0;color:var(--sc);text-shadow:0 0 6px #000;letter-spacing:3px}#shoutB.on{animation:shoutA 1.5s cubic-bezier(.2,1.5,.4,1) forwards}@keyframes shoutA{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-6deg)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(-2deg)}22%{transform:translate(-50%,-50%) scale(1) rotate(-2deg)}75%{opacity:1;transform:translate(-50%,-50%) scale(1.04) rotate(-2deg)}100%{opacity:0;transform:translate(-50%,-62%) scale(1.1) rotate(-2deg)}}body.cine #shoutB{display:none}
+#lowHp{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;transition:opacity .35s;box-shadow:inset 0 0 40px 6px rgba(255,20,30,.8),inset 0 0 90px 10px rgba(200,0,0,.3)}#lowHp.on{animation:lowHpP 1.1s ease-in-out infinite}#lowHp.crit{animation-duration:.6s}@keyframes lowHpP{0%,100%{opacity:.45}45%{opacity:1}}body.cine #lowHp{display:none}
 #rwFx{position:fixed;inset:0;pointer-events:none;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,rgba(255,220,140,.0) 30%,rgba(255,200,90,.45));opacity:0;transition:opacity .3s}#rwFx.on{opacity:1}#rwFx .clk{font-size:84px;animation:rwSpin 1.4s linear infinite reverse;filter:drop-shadow(0 0 18px #ffd27a)}@keyframes rwSpin{to{transform:rotate(360deg)}}#rwFx .ln{font:700 clamp(16px,4.6vw,26px)/1.3 "Noto Sans KR",sans-serif;color:#fff;text-shadow:0 0 10px #000,0 0 18px #ffb040;opacity:0;transform:scale(.6);transition:all .35s cubic-bezier(.2,1.6,.4,1);text-align:center;padding:0 12px}#rwFx .ln.on{opacity:1;transform:scale(1)}#rwFx .big{font-family:"Black Han Sans",sans-serif;font-size:clamp(28px,8vw,48px);color:#ffe08a}
 </style>
 </head>
@@ -481,7 +482,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v285</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v286</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -1690,7 +1691,7 @@ function schedBoss(){const b=60/140,t=nextBar,prog=[45,46,45,43],r=prog[barN%4];
  nextBar+=b*4;barN++}
 setInterval(()=>{if(!AC||AC.state!=='running')return;OUT();const boss=!pDead&&mobs.some(e=>MT[e.type].boss&&Math.hypot(e.x-P.x,e.z-P.z)<48);if(boss!==musBoss){musBoss=boss;barN=0;nextBar=AC.currentTime+.08}MUSG.gain.setTargetAtTime(musicOn&&!PN?(paused?.55:boss?.9:.75):0,AC.currentTime,PN?.08:.4);if(!musicOn||PN)return;if(nextBar<AC.currentTime)nextBar=AC.currentTime+.1;while(nextBar<AC.currentTime+.6)(boss?schedBoss:schedBar)()},200);
 /* ================= UI ================= */
-let tipT;function tip(s,ms){const el=$('tip');el.textContent=s;el.style.opacity=1;clearTimeout(tipT);tipT=setTimeout(()=>el.style.opacity=0,ms||2600)}
+let tipT;function tip(s,ms){try{bshTip(s)}catch(_){}const el=$('tip');el.textContent=s;el.style.opacity=1;clearTimeout(tipT);tipT=setTimeout(()=>el.style.opacity=0,ms||2600)}
 let nameT;
 function buildBar(){try{zlLabel()}catch(_){}const bar=$('bar');bar.innerHTML='';hot.forEach((id,i)=>{const d=document.createElement('div'),fk=typeof id==='string'&&ITEM[id].kind==='food'?ITEM[id].food:null,cn=fk?food[fk]:id==='boat'?boatN:id==='torch'?torchN:id===BED?bedN:id==='potion_swim'?potN:ALP[id]?apot[id]:id===TABLE?tableN:id===FURNACE?furnaceN:id===PORTAL?portalN:id===DOOR?doorN:isBall(id)?(balls[id]||0):typeof id==='string'&&ITEM[id]&&ITEM[id].kind==='tower'?(towerInv[ITEM[id].tw]||0):id==='lcry'?(Q.qi.lcry||0):id==='mflw'?(Q.qi.mflw||0):null;d.className='slot'+(i===sel?' on':'')+(cn===0?' empty':'');d.appendChild(itemIcon(id,48));if(cn!=null){const c=document.createElement('b');c.className='cnt';c.textContent=cn;d.appendChild(c)}d.addEventListener('pointerdown',e=>{e.stopPropagation();select(i)});bar.appendChild(d)});coinShown=-1;updCoin()}
 let coinShown=-1;function updCoin(){let c=$('coinB');if(!c){c=document.createElement('div');c.id='coinB';document.body.appendChild(c)}const v=mats.coin||0;if(c&&v!==coinShown){coinShown=v;c.textContent=v.toLocaleString()}}
@@ -2772,8 +2773,37 @@ function eHits(e){const x0=Math.floor(e.x-e.w),x1=Math.floor(e.x+e.w-1e-6),y0=Ma
  for(let y=y0;y<=y1;y++)for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++)if(solidAt(x,y,z)&&!(get(x,y,z)===BED&&e.y>=y+.5625-1e-3))return{x,y,z};return null}
 function eMove(e,a,d){if(!d)return false;e[a]+=d;let hit=false;for(let k=0;k<4;k++){const h=eHits(e);if(!h)break;hit=true;
  if(a==='x')e.x=d>0?h.x-e.w-1e-4:h.x+1+e.w+1e-4;else if(a==='z')e.z=d>0?h.z-e.w-1e-4:h.z+1+e.w+1e-4;else{if(d>0)e.y=h.y-e.h-1e-4;else{e.y=h.y+topOf(h)+1e-4;e.ground=true}e.vy=0}}return hit}
-function updMob(e,dt){const sw0=e.swing||0,sp0=SPOS;SPOS=e;try{updMob0(e,dt)}finally{SPOS=sp0}if(e.pet&&!e.isBoat)try{petWellOut(e,dt)}catch(_){}if((e.swing||0)>sw0+.1&&!(e.atkA>0))bossAtkStart(e);if(e.atkA>0&&!e.hold&&!e.cage)bossAtkAnim(e,dt)}
+function updMob(e,dt){const sw0=e.swing||0,sp0=SPOS,bs=BSH[e.type]&&!e.pet?bshSig(e):null;SPOS=e;try{updMob0(e,dt)}finally{SPOS=sp0}if(bs)try{bshCheck(e,bs,sw0)}catch(_){}if(e.pet&&!e.isBoat)try{petWellOut(e,dt)}catch(_){}if((e.swing||0)>sw0+.1&&!(e.atkA>0))bossAtkStart(e);if(e.atkA>0&&!e.hold&&!e.cage)bossAtkAnim(e,dt)}
 /* v284: 우물에 빠진 소환수 구출 — 1.2초 넘게 우물 물속이면 우물 밖(주인 쪽)으로 꺼내 줘요 */
+/* v286: 보스 외침 — 기술 이름을 외치고 화면에 크게 띄워요 (말하는 보스는 음성, 괴수는 합성 포효) */
+const BSH={
+ orcking:{n:'우르가쉬',p:.55,r:.95,c:'#7fd4ff',act:{storm:'뇌신이여!',slam:'땅아, 갈라져라!',nova:'땅아, 갈라져라!',volley:'폭풍탄!'},tip:[[/번개를 모아/,'뇌신이여!']]},
+ magmalord:{n:'이그나르',p:.2,r:.82,c:'#ff8a3a',act:{slam:'용암 망치!',erupt:'불기둥!',volley:'타올라라!',nova:'타올라라!'}},
+ abyss:{n:'벨카르',p:.35,r:.9,c:'#c070ff',act:{laser:'심연광!',dash:'베어 주마!',seek:'심연의 별이여!',nova:'심연광!',slam:'베어 주마!'},met:'심연의 별이여!'},
+ vdragon:{n:'공허룡',beast:'dragon',c:'#b080ff',mode:{breath:'크아아!',charge:'공허여!'}},
+ nagaq:{n:'세이렌',p:1.55,r:1.05,c:'#60f0e0',tip:[[/삼지창을 겨눠/,'삼지창이여!'],[/소용돌이/,'소용돌이!']],ph:{chase:'바다의 분노!'}},
+ kraken:{n:'크라켄',beast:'kraken',c:'#ff6090',tip:[[/크라켄의 촉수가 노려/,'꾸르륵!']]},
+ sandworm:{n:'샌드웜',beast:'worm',c:'#f0d080',ph:{rise:'쉬이익!',atk:'쿠웅!'}},
+ hhanzo:{n:'한조',p:.9,r:1.15,c:'#9ad8ff',tip:[[/분신/,'그림자 분신술!'],[/수리검/,'수리검!']]},
+ mumb:{n:'무면',p:.65,r:.85,c:'#ffd27a',tip:[[/돌진해요/,'시간 가속!'],[/충격파/,'시간 충격파!'],[/시간 붕괴/,'시간이여, 무너져라!']]},
+ bdrg:{n:'흑룡',p:.25,r:.85,c:'#a060ff',tip:[[/어둠이여, 비처럼/,'어둠이여, 내려라!']],mode:{air:'흑염구!'}},
+ btiger:{n:'백호',beast:'tiger',c:'#e8f4ff',st:{charge:'크르릉!',bite:'크아앙!'}},
+ p3gi:{n:'틈새 거인',p:.1,r:.7,c:'#b070ff',swing:'쿵!'},
+ nox:{n:'녹스',p:.4,r:.88,c:'#d8a0ff',A:{hands:'시간의 바늘!',arrows:'멈춰라!',echo:'과거여, 터져라!',dash:'빨리 감기!'},tip:[[/모래시계를 내리치려/,'시간 정지!']]}};
+let BSHON=true;try{BSHON=localStorage.getItem('bw_shout')!=='0'}catch(_){}
+function bshSig(e){return{act:e.act,mode:e.mode,ph:e.ph,st:e.st,A:e.A&&e.A.k,met:!!e.metQ}}
+function bshCheck(e,o,sw0){const C=BSH[e.type];if(!C)return;let line=null;
+ if(C.act&&e.act&&e.act!==o.act)line=C.act[e.act];if(!line&&C.mode&&e.mode&&e.mode!==o.mode)line=C.mode[e.mode];if(!line&&C.ph&&e.ph&&e.ph!==o.ph)line=C.ph[e.ph];if(!line&&C.st&&e.st&&e.st!==o.st)line=C.st[e.st];
+ if(!line&&C.A&&e.A&&e.A.k!==o.A)line=C.A[e.A.k];if(!line&&C.met&&e.metQ&&!o.met)line=C.met;if(!line&&C.swing&&(e.swing||0)>sw0+.1)line=C.swing;if(line)bossShout(e,line)}
+function bshTip(txt){if(!BSHON||typeof txt!=='string')return;for(const t in BSH){const C=BSH[t];if(!C.tip)continue;for(const[re,line]of C.tip)if(re.test(txt)){const e=SPOS&&SPOS.type===t?SPOS:mobs.filter(m=>m.type===t&&!m.pet).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(e)bossShout(e,line);return}}}
+let BSV=null;function bshVoice(){if(BSV!==null)return BSV;try{const v=speechSynthesis.getVoices();if(!v.length)return null;BSV=v.find(q=>/^ko/i.test(q.lang))||false}catch(_){BSV=false}return BSV}
+try{speechSynthesis.onvoiceschanged=()=>{BSV=null;bshVoice()}}catch(_){}
+function bshRoar(e,k){const s0=SPOS;SPOS=e;try{if(k==='dragon'){tone('sawtooth',220,70,1.1,.16);tone('square',140,55,1.2,.08,.05);nz(1.1,.35,'bandpass',600,1.2)}else if(k==='tiger'){tone('sawtooth',160,90,.7,.18);tone('sawtooth',240,120,.5,.08,.05);nz(.6,.3,'lowpass',900,1)}else if(k==='kraken'){for(let i=0;i<4;i++)tone('sine',90+i*12,60,.25,.14,i*.16);nz(.9,.2,'lowpass',300,2)}else{tone('sawtooth',120,50,1,.14);nz(1,.4,'bandpass',1800,.8)}}catch(_){}finally{SPOS=s0}}
+function bossShout(e,line){if(!BSHON||!e||pDead||!line)return;const C=BSH[e.type]||{},n=performance.now();if(Math.hypot(e.x-P.x,e.z-P.z)>48)return;if(n<(e._shT||0))return;e._shK=e._shK||{};if(n<(e._shK[line]||0))return;e._shT=n+3800;e._shK[line]=n+7000;
+ let b=$('shoutB');if(!b){b=document.createElement('div');b.id='shoutB';document.body.appendChild(b)}b.innerHTML=`<small>${C.n||''}</small>${line}`;b.style.setProperty('--sc',C.c||'#ffd27a');b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),1500);
+ if(C.beast){bshRoar(e,C.beast);return}
+ try{const ss=window.speechSynthesis,v=bshVoice();if(!ss||v===false)return bshRoar(e,'x');const u=new SpeechSynthesisUtterance(line.replace(/[!?…]/g,''));u.lang='ko-KR';if(v)u.voice=v;u.pitch=C.p??1;u.rate=C.r??1;const d=Math.hypot(e.x-P.x,e.z-P.z);u.volume=Math.max(.35,Math.min(1,1.2-d/45));ss.cancel();ss.speak(u)}catch(_){}
+ const s0=SPOS;SPOS=e;try{tone('sawtooth',90,45,.5,.06);nz(.4,.12,'lowpass',500,1)}catch(_){}finally{SPOS=s0}}
 function petWellOut(e,dt){const w=typeof mvWell==='function'?mvWell():null;if(!w||Math.hypot(e.x-w.x,e.z-w.z)>2.6){e.wellT=0;return}const inW=get(Math.floor(e.x),Math.floor(e.y+.3),Math.floor(e.z))===WATER||e.y<slGround(Math.floor(w.x)+3,Math.floor(w.z))-.4;if(!inW){e.wellT=0;return}e.wellT=(e.wellT||0)+dt;if(e.wellT<1.2)return;e.wellT=0;
  let dx=P.x-w.x,dz=P.z-w.z,l=Math.hypot(dx,dz);if(l<.5){dx=1;dz=0;l=1}const x=w.x+dx/l*3.6,z=w.z+dz/l*3.6,y=slGround(Math.floor(x),Math.floor(z));fxSparks(e.x,e.y+.5,e.z,[0x9ae6ff,0xffffff],10,1.6,.25,.5,1);e.x=x;e.z=z;e.y=y+.01;e.vx=e.vy=e.vz=0;if(e.g)e.g.position.set(e.x,e.y,e.z);fxRing(x,y+.1,z,0x9ae6ff,1.4,.35);tone('triangle',660,880,.12,.04)}
 function bossAtkAnim(e,dt){e.atkA-=dt;const T=.42,k=Math.max(0,Math.min(1,1-e.atkA/T)),w=k<.35?-Math.sin(k/.35*Math.PI/2):-1+ (k-.35)/.65,sw=k<.35?k/.35:1-(k-.35)/.65,str=Math.sin(Math.min(1,k/.35)*Math.PI/2);
@@ -8414,7 +8444,7 @@ MT.grift={hp:99,w:.3,h:1.95,speed:0,npc:1,build(e){rbHum(e,{skin:'#d9a878',torso
 /* v285: 소리 위치 감싸기 */
 {const W=(f,pos)=>function(...a){const s0=SPOS;SPOS=pos(a);try{return f.apply(this,a)}finally{SPOS=s0}};
  hurtP=W(hurtP,()=>null);hurtMob=W(hurtMob,a=>a[0]&&a[0].x!=null?a[0]:null);msfx=W(msfx,a=>a[0]);explode=W(explode,a=>({x:a[0]+.5,y:a[1],z:a[2]+.5}));
- try{const sb=$('mMus');if(sb&&!$('m3d')){const b=document.createElement('button');b.className='mbtn';b.id='m3d';sb.after(b);const lab=()=>{b.textContent='입체 음향: '+(S3D?'켜짐':'꺼짐');b.classList.toggle('green',S3D)};lab();b.onclick=e=>{e.stopPropagation();startAudio();S3D=!S3D;try{localStorage.setItem('bw_3d',S3D?'1':'0')}catch(_){}lab();tip(S3D?'🎧 입체 음향 켜짐 — 이어폰을 끼면 소리가 나는 방향이 들려요':'🔈 입체 음향 꺼짐',2200)}}}catch(_){}}
+ try{const sb=$('mMus');if(sb&&!$('m3d')){const b=document.createElement('button');b.className='mbtn';b.id='m3d';sb.after(b);{const c=document.createElement('button');c.className='mbtn';c.id='mShout';b.after(c);const l2=()=>{c.textContent='보스 외침: '+(BSHON?'켜짐':'꺼짐');c.classList.toggle('green',BSHON)};l2();c.onclick=ev=>{ev.stopPropagation();BSHON=!BSHON;try{localStorage.setItem('bw_shout',BSHON?'1':'0')}catch(_){}l2();try{if(!BSHON)speechSynthesis.cancel()}catch(_){}}}const lab=()=>{b.textContent='입체 음향: '+(S3D?'켜짐':'꺼짐');b.classList.toggle('green',S3D)};lab();b.onclick=e=>{e.stopPropagation();startAudio();S3D=!S3D;try{localStorage.setItem('bw_3d',S3D?'1':'0')}catch(_){}lab();tip(S3D?'🎧 입체 음향 켜짐 — 이어폰을 끼면 소리가 나는 방향이 들려요':'🔈 입체 음향 꺼짐',2200)}}}catch(_){}}
 /* v228: 한조·천군 위엄 — 주민보다 살짝 크게 */
 for(const t of['hanzo','hzh','hza','hzv','hzn','hzc','htc','hcl','hhanzo','myg','chiu','p3mh','mumn']){if(!MT[t])continue;const ob=MT[t].build;MT[t].h=(MT[t].h||2)*1.12;MT[t].build=function(e){ob.call(this,e);e.vs=1.12}}
 var MUMSC=1.6;{const ob=MT.mumb.build;MT.mumb.h=MT.mumb.h*MUMSC;MT.mumb.w=MT.mumb.w*1.6;MT.mumb.build=function(e){ob.call(this,e);const sg=new THREE.Group();for(const c of[...e.g.children])sg.add(c);sg.scale.setScalar(MUMSC);e.g.add(sg);e.bsg=sg}}
