@@ -481,7 +481,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v283</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v284</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -1072,7 +1072,7 @@ function buildVillage(V,hm){const S=(x,y,z,id)=>{if(x>=0&&z>=0&&x<BW&&z<BD&&y>0&
  // well
  {const hv=H(cx,cz);for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++){for(let y=hv-3;y<=hv;y++)S(cx+dx,y,cz+dz,14);for(let y=hv+1;y<hv+6;y++)S(cx+dx,y,cz+dz,0)}
   for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){S(cx+dx,hv,cz+dz,WATER);S(cx+dx,hv-1,cz+dz,WATER)}
-  for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++){if(Math.max(Math.abs(dx),Math.abs(dz))!==2)continue;S(cx+dx,hv+1,cz+dz,(dx+dz)&1?14:3);if(Math.abs(dx)===2&&Math.abs(dz)===2)S(cx+dx,hv+2,cz+dz,14)}
+  for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++){if(Math.max(Math.abs(dx),Math.abs(dz))!==2)continue;if(dx!==0&&dz!==0)S(cx+dx,hv+1,cz+dz,FENCE)}
 }
  const mkSchool=(qx,qz)=>{const hv=H(qx,qz),vx=cx-qx,vz=cz-qz,dr=Math.abs(vx)>Math.abs(vz)?[Math.sign(vx),0]:[0,Math.sign(vz)],bx=-dr[0],bz=-dr[1],sx=bz,sz=bx;const at=(f,s2,y,id)=>S(qx+bx*f+sx*s2,y,qz+bz*f+sz*s2,id);
   for(let f=-6;f<=6;f++)for(let s2=-7;s2<=7;s2++){const X=qx+bx*f+sx*s2,Z=qz+bz*f+sz*s2;for(let y=hv+1;y<=hv+24;y++)S(X,y,Z,0);if(Math.abs(f)<=4&&Math.abs(s2)<=5){for(let y=hv-4;y<hv;y++)if(!get(X,y,Z)||get(X,y,Z)===WATER)S(X,y,Z,14);S(X,hv,Z,7)}else{const h=H(X,Z);if(h<hv)for(let y=h;y<hv;y++)S(X,y,Z,2);if(h<=hv)S(X,hv,Z,f===-5&&Math.abs(s2)<=1?14:1)}}
@@ -2762,7 +2762,10 @@ function eHits(e){const x0=Math.floor(e.x-e.w),x1=Math.floor(e.x+e.w-1e-6),y0=Ma
  for(let y=y0;y<=y1;y++)for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++)if(solidAt(x,y,z)&&!(get(x,y,z)===BED&&e.y>=y+.5625-1e-3))return{x,y,z};return null}
 function eMove(e,a,d){if(!d)return false;e[a]+=d;let hit=false;for(let k=0;k<4;k++){const h=eHits(e);if(!h)break;hit=true;
  if(a==='x')e.x=d>0?h.x-e.w-1e-4:h.x+1+e.w+1e-4;else if(a==='z')e.z=d>0?h.z-e.w-1e-4:h.z+1+e.w+1e-4;else{if(d>0)e.y=h.y-e.h-1e-4;else{e.y=h.y+topOf(h)+1e-4;e.ground=true}e.vy=0}}return hit}
-function updMob(e,dt){const sw0=e.swing||0;updMob0(e,dt);if((e.swing||0)>sw0+.1&&!(e.atkA>0))bossAtkStart(e);if(e.atkA>0&&!e.hold&&!e.cage)bossAtkAnim(e,dt)}
+function updMob(e,dt){const sw0=e.swing||0;updMob0(e,dt);if(e.pet&&!e.isBoat)try{petWellOut(e,dt)}catch(_){}if((e.swing||0)>sw0+.1&&!(e.atkA>0))bossAtkStart(e);if(e.atkA>0&&!e.hold&&!e.cage)bossAtkAnim(e,dt)}
+/* v284: 우물에 빠진 소환수 구출 — 1.2초 넘게 우물 물속이면 우물 밖(주인 쪽)으로 꺼내 줘요 */
+function petWellOut(e,dt){const w=typeof mvWell==='function'?mvWell():null;if(!w||Math.hypot(e.x-w.x,e.z-w.z)>2.6){e.wellT=0;return}const inW=get(Math.floor(e.x),Math.floor(e.y+.3),Math.floor(e.z))===WATER||e.y<slGround(Math.floor(w.x)+3,Math.floor(w.z))-.4;if(!inW){e.wellT=0;return}e.wellT=(e.wellT||0)+dt;if(e.wellT<1.2)return;e.wellT=0;
+ let dx=P.x-w.x,dz=P.z-w.z,l=Math.hypot(dx,dz);if(l<.5){dx=1;dz=0;l=1}const x=w.x+dx/l*3.6,z=w.z+dz/l*3.6,y=slGround(Math.floor(x),Math.floor(z));fxSparks(e.x,e.y+.5,e.z,[0x9ae6ff,0xffffff],10,1.6,.25,.5,1);e.x=x;e.z=z;e.y=y+.01;e.vx=e.vy=e.vz=0;if(e.g)e.g.position.set(e.x,e.y,e.z);fxRing(x,y+.1,z,0x9ae6ff,1.4,.35);tone('triangle',660,880,.12,.04)}
 function bossAtkAnim(e,dt){e.atkA-=dt;const T=.42,k=Math.max(0,Math.min(1,1-e.atkA/T)),w=k<.35?-Math.sin(k/.35*Math.PI/2):-1+ (k-.35)/.65,sw=k<.35?k/.35:1-(k-.35)/.65,str=Math.sin(Math.min(1,k/.35)*Math.PI/2);
  if(e.arms&&e.arms.length){const a=e.arms[e.atkS%e.arms.length],b=e.arms[(e.atkS+1)%e.arms.length];if(a){a.rotation.x=k<.35?-2.6*str:-2.6+3.4*Math.min(1,(k-.35)/.25);a.rotation.z=(e.atkS%2?-.35:.35)*sw}if(b&&e.atkTw)b.rotation.x=a.rotation.x*.8}
  if(e.head&&!e.arms?.length){e.head.rotation.x=k<.4?-.6*Math.sin(k/.4*Math.PI/2):-.6+1.2*Math.min(1,(k-.4)/.2)}if(e.neck)e.neck.rotation.x=k<.4?-.3*k/.4:-.3+.6*Math.min(1,(k-.4)/.2);
