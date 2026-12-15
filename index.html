@@ -478,7 +478,7 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v276</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v277</div></div></div>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
  <button class="mbtn green" id="mCont" hidden>계속하기</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
@@ -7304,6 +7304,7 @@ const VXINV=new THREE.MeshBasicMaterial({visible:false});const VXSK={abyss:{b:()
 const VXSKC={};
 const VXAS={vdragon:(e,v,W)=>{if(Math.abs(v.x)>.75&&v.y>1.25&&e.wings){const w=e.wings.find(q=>q.sd===Math.sign(v.x));if(w)return Math.abs(v.x)>2.5?w.w2:w.w}if(v.z<-1.5&&e.tail&&e.tail.length)return W.near(e.tail,v);if(v.z>1.6&&e.head&&v.y>1.2)return v.z>2.3?e.head:(e.neck||null);return null},
  megalodon:(e,v)=>v.z<-1.1&&e.tail?e.tail:(v.z>1.3&&e.head?e.head:null),
+ magmalord:(e,v,W)=>W.leg(e,v),orcking:(e,v,W)=>W.leg(e,v),abyss:(e,v,W)=>W.leg(e,v),
  nagaq:(e,v,W)=>(v.y<1.3&&v.z<-.2&&e.tail&&e.tail.length)?W.near(e.tail,v):null,
  naga:(e,v,W)=>(v.y<1.1&&v.z<-.15&&e.tail&&e.tail.length)?W.near(e.tail,v):null};
 function bvGeo(V,full,Mx){const P=[],N=[],C=[],col=new THREE.Color(),D=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],cc={};
@@ -7315,12 +7316,12 @@ function bvGeo(V,full,Mx){const P=[],N=[],C=[],col=new THREE.Color(),D=[[1,0,0],
 function vxSkinCands(e){const out=[];e.g.traverse(o=>{if(!o.isMesh||!o.visible||o.isSprite)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m)return;if(m.transparent||m.blending===THREE.AdditiveBlending)return;out.push(o)});return out}
 function vxSkin(e){const S=VXSK[e.type];if(!S)return;e.g.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(e.g.matrixWorld).invert();const cands=vxSkinCands(e);if(!cands.length)return;
  let C=VXSKC[e.type];
- if(!C){const ex=S.excl&&e[S.excl];const boxes=cands.map(o=>{const b=new THREE.Box3().setFromObject(o);b.applyMatrix4(inv);return b});const bb=new THREE.Box3();cands.forEach((o,i)=>{let p=o,skip=false;while(p&&p!==e.g){if(p===ex){skip=true;break}p=p.parent}if(!skip)bb.union(boxes[i])});
+ if(!C){const ex=S.excl&&e[S.excl];const boxes=cands.map(o=>{const b=new THREE.Box3().setFromObject(o);b.applyMatrix4(inv);return b});const bb=new THREE.Box3(),SKP=[];cands.forEach((o,i)=>{let p=o,skip=false;while(p&&p!==e.g){if(p===ex){skip=true;break}p=p.parent}SKP[i]=skip;if(!skip)bb.union(boxes[i])});
   const R=S.b(),M=R.M;let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(const k of M.keys()){const p=k.split(',').map(Number);for(let i=0;i<3;i++){if(p[i]<mn[i])mn[i]=p[i];if(p[i]>mx[i])mx[i]=p[i]}}
   const s=S.fit==='z'?(bb.max.z-bb.min.z)/(mx[2]-mn[2]+1):(bb.max.y-bb.min.y)/(mx[1]-mn[1]+1);const t=[(bb.min.x+bb.max.x)/2-(mn[0]+mx[0]+1)/2*s,bb.min.y-mn[1]*s,(bb.min.z+bb.max.z)/2-(mn[2]+mx[2]+1)/2*s];
-  const all=[];e.g.traverse(o=>all.push(o));const wp=new Map(),W={near:(L,v)=>{let b=null,bd=1e9;for(const o of L){let p=wp.get(o);if(!p){p=new THREE.Vector3();o.getWorldPosition(p);p.applyMatrix4(inv);wp.set(o,p)}const d=p.distanceToSquared(v);if(d<bd){bd=d;b=o}}return b}};const AS=VXAS[e.type];const parts=new Map(),v=new THREE.Vector3();const BX=[];for(const b of boxes){BX.push(b.min.x,b.min.y,b.min.z,b.max.x,b.max.y,b.max.z,(b.max.x-b.min.x)**2+(b.max.y-b.min.y)**2+(b.max.z-b.min.z)**2)}const D=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+  const all=[];e.g.traverse(o=>all.push(o));const wp=new Map(),W={leg:(e,v)=>{if(!e.legs||e.legs.length<2)return null;const pp=o=>{let p=wp.get(o);if(!p){p=new THREE.Vector3();o.getWorldPosition(p);p.applyMatrix4(inv);wp.set(o,p)}return p},a=pp(e.legs[0]),b=pp(e.legs[1]);if(v.y>Math.max(a.y,b.y)-.05)return null;const lim=e.arms&&e.arms.length?Math.min(...e.arms.map(o=>Math.abs(pp(o).x)))*.92:Math.max(Math.abs(a.x),Math.abs(b.x))*1.6+.1;if(Math.abs(v.x)>lim)return null;return Math.abs(v.x-a.x)<Math.abs(v.x-b.x)?e.legs[0]:e.legs[1]},near:(L,v)=>{let b=null,bd=1e9;for(const o of L){let p=wp.get(o);if(!p){p=new THREE.Vector3();o.getWorldPosition(p);p.applyMatrix4(inv);wp.set(o,p)}const d=p.distanceToSquared(v);if(d<bd){bd=d;b=o}}return b}};const AS=VXAS[e.type];const parts=new Map(),v=new THREE.Vector3();const BX=[];for(const b of boxes){BX.push(b.min.x,b.min.y,b.min.z,b.max.x,b.max.y,b.max.z,(b.max.x-b.min.x)**2+(b.max.y-b.min.y)**2+(b.max.z-b.min.z)**2)}const D=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
   for(const[k,c]of M){const p=k.split(',').map(Number);let inner=true;for(const d of D)if(!M.has((p[0]+d[0])+','+(p[1]+d[1])+','+(p[2]+d[2]))){inner=false;break}if(inner)continue;
-   v.set((p[0]+.5)*s+t[0],(p[1]+.5)*s+t[1],(p[2]+.5)*s+t[2]);let bi=0,bd=1e9,bv=1e9;for(let i=0;i<BX.length;i+=7){const dx=Math.max(BX[i]-v.x,0,v.x-BX[i+3]),dy=Math.max(BX[i+1]-v.y,0,v.y-BX[i+4]),dz=Math.max(BX[i+2]-v.z,0,v.z-BX[i+5]),d=dx*dx+dy*dy+dz*dz;if(d<bd-1e-6||(d===0&&bd===0&&BX[i+6]<bv)){bd=d;bi=i/7;bv=BX[i+6]}}let tg=AS&&AS(e,v,W);if(!tg)tg=cands[bi].parent;const ti=all.indexOf(tg);if(!parts.has(ti))parts.set(ti,new Map());parts.get(ti).set(k,c)}
+   v.set((p[0]+.5)*s+t[0],(p[1]+.5)*s+t[1],(p[2]+.5)*s+t[2]);let bi=0,bd=1e9,bv=1e9;for(let i=0;i<BX.length;i+=7){if(SKP[i/7])continue;const dx=Math.max(BX[i]-v.x,0,v.x-BX[i+3]),dy=Math.max(BX[i+1]-v.y,0,v.y-BX[i+4]),dz=Math.max(BX[i+2]-v.z,0,v.z-BX[i+5]),d=dx*dx+dy*dy+dz*dz;if(d<bd-1e-6||(d===0&&bd===0&&BX[i+6]<bv)){bd=d;bi=i/7;bv=BX[i+6]}}let tg=AS&&AS(e,v,W);if(!tg)tg=cands[bi].parent;const ti=all.indexOf(tg);if(!parts.has(ti))parts.set(ti,new Map());parts.get(ti).set(k,c)}
   const geos=[...parts].map(([ti,P2])=>{const rel=new THREE.Matrix4().multiplyMatrices(inv,all[ti].matrixWorld);const Mx=new THREE.Matrix4().copy(rel).invert().multiply(new THREE.Matrix4().makeTranslation(t[0],t[1],t[2])).multiply(new THREE.Matrix4().makeScale(s,s,s));return[ti,bvGeo(P2,M,Mx)]});
   C=VXSKC[e.type]={geos,n:cands.length,na:all.length}}
  if(C.n!==cands.length)return;
