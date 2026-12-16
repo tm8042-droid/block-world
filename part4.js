@@ -231,6 +231,7 @@ function sign(txt,sub,x,y,z,ry,w,h,bg,fg){const H=Math.round(512*h/w);const t=cv
 function lightStrip(x0,x1,z,y){bx(x0,y-.06,z-.12,x1,y,z+.12,M.light,{solid:false})}
 function interact(x,y,z,r,label,fn,o){const it=Object.assign({x,y,z,r,label,fn},o||{});INT.push(it);return it}
 function stairs(x0,x1,zStart,dir,y0,n){for(let i=0;i<n;i++){const za=zStart+dir*i*.5,zb=za+dir*.5;bx(x0,y0-1,Math.min(za,zb),x1,y0+.25*(i+1),Math.max(za,zb),i%2?M.floor:M.steel)}}
+let tDoor=null,tDoorT=0;const lids=[],FAUC=[];
 let swirl=null,door=null,FLAPS=[],alarmM=[],freight=null,shutter=null;
 const OFFICE={x0:8.2,x1:13.3,z0:-30.2,z1:-27.2,dx:10.75,dz:-26.9};
 function build(){
@@ -281,7 +282,7 @@ function build(){
  /* --- 대합실 (y=6) --- */
  bx(-24,5.4,-40,24,6,-17,M.floor);
  bx(-24,6,-17.2,-3.5,10.5,-17,M.wall);bx(3.5,6,-17.2,24,10.5,-17,M.wall);
- bx(-24.2,6,-40,-24,10.5,-17,M.wall);bx(24,6,-40,24.2,10.5,-17,M.wall);
+ bx(-24.2,6,-40,-24,10.5,-17,M.wall);bx(24,6,-40,24.2,10.5,-22.2,M.wall);bx(24,6,-20.6,24.2,10.5,-17,M.wall);bx(24,8.4,-22.2,24.2,10.5,-20.6,M.wall);
  bx(-24,6,-40.2,-3.5,10.5,-40,M.wall);bx(3.5,6,-40.2,24,10.5,-40,M.wall);
  bx(-24,7.1,-17.21,-3.5,7.35,-17.2,M.green,{solid:false});bx(3.5,7.1,-17.21,24,7.35,-17.2,M.green,{solid:false});
  bx(-24,10.5,-40,24,10.7,-17,M.ceil,{solid:false});
@@ -298,23 +299,47 @@ function build(){
  shutter=bx(-22.5,7.2,-21.05,-16,9.2,-20.95,M.steel,{solid:false,dyn:1});shutter.visible=false;
  interact(-17.95,6,-20.6,2,'🔔 호출벨 · 매점',()=>bell(),{dynLabel:()=>S.job&&S.job.k==='box'&&S.job.carry?'박스 내려놓기':null});
  // 발권기
- for(const x of[-14,-11.8]){bx(x,6,-30.6,x+1.6,8,-29.9,M.blue);sign('🎫 승차권','1,400원',x+.8,7.5,-29.88,0,1.3,.6,'#0d3a73','#fff')}
- interact(-12.2,6,-29.4,2,'승차권 발매기',()=>buyTicket());
+ for(const x of[-14,-11.8]){bx(x,6,-33.6,x+1.6,8,-32.9,M.blue);sign('🎫 승차권','1,400원',x+.8,7.5,-33.62,Math.PI,1.3,.6,'#0d3a73','#fff');sign('발매기 뒷면',null,x+.8,7.6,-32.88,0,1.2,.3,'#0d3a73','#cfe4ff')}
+ sign('🎫 승차권 발매기는 개찰구 밖에 있어요','표 없이 타셨다면 역무원에게 정산하세요',-12.2,8.9,-30.83,0,5.2,.8,'#0d3a73','#fff');
+ interact(-12.2,6,-30.3,1.8,'유리 너머 발매기',()=>B.tip('🎫 발매기는 개찰구 밖에 있어요… 안에서는 살 수 없어요! 표 없이 들어온 사람은 역무원에게 정산하거나, 다른 방법을 찾아야 해요',3600));
+ interact(-12.2,6,-34.3,1.8,'승차권 발매기',()=>B.tip('🎫 이미 개찰구 밖이에요! 표가 필요했던 건 안쪽에서였는데… 허허',2400));
  // 식수대 · 자판기
  bx(9,6,-17.8,10.2,7,-17.2,M.steel);bx(9.2,7,-17.7,10,7.12,-17.3,M.white,{solid:false});sign('💧 식수대','무료',9.6,8,-17.18,Math.PI,1.4,.6,'#e9f4ff','#1a4f8a');
- interact(9.6,6,-18,1.8,'물 마시기',()=>drink());
+ faucet(9.6,7.12,-17.35,Math.PI);
+ interact(9.6,6,-18,1.8,'🚰 수도꼭지 틀기',()=>tapDrink('tap',9.6,-17.5));
  bx(11,6,-18,12.6,8.2,-17.2,M.red);sign('자판기','생수 1,000원',11.8,7.6,-17.98,Math.PI,1.3,.8,'#f3f3f3','#c8323a');
  interact(11.8,6,-18.4,1.6,'자판기',()=>vend());
  // 화장실 · 경비실 · 분실물 센터
- bx(23.9,6,-22.2,24,8.4,-20.6,M.blue,{solid:false});sign('🚻 화장실',null,23.88,9,-21.4,-Math.PI/2,2,.6,'#2d6fb7','#fff');
- interact(23.2,6,-21.4,1.8,'화장실 세면대',()=>{drink();if(S.star>0&&!guardSees(pl.x,pl.z,pl.y,10)){S.hideT=(S.hideT||0)+1;B.tip('🚻 화장실 칸에 숨어 숨을 고르는 중… (수배가 조금씩 가라앉아요)',2200)}});
+ sign('🚻 화장실',null,23.88,9,-21.4,-Math.PI/2,2,.6,'#2d6fb7','#fff');
+ tDoor=bx(24.02,6,-22.15,24.18,8.4,-20.65,M.blue,{dyn:1});tDoor.userData.open=0;
+ interact(23.3,6,-21.4,1.5,'화장실 문',()=>{setTDoor(!tDoor.userData.open)},{dynLabel:()=>tDoor.userData.open?'화장실 문 닫기':'🚻 화장실 문 열기'});
+ interact(24.9,6,-21.4,1.3,'화장실 문',()=>{setTDoor(!tDoor.userData.open)},{dynLabel:()=>tDoor.userData.open?'화장실 문 닫기':'🚻 화장실 문 열기'});
+ /* 화장실 안 */
+ bx(24.2,5.4,-25,31,6,-17.6,M.floor);bx(24.2,9,-25,31,9.2,-17.6,M.ceil,{solid:false});lightStrip(26,29.5,-21.3,8.98);
+ bx(24.2,6,-25.2,31,9,-25,M.wall);bx(24.2,6,-17.6,31,9,-17.4,M.wall);bx(31,6,-25,31.2,9,-17.6,M.wall);
+ bx(24.2,6.9,-25.01,31,7.1,-24.99,M.blue,{solid:false});bx(24.2,6.9,-17.61,31,7.1,-17.59,M.blue,{solid:false});bx(30.99,6.9,-25,31,7.1,-17.6,M.blue,{solid:false});
+ // 세면대 (북쪽 벽 z=-17.6)
+ for(const x of[26.2,28.4]){bx(x-.6,6,-18.2,x+.6,6.85,-17.6,M.white);bx(x-.45,6.85,-18.1,x+.45,6.95,-17.7,M.steel,{solid:false});faucet(x,6.95,-17.72,Math.PI);
+  interact(x,6,-18.7,1.1,'🚰 수도꼭지 틀기',()=>tapDrink('toilet',x,-18.05),{});}
+ bx(25.4,7.3,-17.62,29.2,8.5,-17.6,M.glass,{solid:false});sign('거울',null,27.3,8.6,-17.62,Math.PI,.8,.2,'#cfe8ff','#3a5a7a');
+ bx(29.8,7.2,-17.85,30.5,7.8,-17.6,M.white,{solid:false});sign('🌬️',null,30.15,7.5,-17.84,Math.PI,.5,.4,'#f2f2f2','#333');
+ // 칸막이 화장실 (남쪽)
+ for(let k=0;k<3;k++){const x0=25.2+k*1.9;bx(x0,6,-25,x0+.08,8.2,-23.2,M.steel);
+  if(k<2){bx(x0+.08,6.3,-23.25,x0+1.82,8.2,-23.17,k===0?M.blue:M.steel,{solid:true});sign(k===0?'🔴 사용 중':'🟢 비어 있음',null,x0+.95,7.9,-23.15,0,.9,.22,'#222',k===0?'#ff6060':'#5de38a')}
+  else{bx(x0+.6,6,-24.9,x0+1.3,6.45,-24.2,M.white);bx(x0+.6,6.45,-24.95,x0+1.3,7.2,-24.8,M.white,{solid:false});bx(x0+.65,6.45,-24.85,x0+1.25,6.5,-24.25,M.dark,{solid:false})}}
+ interact(29.9,6,-23.6,1.4,'🚽 빈 칸에 숨기',()=>{if(S.star>0){S.hideT=(S.hideT||0)+4;B.tip('🚽 칸에 숨어 숨죽이는 중… (수배가 빠르게 가라앉아요)',2400)}else B.tip('🚽 깨끗한 칸이에요. 볼일은 금방 끝!',1600)});
+ cyl(30.4,6,-19.2,.22,.6,M.steel);
  bx(23.9,6,-28.2,24,8.4,-26.6,M.dark,{solid:false});sign('🛡️ 경비실','관계자 외 출입금지',23.88,9,-27.4,-Math.PI/2,2.4,.8,'#333','#ffd23a');
  interact(23.2,6,-27.4,1.8,'경비실',()=>B.tip('🛡️ 문이 잠겨 있어요 — 관계자 외 출입금지',2200));
  bx(-24,6,-28.6,-23.9,8,-26.2,M.wood,{solid:false});bx(-24,8,-28.6,-23.9,8.8,-26.2,M.glass,{solid:false});sign('📦 분실물 센터','09~18시',-23.88,9.3,-27.4,Math.PI/2,3,.8,'#fff4dc','#8a5a12');
  interact(-23.2,6,-27.4,1.6,'분실물 센터 창구',()=>{const n=NP.lf;if(n&&n.here)talkLF(n);else B.tip('📦 분실물 센터는 09~18시에 열어요',2000)});
  // 벤치 · 쓰레기통
  for(const x of[-6,2]){bx(x,6,-22,x+4,6.45,-21.5,M.wood);interact(x+2,6,-21.2,1.6,'벤치에서 자기',()=>sleepAt('bench'))}
- TRASH.forEach(([x,z],i)=>{cyl(x,6,z,.32,.9,M.steel);interact(x,6,z,1.4,'쓰레기통 뒤지기',()=>trashCan(i),{dynLabel:()=>S.job&&S.job.k==='clean'&&S.job.hold>0?`쓰레기 버리기 (${S.job.hold}개)`:null})});
+
+ TRASH.forEach(([x,z,ry],i)=>{const f=ry?-1:1;bx(x-.42,6,z-.3,x+.42,6.9,z+.3,M.steel);bx(x-.43,6.55,z+f*.3-.01,x+.43,6.62,z+f*.3+.01,M.green,{solid:false});
+  for(let k=0;k<3;k++)bx(x-.34+k*.24,6.88,z-.18,x-.18+k*.24,6.91,z+.18,M.dark,{solid:false});
+  binLabel(x,z,ry);const lid=new THREE.Group();lid.position.set(x,6.92,z);lid.add(partMesh([[.88,.08,.64,0x2fa84f,0,0,0],[.22,.06,.1,0x1d6e3a,0,.07,0]]));lid.userData.dyn=1;root.add(lid);lids[i]=lid;
+  interact(x,6,z,1.4,'쓰레기통 뒤지기',()=>trashCan(i),{dynLabel:()=>S.job&&S.job.k==='clean'&&S.job.hold>0?`쓰레기 버리기 (${S.job.hold}개)`:null})});
  // 개찰구 (z=-31)
  bx(-24,6,-31.15,-6.4,8.4,-30.85,M.glass);bx(-24,6,-31.2,-6.4,6.9,-30.8,M.steel);
  bx(6.4,6,-31.15,24,8.4,-30.85,M.glass);bx(6.4,6,-31.2,24,6.9,-30.8,M.steel);
@@ -329,7 +354,7 @@ function build(){
  door=bx(10.25,6,-27.15,11.25,8.1,-27.05,M.wood,{dyn:1});door.userData.open=0;
  interact(10.75,6,-26.4,1.6,'역무실 문',()=>doorUse(),{dynLabel:()=>door.userData.open?'역무실 문 닫기':'역무실 문 열기'});
  bx(11.4,6,-30.15,13.25,6.8,-29.3,M.wood);bx(12,6.8,-30,12.9,7.5,-29.8,M.dark,{solid:false});sign('📺 CCTV',null,12.45,7.18,-29.79,0,.82,.6,'#0a2a14','#5de38a');
- interact(12.4,6,-28.8,1.3,'CCTV 보기',()=>cctv(),{inOffice:1});interact(11.6,6,-28.8,1.1,'책상 서랍 뒤지기',()=>drawer(),{inOffice:1});
+ interact(12.4,6,-28.8,1.3,'CCTV 보기',()=>cctv(),{inOffice:1});bx(11.5,6.8,-30.05,12,7.15,-29.55,M.dark,{solid:false});sign('회수함',null,11.75,7.05,-29.54,0,.5,.18,'#c8323a','#fff');interact(11.6,6,-28.8,1.1,'🎫 회수 승차권함',()=>recoveryBox(),{inOffice:1});bx(9.6,6,-30.15,9.7,7.6,-30.05,M.wood,{solid:false});bx(9.4,6,-30.2,9.9,6.25,-30,M.white,{solid:false});interact(9.65,6,-29.4,1.2,'🧹 대걸레 챙기기',()=>takeMop(),{inOffice:1,cond:()=>S.q.errand===dayIdx()&&S.q.mop!==dayIdx()});
  bx(8.25,6,-30.15,9.3,8.2,-29.4,M.steel);interact(8.8,6,-28.9,1.3,'사물함 열기',()=>locker(),{inOffice:1});
  bx(12.5,6,-28.4,13.25,6.9,-27.6,M.dark);interact(12.3,6,-28,1.1,'금고',()=>B.tip('🔒 금고가 단단히 잠겨 있어요… 비밀번호 4자리. 언젠가 열 수 있을까?',2600),{inOffice:1});
  // 소화기함
@@ -344,7 +369,16 @@ function build(){
  const sun=new THREE.PointLight(0xfff2d0,1.2,22);sun.position.set(0,14,-53);scene.add(sun);
  mergeStatic();
 }
-const TRASH=[[-8,-18],[8,-20],[-15,-28],[16,-29.5],[-9,-38.6]];
+const TRASH=[[-8,-18.1,Math.PI],[8,-20,Math.PI],[-15,-28,0],[16,-29.5,0],[-9,-38.6,0]];
+function faucet(x,y,z,ry){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;g.userData.dyn=1;
+ g.add(partMesh([[.1,.28,.1,0xb8c1ca,0,.14,0],[.08,.08,.26,0xd0d6dc,0,.27,.12],[.06,.08,.06,0xa8b0b8,0,.22,.24],[.16,.05,.05,0xc8323a,-.09,.3,0],[.16,.05,.05,0x2d6fb7,.09,.3,0]]));
+ const st=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.3,6),new THREE.MeshBasicMaterial({color:0x9fd8ff,transparent:true,opacity:.75}));st.position.set(0,.04,.24);st.visible=false;g.add(st);
+ const dr=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.01,10),new THREE.MeshBasicMaterial({color:0xcfeeff,transparent:true,opacity:.6}));dr.position.set(0,-.1,.24);dr.visible=false;g.add(dr);
+ root.add(g);FAUC.push({g,st,dr,x,z,t:0});return g}
+function binLabel(x,z,ry){const f=ry?-1:1;sign('♻️ 분리수거','일반 · 캔 · 플라스틱',x,6.32,z+f*.311,ry,.78,.36,'#1d6e3a','#ffffff')}
+function setTDoor(o){tDoor.userData.open=o;tDoor.visible=!o;tDoor.userData.sol.off=!!o;tDoorT=0;B.tone('triangle',o?320:260,o?240:200,.15,.04)}
+function tapDrink(kind,x,z){if(pl.act)return;const f=FAUC.reduce((a,b)=>Math.hypot(b.x-x,b.z-z)<Math.hypot(a.x-x,a.z-z)?b:a);pl.ry=Math.atan2(x-pl.x,z-pl.z);
+ pl.act={k:'drink',t:0,dur:1.7,touch:.35,fired:0,fn:()=>{f.t=1.35;B.tone('sine',1400,1600,.05,.02);for(let i=0;i<6;i++)B.tone('triangle',900+Math.random()*500,700,.06,.012,i*.18)},done:()=>{drinkT=0;drink(kind)}}}
 function mergeStatic(){const groups=new Map(),rm=[];root.updateMatrixWorld(true);for(const m of root.children){if(!m.isMesh||m===swirl||m.userData.dyn||Array.isArray(m.material))continue;const k=m.material.uuid;if(!groups.has(k))groups.set(k,{mat:m.material,list:[]});groups.get(k).list.push({geo:m.geometry,matrix:m.matrix.clone()});rm.push(m)}
  for(const m of rm)root.remove(m);for(const {mat,list} of groups.values())root.add(new THREE.Mesh(mergeGeos(list),mat))}
 function mkSwirl(){const t=cvTex(128,128,(c,W)=>{const g=c.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'#ffffff');g.addColorStop(.3,'#b8f4ff');g.addColorStop(.7,'#8a5cff');g.addColorStop(1,'rgba(60,20,160,0)');c.fillStyle=g;c.beginPath();c.arc(64,64,62,0,7);c.fill();c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=5;for(let k=0;k<4;k++){c.beginPath();for(let a=0;a<5.5;a+=.1){const r=8+a*9,q=a+k*Math.PI/2;c.lineTo(64+Math.cos(q)*r,64+Math.sin(q)*r)}c.stroke()}});
@@ -417,7 +451,7 @@ function mkUI(){css();
  $('p4bar').addEventListener('pointerdown',e=>{const d=e.target.closest('[data-i]');if(!d)return;e.stopPropagation();sel=+d.dataset.i;drawBar()})}
 let sel=0;
 function drawBar(){const b=$('p4bar');if(!b||!S)return;const n=hotN();let h='';for(let i=0;i<n;i++){const k=S.hot[i];h+=`<div data-i="${i}" class="${i===sel?'on':''}">${k&&ITEMS[k]?ITEMS[k].ic:''}${k&&cnt(k)>1?`<i>${cnt(k)}</i>`:''}</div>`}b.innerHTML=h}
-function locName(){if(inOffice(pl.x,pl.z))return'역무실';return pl.z>-5?'승강장':pl.z>-17?'계단':pl.z>-31?'대합실':pl.z>-40?'개찰구 밖':'나가는 계단'}
+function locName(){if(inOffice(pl.x,pl.z))return'역무실';if(pl.x>24.2&&pl.y>5)return'화장실';return pl.z>-5?'승강장':pl.z>-17?'계단':pl.z>-31?'대합실':pl.z>-40?'개찰구 밖':'나가는 계단'}
 function drawHud(){if(!S)return;const g=(id,v)=>{const e=$(id);e.querySelector('s').style.width=clamp(v,0,100)+'%';e.classList.toggle('low',v<20)};g('p4gw',S.wt);g('p4gf',S.fd);g('p4gs',S.sl);$('p4mo').textContent=S.money.toLocaleString();
  const d=Math.max(0,100-dayIdx()),m=Math.floor(S.t%1440),hh=Math.floor(m/60),mm=Math.floor(m%60);$('p4day').textContent='D-'+d;$('p4clk').textContent=`${dayIdx()+1}일째 · ${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;$('p4star').textContent='⭐'.repeat(S.star);
  const J=S.job;$('p4job').textContent=!J?'':J.k==='box'?`📦 박스 ${5-J.left-(J.carry?1:0)}/5 배달`:J.k==='clean'?`🧹 쓰레기 ${J.done}/10 · 손에 ${J.hold}개 · ${Math.max(0,Math.ceil((J.until-S.t)/60))}시간 남음`:'';
@@ -549,22 +583,25 @@ function talkGP(n){const G=['🧔','꼬질 할배'];const q=S.q;
   [...G,'어나더 시티 중앙역이지. 요즘 전광판마다 그 미치광이 박사 얼굴뿐이야. 100일 뒤에 도시를 날려 버린다나…'],
   [...G,'잘 들어. 여기선 아무도 공짜로 안 줘. 목마르면 대합실 식수대, 졸리면 벤치… 벤치에서 자다간 털리지만.'],
   [...G,'그리고 그 꼴로는 아무것도 못 해. 분실물 센터부터 가 봐. 그 아가씨 마음씨가 좋거든. 아침 9시에 문 열어.'],
-  [...G,'밖으로 나가려면 표가 있어야 하고… 아이고, 배고파라. 빵 하나만 구해 오면 좋은 거 알려 주지. 흐흐.']]);return}
+  [...G,'밖으로 나가려면 표가 있어야 해. 근데 표는 저 개찰구 밖 발매기에서 팔지. 우린 밖으로 못 나가는데 말이야. 허허, 웃기지?'],
+  [...G,'역무원한테 정산하는 방법도 있지만 3,000원이나 해. 그 돈 모으려면 한참 걸리지… 방법이 없진 않은데, 아이고 배고파서 말이 안 나오네. 빵 하나만 구해 오면 알려 주지. 흐흐.']]);return}
  const f=foodForGP(),ch=[];
  if(f)ch.push([`${ITEMS[f].ic} ${ITEMS[f].n} 드리기`,()=>giveGP(n,f)]);
- ch.push(['빵은 어디서 구해요?',()=>say(n,[[...G,'매점에서 사면 1,200원. 돈이 없으면… 출근길 벤치에 바쁜 사람들이 빵 봉지를 두고 가기도 하고, 쓰레기통에 먹다 남은 것도 있지. 흐흐, 매점 아가씨가 진열대 정리할 땐 등을 돌리기도 하고… 아니, 못 들은 걸로 해.']])]);
- ch.push(['돈은 어떻게 벌어요?',()=>say(n,[[...G,'박 역무원한테 청소 일을 달라고 해 봐. 옷을 입었으면 매점 아가씨 박스 나르기도 있고. 성실한 게 제일이야.']])]);
+ ch.push(['빵은 어디서 구해요?',()=>say(n,[[...G,'매점에서 사면 1,200원이지만 아까운 돈이지. 돈이 없으면… 출근길 벤치에 바쁜 사람들이 빵 봉지를 두고 가기도 하고, 쓰레기통에 먹다 남은 것도 있지. 흐흐, 매점 아가씨가 진열대 정리할 땐 등을 돌리기도 하고… 아니, 못 들은 걸로 해.']])]);
+ ch.push(['돈은 어떻게 벌어요?',()=>say(n,[[...G,'박 역무원한테 청소 일을 달라고 해 봐. 옷을 입었으면 매점 아가씨 박스 나르기도 있고. 둘 다 쥐꼬리만 하지만… 성실한 게 제일이야. 하루 한 번씩이니 꾸준히 해.']])]);
+ if(q.gpBread)ch.push(['회수함 얘기 다시 해 주세요',()=>say(n,[[...G,'역무원이 버려진 1회용 승차권을 모아서 역무실 「회수함」에 넣어 둬. 오늘 날짜에, 개표 구멍이 안 뚫린, 어른용, 멀쩡한 표를 골라야 해.'],[...G,'들어가는 법? 역무원 신임을 얻으면 심부름으로 들여보내 주기도 하고, 점심 12시엔 자리를 비우고, 밤엔… 소화기함 뒤 열쇠지. 흐흐.']])]);
  if(q.gpKey)ch.push(['열쇠 얘기 다시 해 주세요',()=>say(n,[[...G,'역무원 양반은 퇴근할 때 역무실 열쇠를 소화기함 뒤에 숨겨. 밤 11시 넘어서야 비지. …난 아무 말도 안 했다?']])]);
  ch.push(['안녕히 계세요',null]);
  const R=['저 박사도 처음엔 나무 한 그루 꺾는 것도 아파하던 사람이었는데… 아, 아무것도 아니야.','밤 12시부터 새벽 5시까진 경비 양반이 경비실 앞에서 졸아.','식수대 물은 공짜야. 목마를 땐 아끼지 말고 마셔.','출근 시간엔 사람이 많아서 정신이 없지. 지갑 잃어버리는 사람도 많고…'];
  say(n,[[...G,q.gpBread?R[Math.floor(Math.random()*R.length)]:'빵… 빵 냄새가 그립구먼…',ch]])}
 function giveGP(n,f){const G=['🧔','꼬질 할배'];takeItem(f);const q=S.q;S.sk.good+=20;S.sk.talk+=20;
- if(f==='crumb'&&!q.gpCrumb){q.gpCrumb=1;saveS();say(n,[[...G,'이게 뭐야, 먹던 거잖아! …흠, 그래도 고맙구먼. 우물우물.'],[...G,'옛다, 반쪽짜리 정보다. 분실물 센터에 주인 안 찾아간 정기권이 하나 있어. 이름이… 기억이 가물가물하네. 제대로 된 빵을 가져오면 마저 알려 주지.']]);return}
- q.gpBread=1;q.gpBox=1;q.gpKey=1;q.note=1;const gotNote=!has('note')&&!has('pass')&&!q.passGot;saveS();
+ if(f==='crumb'&&!q.gpCrumb){q.gpCrumb=1;saveS();say(n,[[...G,'이게 뭐야, 먹던 거잖아! …흠, 그래도 고맙구먼. 우물우물.'],[...G,'옛다, 반쪽짜리 정보다. 출근길 사람들이 다 안 쓴 1회용 승차권을 막 버리고 가. 그게 어디로 모이냐면… 아이고 기억이 가물가물하네. 제대로 된 빵을 가져오면 마저 알려 주지.']]);return}
+ q.gpBread=1;q.gpBox=1;q.gpKey=1;q.note=1;q.askBox=1;const gotNote=!has('note')&&!has('pass')&&!q.passGot;saveS();
  say(n,[[...G,f==='lunch'?'오오, 도시락?! 이게 얼마 만이야… (허겁지겁)':'오오… 빵이다! 고맙네, 젊은이. (우걱우걱)'],
-  [...G,'약속대로 알려 주지. 분실물 센터에 몇 달째 주인 안 찾아간 정기권이 있어. 주인 이름은 김정기 — 내 옛 동료야. 이제 쓸 일이 없지.'],
-  [...G,gotNote?'이 쪽지를 분실물 직원한테 보여 줘. 내 글씨를 알아볼 거야.':'정기권은 이미 챙겼구먼, 잘했어.'],
-  [...G,'그리고… 이건 정말 비밀인데, 역무원 양반은 퇴근할 때 역무실 열쇠를 소화기함 뒤에 숨겨. 밤 11시 넘어서. 역무실엔 표도, 도시락도 있지. 흐흐. 대신 경비 양반한테 걸리면 끝장이야.'],
+  [...G,'약속대로 알려 주지. 출근길 사람들이 다 안 쓴 1회용 승차권을 버리고 가. 역무원이 그걸 모아서 역무실 「회수 승차권함」에 넣어 두지. 그중엔 아직 개찰구를 안 지난 표도 섞여 있어!'],
+  [...G,'오늘 날짜에, 개표 구멍이 안 뚫린, 어른용, 멀쩡한 표 — 이 넷을 다 갖춘 표를 골라야 해. 헷갈리면 끝장이야.'],
+  [...G,'역무실엔 어떻게 들어가냐고? 역무원 신임을 얻어. 청소를 성실히 해 주면 심부름으로 들여보내 주기도 하지. 아니면 점심 12시엔 자리를 비우고… 밤 11시 넘으면 열쇠를 소화기함 뒤에 숨겨 둬. 대신 경비 양반한테 걸리면 끝장이야.'],
+  [...G,'아, 하나 더. 분실물 센터에 몇 달째 주인 안 찾아간 정기권이 있는데 주인이 김정기 — 내 옛 동료야. '+(gotNote?'이 쪽지를 보여 주면 내줄 거야.':'정기권은 이미 챙겼구먼, 잘했어.')],
   [...G,'아, 그리고 이제 박스촌에서 자도 돼. 내 옆이면 아무도 못 털어 가.']]);
  if(gotNote)setTimeout(()=>addItem('note',1),400)}
 
@@ -573,18 +610,47 @@ function talkST(n){const G=['👮','박 역무원'];
  if(S.star>0){say(n,[[...G,'…당신, 아까 그 사람이죠?! 경비! 경비 아저씨!!']]);startChase('역무원 신고다! 거기 서!');return}
  const J=S.job,d=dayIdx(),ch=[];
  if(J&&J.k==='clean'){if(J.done>=10&&J.hold===0){finishClean(n);return}say(n,[[...G,`청소 중이시죠? 쓰레기 ${J.done}/10개 · 손에 든 건 쓰레기통에 버려 주세요. ${Math.max(0,Math.ceil((J.until-S.t)/60))}시간 안에 부탁해요.`]]);return}
- if(S.q.cleanDay!==d&&!J)ch.push(['🧹 청소 아르바이트 할게요',()=>startClean(n)]);
- ch.push(['승차권은 어디서 사요?',()=>say(n,[[...G,'저기 파란 발권기에서 1,400원이에요. 돈이 없으면… 청소라도 하시든가요.']])]);ch.push(['알겠어요',null]);
- say(n,[[...G,has('ticket')||has('pass')?'승차권 있으시네요. 개찰구에 대고 지나가세요.':'승차권 없으면 개찰구는 못 지나갑니다.'],[...G,naked()?'그리고 손님… 옷 좀 입고 다니세요. 민원 들어와요.':S.q.cleanDay===d?'오늘 청소는 끝났어요. 고마웠어요. 내일 또 부탁해요.':'무슨 일이세요?',ch]])}
+ if(S.q.errand===d&&S.q.mop===d){S.q.errand=null;saveS();say(n,[[...G,'대걸레 고마워요! 그럼 오늘 청소 부탁해요.']]);setTimeout(()=>startClean(n),300);return}
+ if(S.q.errand===d){say(n,[[...G,'대걸레는 역무실 안쪽 사물함 옆에 있어요. 문 열어 뒀으니 가져와 줘요.']]);return}
+ if(S.q.cleanDay!==d&&!J)ch.push(['🧹 청소 아르바이트 할게요',()=>{if((S.q.cleaned||0)>=1){S.q.errand=d;saveS();say(n,[[...G,'오늘도 해 주시게요? 고마워요! 아, 대걸레가 역무실에 있는데 좀 가져다줄래요? 문은 열어 둘게요. (신임을 얻었어요!)']])}else startClean(n)}]);
+ if(!has('ticket')&&!has('pass'))ch.push([`💳 정산하고 나가기 (3,000원 · 지금 ${S.money.toLocaleString()}원)`,()=>settle(n)]);
+ if(S.q.askBox&&S.q.askDay!==d&&!has('ticket'))ch.push(['🎫 회수함 표 하나만 주실 수 있어요?',()=>askBoxST(n)]);
+ ch.push(['승차권은 어디서 사요?',()=>say(n,[[...G,'발매기는 개찰구 밖에 있어요. 표 없이 들어오셨으면 여기서 정산하셔야 해요. 운임 1,400원에 부가운임 1,600원, 합해서 3,000원이에요.']])]);ch.push(['알겠어요',null]);
+ say(n,[[...G,has('ticket')||has('pass')?'승차권 있으시네요. 개찰구에 대고 지나가세요.':'표 없이 타셨어요? 개찰구는 못 지나가요. 정산하셔야 해요.'],[...G,naked()?'그리고 손님… 옷 좀 입고 다니세요. 민원 들어와요.':S.q.cleanDay===d?'오늘 청소는 끝났어요. 고마웠어요. 내일 또 부탁해요.':'무슨 일이세요?',ch]])}
 let trashMesh=[];const TSPOT=[[-20,0,-2],[-10,0,1],[0,0,2.4],[10,0,-1.6],[22,0,1.5],[-28,0,1],[-12,6,-19],[6,6,-20.4],[15,6,-26],[-6,6,-27],[18,6,-19.5],[-13,6,-26.5],[0,6,-24],[-2,6,-34],[12,6,-23]];
 function startClean(n){const G=['👮','박 역무원'];S.job={k:'clean',done:0,hold:0,until:S.t+180,spots:[]};const pool=TSPOT.map((p,i)=>i).sort(()=>Math.random()-.5).slice(0,10);S.job.spots=pool;spawnTrash();saveS();
- say(n,[[...G,'오, 해 주시게요? 고마워요! 역 바닥에 반짝이는 쓰레기 10개를 주워서 쓰레기통에 버려 주세요.'],[...G,'3시간 안에 끝내면 3,000원 드릴게요. 손에 들 수 있는 만큼만 들 수 있으니까, 중간중간 쓰레기통에 비우세요!']])}
+ say(n,[[...G,'오, 해 주시게요? 고마워요! 역 바닥에 반짝이는 쓰레기 10개를 주워서 쓰레기통에 버려 주세요.'],[...G,'3시간 안에 끝내면 800원 드릴게요. 적다고요? 역 예산이 빠듯해서요… 손에 들 수 있는 만큼만 들 수 있으니까, 중간중간 쓰레기통에 비우세요!']])}
 function spawnTrash(){clearTrashMesh();if(!S.job||S.job.k!=='clean')return;for(const i of S.job.spots){const[x,y,z]=TSPOT[i];const col=[0xd0d0d0,0xf2f2f2,0xc8323a,0x2d6fb7][i%4];const m=partMesh([[.22,.3,.22,col,0,.15,0],[.26,.04,.26,0xffffff,0,.32,0]]);m.position.set(x,y,z);m.userData.i=i;root.add(m);trashMesh.push(m)}}
 function clearTrashMesh(){for(const m of trashMesh)root.remove(m);trashMesh=[]}
 function clearJobs(){clearTrashMesh();if(boxHeld){boxHeld.parent.remove(boxHeld);boxHeld=null}freight.visible=false;dropped.forEach(m=>root.remove(m));dropped=[]}
-function finishClean(n){const G=['👮','박 역무원'];const late=S.t>S.job.until;const pay=late?1500:3000;S.money+=pay;S.sk.work+=50;S.sk.good+=30;S.q.cleanDay=dayIdx();S.q.cleaned=(S.q.cleaned||0)+1;S.job=null;clearJobs();saveS();
+function finishClean(n){const G=['👮','박 역무원'];const late=S.t>S.job.until;const pay=late?400:800;S.money+=pay;S.sk.work+=50;S.sk.good+=30;S.q.cleanDay=dayIdx();S.q.cleaned=(S.q.cleaned||0)+1;S.job=null;clearJobs();saveS();
  say(n,[[...G,late?`시간은 좀 넘었지만… 수고하셨어요. 절반인 ${pay.toLocaleString()}원이에요.`:`와, 역이 반짝반짝하네요! 약속한 ${pay.toLocaleString()}원이에요. 수고하셨어요!`]]);B.tone('triangle',523,1046,.4,.05);setTimeout(()=>B.tip(`💰 +${pay.toLocaleString()}원 · 🛠️ 노동 · 🌱 선행 능력이 자랐어요`,2600),300)}
 
+function settle(n){const G=['👮','박 역무원'];if(S.money<3000){say(n,[[...G,`정산 금액은 3,000원이에요. 지금 ${S.money.toLocaleString()}원이시네요… 모자라요.`]]);return}
+ S.money-=3000;S.exitBy=S.q.cleaned?'clean':'pay';saveS();laneT[3]=6;B.tone('sine',1320,1320,.08,.04);B.tone('sine',1760,1760,.1,.04,.1);
+ say(n,[[...G,'네, 3,000원 정산됐습니다. 오른쪽 끝 개찰구 열어 드릴게요. 다음부턴 꼭 표 사서 타세요!']]);setTimeout(()=>B.tip('💳 정산 완료! 오른쪽 끝 개찰구가 6초 동안 열려요 — 어서 지나가요',2600),300)}
+function askBoxST(n){const G=['👮','박 역무원'],d=dayIdx();S.q.askDay=d;const lv=(S.sk.talk||0),ok=lv>=80||Math.random()<.3+lv/300+((S.q.cleaned||0)*.1);saveS();
+ if(!ok){say(n,[[...G,'회수함이요? 음… 규정상 그건 곤란해요. 정산하시든가… 내일 다시 얘기해 봐요.']]);return}
+ say(n,[[...G,'…흠, 청소도 성실히 해 주셨고. 좋아요. 대신 제대로 된 표 하나만이에요. 오늘 날짜, 개표 안 된 어른용, 멀쩡한 거.'],[...G,'역무실 들어가서 직접 골라 봐요. 잘못 고르면 끝이에요!']]);S.q.legitBox=d;saveS()}
+function takeMop(){pickupAnim(9.65,-30.1,()=>{S.q.mop=dayIdx();saveS();B.tip('🧹 대걸레를 챙겼어요 — 박 역무원에게 가져다줘요',2200)})}
+function recoveryBox(){const d=dayIdx();if(has('ticket')){B.tip('🎫 이미 표를 하나 갖고 있어요',1600);return}if(S.q.boxTry===d){B.tip('🎫 회수함을 너무 많이 뒤졌어요… 오늘은 더 손대면 들킬 것 같아요',2400);return}
+ const legit=S.q.legitBox===d;
+ if(S.q.errand===d&&!legit&&S.q.mop!==d){say(null,[['🎫','회수 승차권함','버려진 1회용 승차권이 수북해요. 심부름 중인데… 어떻게 할까요?',[['🤫 몰래 한 장 골라 보기',()=>ticketPuzzle(false)],['🙋 역무원에게 부탁해 보기',()=>{S.q.askBox=1;saveS();B.tip('👮 역무원에게 가서 “회수함 표 하나만…” 하고 물어봐요',2600)}],['그냥 두기',null]]]]);return}
+ if(!legit){S.q.askBox=1}ticketPuzzle(legit)}
+function ticketPuzzle(legit){const d=dayIdx();const valid={age:'어른',day:'오늘',hole:false,torn:false};
+ const AGES=['어른','어린이','청소년'],DAYS=['오늘','어제','3일 전'];const cards=[];
+ const rnd2=()=>Math.random();for(let i=0;i<7;i++){let c;do{c={age:AGES[rnd2()*3|0],day:DAYS[rnd2()*3|0],hole:rnd2()<.45,torn:rnd2()<.2}}while(c.age==='어른'&&c.day==='오늘'&&!c.hole&&!c.torn);cards.push(c)}
+ cards[0]={age:'어른',day:'오늘',hole:true,torn:false};cards[1]={age:'어른',day:'오늘',hole:false,torn:true};cards[2]={age:'어른',day:'어제',hole:false,torn:false};cards.sort(()=>Math.random()-.5);cards.splice(rnd2()*8|0,0,{...valid,ok:1});let tries=3;let el=$('p4mg');if(!el){el=document.createElement('div');el.id='p4mg';el.className='p4ui';document.body.appendChild(el)}el.hidden=false;
+ const draw=(msg)=>{el.innerHTML=`<div class="bx" style="width:min(96vw,640px)"><h3>🎫 회수 승차권함</h3><div style="font:700 13px/1.5 sans-serif;color:#9fe8ff">✅ 오늘 날짜 · 개표 구멍 없음 · 어른용 · 찢어지지 않은 표 — 딱 한 장을 골라요</div><div style="font:800 13px sans-serif;color:#ffd27a;margin:4px 0">남은 기회 ${'❤️'.repeat(tries)}${msg?' · '+msg:''}</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px">${cards.map((c,i)=>`<button data-i="${i}" style="position:relative;padding:8px 4px;background:${c.age==='어른'?'#dfe9f7':c.age==='어린이'?'#fde3ea':'#e4f5df'};color:#223;border:2px solid #556;border-radius:8px;font:800 12px/1.4 sans-serif;${c.torn?'clip-path:polygon(0 0,100% 0,100% 70%,85% 78%,92% 100%,0 100%);':''}${c.x?'opacity:.35;':''}">🎫 1회용<br><span style="color:${c.age==='어른'?'#1a4f8a':c.age==='어린이'?'#b03060':'#2a7a3a'}">${c.age}</span><br>📅 ${c.day}${c.hole?'<span style="position:absolute;right:6px;top:6px;width:10px;height:10px;border-radius:50%;background:#20242c;box-shadow:0 0 0 2px #888"></span>':''}${c.torn?'<br><small style="color:#a33">찢어짐</small>':''}</button>`).join('')}</div>
+  <div class="st">개표 구멍(●)이 뚫린 표는 이미 개찰구를 지난 표예요</div><div class="dw" style="grid-template-columns:1fr;margin-top:6px"><button data-x="1">닫기</button></div></div>`;
+  el.querySelector('[data-x]').onclick=()=>{el.hidden=true};
+  el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const c=cards[+b.dataset.i];if(c.x)return;
+   if(c.ok){el.hidden=true;if(addItem('ticket',1,true)){if(legit){S.q.legitTicket=1;S.sk.talk+=20}else{S.stl.ticket=(S.stl.ticket||0)+1;S.sk.hand+=40;S.q.legitTicket=0}S.q.boxTry=d;saveS();B.tone('triangle',880,1320,.15,.05);B.tip(legit?'🎫 역무원이 허락한 표를 골라냈어요! 개찰구에 대고 나갈 수 있어요':'🎫 아직 쓸 수 있는 승차권을 찾았어요! (걸리면 압수돼요)',3000)}return}
+   c.x=1;tries--;B.tone('square',220,160,.12,.04);const why=c.hole?'이미 개표된 표예요':c.day!=='오늘'?`${c.day} 표라 기한이 지났어요`:c.age!=='어른'?`${c.age}용 표예요`:'찢어진 표는 안 읽혀요';
+   if(!legit&&Math.random()<.25&&NP.gd&&NP.gd.mode!=='sleep'&&Math.hypot(NP.gd.x-OFFICE.dx,NP.gd.z-OFFICE.dz)<14){el.hidden=true;S.q.boxTry=d;saveS();B.tip('💥 부스럭! 표 더미가 와르르… 소리가 났어요!',2000);setTimeout(()=>startChase('역무실에서 무슨 소리지?!'),700);return}
+   if(tries<=0){el.hidden=true;S.q.boxTry=d;saveS();B.tip(`❌ ${why} — 오늘은 더 이상 못 찾겠어요 (내일 다시)`,2800);return}draw('❌ '+why)})};
+ draw()}
 /* --- 매점 미나 --- */
 function bell(){const n=NP.mn;if(!n.here){B.tip('🏪 영업이 끝났어요 — 아침 6시에 다시 열어요',2200);return}
  if(S.job&&S.job.k==='box'&&S.job.carry){deliverBox();return}
@@ -600,14 +666,14 @@ function talkMN(n){const G=['🏪','매점 미나'];if(!n.here){bell();return}
  say(n,[[...G,S.q.boxDay===d?'오늘 박스 고마웠어요! 뭐 드릴까요?':'어서 오세요! 뭐 드릴까요?',ch]])}
 let dropped=[];
 function startBox(n){const G=['🏪','매점 미나'];S.job={k:'box',left:5,carry:false,drop:[]};freight.visible=true;freight.children.forEach((b,i)=>b.visible=i<5);saveS();
- say(n,[[...G,'정말요? 살았다~! 승강장 끝 「화물 엘리베이터」 앞에 납품 박스 5개가 있어요.'],[...G,'하나씩 들고 와서 이 호출벨 앞에 내려놔 주세요. 박스 들고는 뛰거나 점프하면 안 돼요! 사람이랑 부딪혀도 떨어뜨리고요.'],[...G,'다 나르면 2,500원이랑… 유통기한 임박한 빵 하나 드릴게요!']])}
+ say(n,[[...G,'정말요? 살았다~! 승강장 끝 「화물 엘리베이터」 앞에 납품 박스 5개가 있어요.'],[...G,'하나씩 들고 와서 이 호출벨 앞에 내려놔 주세요. 박스 들고는 뛰거나 점프하면 안 돼요! 사람이랑 부딪혀도 떨어뜨리고요.'],[...G,'다 나르면 600원이랑… 유통기한 임박한 빵 하나 드릴게요!']])}
 function boxPick(){const J=S.job;if(!J||J.k!=='box'){B.tip('📦 납품 박스예요 — 매점 미나가 나를 사람을 찾고 있대요',2200);return}if(J.carry){B.tip('📦 이미 박스를 들고 있어요',1400);return}if(J.left<=0){B.tip('📦 남은 박스가 없어요 — 떨어뜨린 박스를 찾아봐요',1800);return}
  pickupAnim(30,-4.4,()=>{if(J.carry||J.left<=0)return;J.left--;J.carry=true;freight.children.forEach((b,i)=>b.visible=i<J.left);holdBox();pl.run=false;runLbl();B.tone('triangle',200,160,.15,.05);B.tip('📦 영차! 박스를 들었어요 — 계단 위 매점까지 천천히 걸어가요',2200);saveS()})}
 function holdBox(){if(boxHeld)return;boxHeld=new THREE.Mesh(gbox(.7,.55,.6),M.box);boxHeld.position.set(0,.12,.46);av.userData.rig.chest.add(boxHeld)}
 function dropBox(){const J=S.job;if(!J||!J.carry)return;J.carry=false;boxHeld.parent.remove(boxHeld);boxHeld=null;const m=new THREE.Mesh(gbox(.7,.55,.6),M.box);m.position.set(pl.x+Math.sin(pl.ry)*.6,pl.y+.28,pl.z+Math.cos(pl.ry)*.6);m.rotation.y=Math.random();root.add(m);dropped.push(m);
  B.tone('square',180,90,.2,.06);B.tip('💥 쿵! 박스를 떨어뜨렸어요 — X로 다시 주워요',2200)}
 function deliverBox(){const J=S.job;J.carry=false;boxHeld.parent.remove(boxHeld);boxHeld=null;const done=5-J.left;B.tone('triangle',523,784,.2,.05);S.sk.work+=12;
- if(J.left<=0&&!dropped.length){S.money+=2500;S.q.boxDay=dayIdx();S.job=null;freight.visible=false;saveS();addItem('bread',1,true);say(NP.mn,[['🏪','매점 미나','다섯 개 전부! 정말 고마워요~ 여기 2,500원이랑 빵이요. 유통기한 오늘까지니까 얼른 드세요!']]);setTimeout(()=>B.tip('💰 +2,500원 · 🍞 빵 +1 · 🛠️ 노동 능력이 자랐어요',2600),300)}
+ if(J.left<=0&&!dropped.length){S.money+=600;S.q.boxDay=dayIdx();S.job=null;freight.visible=false;saveS();addItem('bread',1,true);say(NP.mn,[['🏪','매점 미나','다섯 개 전부! 정말 고마워요~ 여기 600원이랑 빵이요. 유통기한 오늘까지니까 얼른 드세요!']]);setTimeout(()=>B.tip('💰 +600원 · 🍞 빵 +1 · 🛠️ 노동 능력이 자랐어요',2600),300)}
  else{saveS();B.tip(`📦 박스 ${done}/5 배달! 미나: “감사해요~ 다음 것도 부탁해요!”`,2000)}}
 function stealShop(){const n=NP.mn;if(!n.turned||!n.here)return;if(guardSees(pl.x,pl.z,pl.y,9)){S.star=Math.max(S.star,1);startChase('거기! 지금 뭘 슬쩍했지?!');return}
  if(Math.random()<.22){n.turned=0;n.tt=35;n.ry=0;say(n,[['🏪','매점 미나','어머! 지금 뭐 하시는 거예요?! 경비 아저씨~!!']]);S.star=Math.max(S.star,1);setTimeout(()=>startChase('매점 도둑이다! 거기 서!'),800);return}
@@ -627,29 +693,37 @@ function talkLF(n){const G=['📦','분실물 직원'];const q=S.q,ch=[];
  say(n,[[...G,q.passGot?'정기권 잘 쓰고 계세요? 또 오세요~':'옷은 잘 맞아요? 아, 정리하다 보니 몇 달째 안 찾아간 정기권이 하나 있더라고요. 주인 이름이 김정기 씨던가…',ch]])}
 
 /* --- 분실물 분류 미니게임 --- */
-function lostGame(){const POOL=[['📱','휴대폰','e'],['🎧','이어폰','e'],['💻','노트북','e'],['🔋','보조배터리','e'],['👛','지갑','w'],['💳','카드','w'],['🪪','학생증','w'],['☂️','우산','m'],['🔑','열쇠','m'],['🧸','인형','m'],['📚','책','m'],['🧤','장갑','c'],['🧣','목도리','c'],['🧢','모자','c'],['🧦','양말','c']];
- const DR=[['e','🔌 전자기기'],['w','👛 지갑·카드'],['m','🎒 잡화'],['c','🧥 의류']];
- const list=POOL.slice().sort(()=>Math.random()-.5).slice(0,10);let i=0,ok=0,t=40,el=$('p4mg');if(!el){el=document.createElement('div');el.id='p4mg';el.className='p4ui';document.body.appendChild(el)}el.hidden=false;
- const draw=()=>{const it=list[i];el.innerHTML=`<div class="bx"><h3>📋 분실물 분류</h3><div style="font:700 13px sans-serif;color:#ffd27a">⏱️ ${Math.ceil(t)}초 · ✅ ${ok}/${i} · 7개 이상 맞히면 성공!</div><div class="itm">${it[0]}</div><div class="nm">${it[1]}</div><div class="dw">${DR.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('')}</div><div class="st">알맞은 서랍을 눌러요</div></div>`;
-  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const good=b.dataset.k===it[2];if(good){ok++;B.tone('triangle',660,990,.08,.04)}else B.tone('square',220,160,.12,.04);i++;if(i>=list.length)end();else draw()})};
- const tm=setInterval(()=>{t-=.25;const s=el.querySelector('div[style]');if(s)s.textContent=`⏱️ ${Math.ceil(t)}초 · ✅ ${ok}/${i} · 7개 이상 맞히면 성공!`;if(t<=0)end()},250);
- let ended=0;const end=()=>{if(ended)return;ended=1;clearInterval(tm);const win=ok>=7;
-  el.innerHTML=`<div class="bx"><h3>${win?'🎉 정리 완료!':'😅 아깝다!'}</h3><div class="itm">${win?'🧥':'📦'}</div><div class="nm">${ok}/10 정답</div><div class="dw" style="grid-template-columns:1fr"><button data-r="1">${win?'옷 받기':'다시 도전'}</button>${win?'':'<button data-r="0">그만두기</button>'}</div></div>`;
+function lostGame(){const IT=[['📚','책'],['✏️','필통'],['🎧','이어폰'],['📱','휴대폰'],['🔑','열쇠'],['☂️','우산'],['🧣','목도리'],['🧤','장갑'],['🧢','모자'],['👓','안경'],['💳','카드'],['🧸','인형']];
+ const OWN=[['🎒','학생 가방'],['💼','회사원 서류 가방'],['🧳','여행객 캐리어'],['👵','할머니 장바구니'],['👧','어린이 가방']];
+ const SZ=[2,3,4,5,5];let round=0,done=0,miss=0,order=null,box=[],t=0,tm=null,el=$('p4mg');if(!el){el=document.createElement('div');el.id='p4mg';el.className='p4ui';document.body.appendChild(el)}el.hidden=false;
+ const newOrder=()=>{const n=SZ[round],o={};const pool=IT.slice().sort(()=>Math.random()-.5);let k=0;for(let i=0;i<n;i++){const it=pool[Math.min(k,pool.length-1)];o[it[0]]=(o[it[0]]||0)+1;if(Math.random()<.65)k++}order={own:OWN[round%OWN.length],need:o};box=[];t=Math.max(10,22-round*2);draw()};
+ const left=()=>{const r={};for(const k in order.need)r[k]=order.need[k]-box.filter(b=>b===k).length;return r};
+ const draw=(fx)=>{const L=left();el.innerHTML=`<div class="bx" style="width:min(96vw,600px)"><h3>📦 분실물 주인 찾아 주기 <small style="font-size:13px;color:#ffd27a">${round+1}/5번째 손님</small></h3>
+  <div style="display:flex;gap:10px;align-items:center;justify-content:center;background:#fff6dc;color:#3a2a10;border-radius:10px;padding:8px;margin:6px 0"><div style="font-size:34px">${order.own[0]}</div><div style="text-align:left;font:800 14px sans-serif">${order.own[1]}의 분실물 목록<br><span style="font-size:20px">${Object.keys(order.need).map(k=>`<span style="opacity:${L[k]<=0?.35:1}">${k}×${order.need[k]}${L[k]<=0?'✔':''}</span>`).join(' ')}</span></div></div>
+  <div style="height:8px;border-radius:5px;background:#ffffff22;overflow:hidden"><div style="height:100%;width:${t/Math.max(10,22-round*2)*100}%;background:${t<5?'#ff5050':'#5de38a'}"></div></div>
+  <div style="min-height:40px;margin:6px 0;font-size:26px;background:#5a4630;border-radius:8px;padding:4px">📦 ${box.join('')||'<span style="font:700 13px sans-serif;color:#ddd">상자가 비어 있어요</span>'}</div>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${IT.map(([e,n])=>`<button data-e="${e}" style="padding:6px 2px;font-size:24px;background:#3a3f4a" title="${n}">${e}<br><small style="font:700 10px sans-serif">${n}</small></button>`).join('')}</div>
+  <div class="st">✅ 완료 ${done} · ❌ 실수 ${miss}/3 · 5명 중 3명 이상 돌려주면 성공! ${fx||''}</div></div>`;
+  el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const e=b.dataset.e,L2=left();if(!L2[e]||L2[e]<=0){miss++;B.tone('square',220,160,.12,.04);if(miss>=3){end(false);return}draw('❌ 목록에 없는 물건이에요!');return}box.push(e);B.tone('triangle',660+box.length*60,900,.06,.03);const L3=left();if(Object.values(L3).every(v=>v<=0)){done++;B.tone('triangle',784,1175,.25,.05);next('🎉 '+order.own[1]+' 완성!')}else draw()})};
+ const next=(m)=>{round++;if(round>=5){end(done>=3);return}setTimeout(()=>{if(!el.hidden)newOrder()},350);draw(m)};
+ tm=setInterval(()=>{if(el.hidden){clearInterval(tm);return}t-=.25;if(t<=0){B.tone('square',300,200,.2,.04);next('⏰ 시간 초과!');return}const bar=el.querySelector('div[style*="height:8px"]>div');if(bar){bar.style.width=(t/Math.max(10,22-round*2)*100)+'%';bar.style.background=t<5?'#ff5050':'#5de38a'}},250);
+ const end=(win)=>{clearInterval(tm);el.innerHTML=`<div class="bx"><h3>${win?'🎉 정리 완료!':'😅 아깝다!'}</h3><div class="itm">${win?'🧥':'📦'}</div><div class="nm">${done}/5명에게 돌려줬어요</div><div class="dw" style="grid-template-columns:1fr"><button data-r="1">${win?'옷 받기':'다시 도전'}</button>${win?'':'<button data-r="0">그만두기</button>'}</div></div>`;
   el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{el.hidden=true;if(win)lostWin();else if(b.dataset.r==='1')lostGame()})};
- draw()}
+ newOrder()}
 function lostWin(){const n=NP.lf,G=['📦','분실물 직원'];S.q.lf1=1;S.wear.top='hood';S.wear.feet='slip';S.sk.work+=30;S.sk.good+=20;refreshAv();saveS();
  say(n,[[...G,'와, 덕분에 다 끝났어요! 약속대로 이거 드릴게요. 주인 없는 지 1년이 넘은 옷이에요.'],['🧥','낡은 후드티 · 슬리퍼를 입었어요!','주머니가 4칸 늘었어요 (2→6칸) · 이제 시민들이 피하지 않고 매점도 이용할 수 있어요'],[...G,'아 참, 정리하다 보니 몇 달째 안 찾아간 정기권이 하나 있던데… 주인 이름이 김정기 씨였나? 아는 분 있으면 알려 주세요.']]);B.tone('triangle',523,1046,.4,.05)}
 
 /* --- 역무실 · 소화기함 · 발권기 · 자판기 · 쓰레기통 --- */
 let doorT=0;
 function doorUse(){const h=hourNow();if(door.userData.open){setDoor(0);return}
+ if((S.q.errand===dayIdx()||S.q.legitBox===dayIdx())&&!(h>=23||h<6)){setDoor(1);B.tone('triangle',300,240,.2,.04);B.tip(S.q.legitBox===dayIdx()?'👮 역무원 허락 — 회수함에서 표를 골라요':'🧹 역무원 심부름 — 역무실에 들어가도 돼요. 대걸레를 챙겨 와요',2400);return}
  const night=h>=23||h<6;if(night&&!has('key')){B.tip('🔒 역무실 문이 잠겨 있어요 (퇴근 시간)',2000);B.tone('square',300,260,.08,.03);return}
  if(!night&&stOnDuty()&&NP.st&&Math.hypot(NP.st.x-pl.x,NP.st.z-pl.z)<7){say(NP.st,[['👮','박 역무원','손님! 거긴 직원만 들어가요!']]);return}
  setDoor(1);B.tone('triangle',300,240,.2,.04);if(night)B.tip('🗝️ 열쇠로 문을 열었어요… 살금살금. CCTV로 경비원 위치를 확인할 수 있어요',2800)}
 function setDoor(o){door.userData.open=o;door.visible=!o;door.userData.sol.off=!!o;doorT=0}
 function cctv(){const g=NP.gd;let where=g.mode==='sleep'?'경비실 앞 의자 · 💤 졸고 있음':g.mode==='chase'?'추격 중!!':(g.z>-22?'대합실 계단 쪽':g.x<-5?'대합실 서쪽 (매점 · 분실물 센터)':g.x<12?'개찰구 · 역무실 앞!!':'대합실 동쪽 (경비실 · 화장실)')+' · 순찰 중';
  B.tip(`📺 CCTV — 💂 강 경비: ${where}`,3200);B.tone('sine',900,900,.06,.02)}
-function drawer(){if(S.q.offTicket){B.tip('🗄️ 서랍엔 볼펜이랑 서류뿐이에요',1600);return}S.q.offTicket=1;if(addItem('ticket',1,true)){S.stl.ticket=(S.stl.ticket||0)+1;S.sk.hand+=40;B.tip('🎫 서랍 속에서 일회용 승차권을 찾았어요! (걸리면 압수돼요)',2600)}saveS()}
+function drawer(){B.tip('🗄️ 서랍엔 볼펜이랑 서류뿐이에요',1600)}
 function locker(){const d=dayIdx();if(S.q.lunchDay===d){B.tip('🗄️ 사물함이 비어 있어요',1500);return}S.q.lunchDay=d;if(addItem('lunch',1,true)){S.stl.lunch=(S.stl.lunch||0)+1;B.tip('🍱 역무원의 도시락을 챙겼어요… 조금 미안해요 (걸리면 압수돼요)',2600)}saveS()}
 function extBox(){if(has('key')){B.tip('🧯 빨간 소화기가 들어 있어요',1400);return}const h=hourNow(),night=h>=23||h<6;
  if(!S.q.gpKey){B.tip('🧯 빨간 소화기가 들어 있어요',1400);return}if(!night){B.tip('🧯 소화기함 뒤를 더듬어 봤지만 아무것도 없어요… (할배 말로는 밤 11시 넘어서라던데)',2600);return}
@@ -657,19 +731,19 @@ function extBox(){if(has('key')){B.tip('🧯 빨간 소화기가 들어 있어�
 function buyTicket(){if(has('ticket')||has('pass')){B.tip('🎫 이미 승차권이 있어요 — 개찰구에 대 보세요',1800);return}if(S.money<1400){B.tip(`🎫 승차권은 1,400원이에요 — 지금 가진 돈 ${S.money.toLocaleString()}원`,2600);return}S.money-=1400;S.q.boughtTicket=1;addItem('ticket',1);B.tone('triangle',880,1320,.12,.04);saveS()}
 function vend(){if(S.money<1000){B.tip(`🥤 생수 1,000원 — 지금 가진 돈 ${S.money.toLocaleString()}원`,2000);return}if(addItem('water',1)){S.money-=1000;B.tone('square',300,200,.1,.04);B.tone('triangle',500,700,.1,.04,.15);saveS()}}
 let drinkT=0;
-function drink(){if(performance.now()-drinkT<900)return;drinkT=performance.now();if(S.wt>=99){B.tip('💧 배가 출렁출렁… 더는 못 마시겠어요',1800);return}S.wt=Math.min(100,S.wt+20);B.tone('sine',300,500,.15,.05);B.tone('sine',420,640,.12,.04,.12);B.tip(`💧 꿀꺽꿀꺽… 수분 +20 (${Math.round(S.wt)}%)`,1600);drawHud()}
+function drink(kind){if(performance.now()-drinkT<900)return;drinkT=performance.now();if(S.wt>=99){B.tip('💧 배가 출렁출렁… 더는 못 마시겠어요',1800);return}S.wt=Math.min(100,S.wt+20);const tired=kind==='toilet'?8:4;S.sl=Math.max(0,S.sl-tired);B.tone('sine',300,500,.15,.05);B.tone('sine',420,640,.12,.04,.12);B.tip(kind==='toilet'?`🚰 화장실 물이라 찜찜해요… 수분 +20 · 😴 피로 -${tired}`:`🚰 미지근한 수돗물… 수분 +20 · 😴 피로 -${tired} (생수는 괜찮아요)`,2200);drawHud()}
 const canT={};
-function trashCan(i){const J=S.job;if(J&&J.k==='clean'&&J.hold>0){J.done+=J.hold;S.sk.good+=J.hold*3;B.tip(`🗑️ 쓰레기 ${J.hold}개를 버렸어요 — ${J.done}/10${J.done>=10?' · 박 역무원에게 알려요!':''}`,2200);J.hold=0;B.tone('triangle',400,600,.1,.04);saveS();return}
+function trashCan(i){const J=S.job;if(J&&J.k==='clean'&&J.hold>0){if(lids[i])lids[i].userData.spin=1;B.tone('square',300,180,.08,.03);B.tone('triangle',500,800,.1,.03,.25);J.done+=J.hold;S.sk.good+=J.hold*3;B.tip(`🗑️ 쓰레기 ${J.hold}개를 버렸어요 — ${J.done}/10${J.done>=10?' · 박 역무원에게 알려요!':''}`,2200);J.hold=0;B.tone('triangle',400,600,.1,.04);saveS();return}
  if(guardSees(pl.x,pl.z,pl.y,8)){S.warn=(S.warn||0)+1;if(S.warn>=3){S.star=Math.max(S.star,1);startChase('몇 번을 말해! 쓰레기통 뒤지지 말랬지!');}else B.tip(`💂 강 경비: “거기! 쓰레기통 뒤지지 마쇼!” (경고 ${S.warn}/3)`,2400);return}
  const k=Math.floor(S.t/60);if(canT[i]===k){B.tip('🗑️ 방금 뒤진 쓰레기통이에요 — 한 시간쯤 뒤에 다시 와 봐요',1800);return}canT[i]=k;
- const r=Math.random();if(r<.28){const c=100*(1+Math.floor(Math.random()*5));S.money+=c;S.hotMoney=Math.max(0,S.hotMoney);B.tip(`🪙 쓰레기통 옆에서 동전 ${c}원을 주웠어요!`,1800);B.tone('triangle',1200,1600,.08,.04)}
+ const r=Math.random();if(r<.28){const c=10*(1+Math.floor(Math.random()*10));S.money+=c;S.hotMoney=Math.max(0,S.hotMoney);B.tip(`🪙 쓰레기통 옆에서 동전 ${c}원을 주웠어요!`,1800);B.tone('triangle',1200,1600,.08,.04)}
  else if(r<.42){addItem('crumb',1)}else B.tip('🗑️ 빈 캔이랑 신문지뿐이에요…',1400);saveS()}
 
 /* --- 개찰구 --- */
 let laneT=[0,0,0,0],alarmT=0;
-function gate(i){if(has('pass')||has('ticket')){const k=has('pass')?'pass':'ticket';if(k==='ticket'){takeItem('ticket');S.exitBy=S.stl.ticket>0?'steal':S.q.cleaned?'clean':'ticket';if(S.stl.ticket>0)S.stl.ticket--}else S.exitBy='pass';
+function gate(i){if(has('pass')||has('ticket')){const k=has('pass')?'pass':'ticket';if(k==='ticket'){takeItem('ticket');S.exitBy=S.stl.ticket>0?'steal':S.q.legitTicket?'hint':'ticket';if(S.stl.ticket>0)S.stl.ticket--}else S.exitBy='pass';
   laneT[i]=3.5;B.tone('sine',1320,1320,.08,.04);B.tone('sine',1760,1760,.1,.04,.1);B.tip(k==='pass'?'🪪 삑! 김정기의 정기권으로 문이 열렸어요':'🎫 삑! 개찰구가 열렸어요 — 어서 지나가요',2000);saveS();return}
- B.tip('🚧 승차권이 있어야 열려요 — 발권기(1,400원)에서 사거나… 다른 방법도 있을지 몰라요',2800);B.tone('square',300,220,.12,.04)}
+ B.tip('🚧 승차권이 있어야 열려요 — 발매기는 개찰구 밖이에요… 역무원에게 정산하거나, 다른 방법을 찾아봐요',3000);B.tone('square',300,220,.12,.04)}
 function alarm(sec){alarmT=sec||6;$('p4alarm').classList.add('on')}
 function vaultTry(){if(!pl.g||pl.vault)return false;if(Math.abs(pl.y-6)>.3)return false;if(pl.z>-28.9||pl.z<-30.6)return false;
  let lane=-1;for(let i=0;i<4;i++)if(Math.abs(pl.x-(-4.8+i*3.2))<1.2)lane=i;if(lane<0)return false;
@@ -680,7 +754,7 @@ function crimeGate(st){alarm(6);B.tone('square',1000,1000,.15,.06);B.tone('squar
  const g=NP.gd;if(g.mode==='sleep'&&Math.random()<.5){B.tip('💂 …드르렁 (경비원은 아직 자고 있어요!)',2000)}else setTimeout(()=>startChase('무임승차다! 거기 서!'),600);saveS()}
 
 /* --- 출구 · 스테이지 클리어 --- */
-const TITLE={ticket:'🎫 정직한 승객',clean:'🧹 성실한 청소부',pass:'🪪 정기권의 주인',steal:'🌑 역무실의 그림자',jump:'🏃 전설의 개찰구 점퍼'};
+const TITLE={hint:'🎫 할배의 단서',pay:'💳 정직한 승객',ticket:'🎫 운 좋은 승객',clean:'🧹 성실한 청소부',pass:'🪪 정기권의 주인',steal:'🌑 역무실의 그림자',jump:'🏃 전설의 개찰구 점퍼'};
 function stageClear(){if(S.stage>=2&&S.cleared){return}S.stage=2;S.cleared=1;const by=S.exitBy||(S.star>0?'jump':'ticket');S.exitBy=by;const g=NP.gd;if(g.mode==='chase'){g.mode='return';g.chase=0}saveS();
  fadeDo('☀️ …눈부셔!','',()=>{B.tip('🏙️ 빌딩 숲 사이로 하늘이 보여요. 전광판마다 닥터 제로의 얼굴이…',3600);setTimeout(()=>B.tip(`📺 “보아라, 회색 숲을. 100일 뒤, 이 도시는 다시 초록으로 돌아갈 것이다…” — 남은 날 D-${Math.max(0,100-dayIdx())}`,4400),3800);
   setTimeout(()=>ask('🎉 1스테이지 클리어!',`중앙역 탈출 성공 — 칭호 <b>${TITLE[by]}</b>${S.star>0?'<br>⭐ 수배를 단 채로 지상에 나왔어요…':''}<br><br>2스테이지 「지상 도심」은 다음 업데이트에서 열려요.`,[['역으로 돌아가 더 놀기',()=>{pl.x=0;pl.z=-50;pl.y=11;pl.ry=0}],['원래 세계로',()=>B.exit()]]),8600)},1200)}
@@ -692,7 +766,7 @@ function pickTick(dt){if(!pick)return;pick.t+=dt;const p=.5+.5*Math.sin(pick.t*p
  if(pick.phase==='turn'){pick.tt-=dt;if(pick.tt<=0)pickFail()}
  if(Math.hypot(pick.e.x-pl.x,pick.e.z-pl.z)>2.4){gauge.hidden=true;pick=null;B.tip('🚶 대상이 멀어졌어요',1200)}}
 function pickRelease(){if(!pick||pick.phase!=='aim')return;const d=Math.abs(pick.p-pick.c);
- if(d<=pick.gw/2){const e=pick.e;e.picked=1;const m=(e.mode==='sit'?2000:3000)+Math.floor(Math.random()*5)*1000;S.money+=m;S.hotMoney+=m;S.sk.hand+=40;gauge.hidden=true;pick=null;B.tone('triangle',800,1200,.08,.03);B.tip(`🤏 슬쩍… ${m.toLocaleString()}원을 손에 넣었어요 (들키면 압수돼요)`,2400);if(Math.random()<.3){addItem('wallet',1,true);S.stl.wallet=(S.stl.wallet||0)+1;setTimeout(()=>B.tip('👛 지갑째 들고 왔어요… 신분증이 들어 있네요',2200),1200)}saveS();return}
+ if(d<=pick.gw/2){const e=pick.e;e.picked=1;const m=(e.mode==='sit'?500:800)+Math.floor(Math.random()*5)*300;S.money+=m;S.hotMoney+=m;S.sk.hand+=40;gauge.hidden=true;pick=null;B.tone('triangle',800,1200,.08,.03);B.tip(`🤏 슬쩍… ${m.toLocaleString()}원을 손에 넣었어요 (들키면 압수돼요)`,2400);if(Math.random()<.3){addItem('wallet',1,true);S.stl.wallet=(S.stl.wallet||0)+1;setTimeout(()=>B.tip('👛 지갑째 들고 왔어요… 신분증이 들어 있네요',2200),1200)}saveS();return}
  if(d<=pick.gw/2+.12){pick.phase='turn';pick.tt=.8;pick.e.ry=Math.atan2(pl.x-pick.e.x,pl.z-pick.e.z);pick.e.look=1.5;$('p4gt').textContent='😳 들킬 것 같아요! 지금 X를 한 번 더!';B.tone('sine',500,400,.1,.04);return}
  pickFail()}
 function pickTurnAct(){if(!pick||pick.phase!=='turn')return false;const e=pick.e;gauge.hidden=true;pick=null;e.picked=1;S.sk.talk+=10;B.tip('🙂 “아, 실례합니다~” — 자연스럽게 지나갔어요. 휴…',2200);return true}
@@ -783,7 +857,7 @@ function glowSync(){const want=[];
  if(S.job&&S.job.k==='box'&&!S.job.carry&&S.job.left>0)want.push([30,.7,-4.3,1.5,'fr']);
  if(breadBag)want.push([breadBag.x,.62,breadBag.z,.8,'bb']);
  const h=hourNow();if(S.q.gpKey&&!has('key')&&(h>=23||h<6))want.push([14,7.1,-26.9,.8,'ext']);
- if(inOffice(pl.x,pl.z)){if(!S.q.offTicket)want.push([11.9,6.9,-29.25,.6,'dr']);if(S.q.lunchDay!==dayIdx())want.push([8.8,7.1,-29.35,.7,'lk'])}
+ if(inOffice(pl.x,pl.z)){if(S.q.boxTry!==dayIdx()&&!has('ticket'))want.push([11.75,7.3,-29.8,.6,'dr']);if(S.q.errand===dayIdx()&&S.q.mop!==dayIdx())want.push([9.65,7,-30.1,.7,'mop']);if(S.q.lunchDay!==dayIdx())want.push([8.8,7.1,-29.35,.7,'lk'])}
  if(S.job&&S.job.k==='clean'&&S.job.hold>0)for(const [x,z] of TRASH)want.push([x,7.05,z,.7,'tc'+x]);
  if(S.job&&S.job.k==='box'&&S.job.carry)want.push([-17.95,7.45,-21.25,.7,'bell']);
  const keyOf=w=>typeof w[4]==='string'?w[4]:w[4].uuid;const map=new Map(glows.map(q=>[q.key,q]));const next=[];
@@ -816,7 +890,7 @@ P4.key=(code,down)=>{if(!P4.on)return false;if(code==='ShiftLeft'||code==='Shift
  if(code==='Escape'){if(dlg&&!dlg.hidden){dlgQ=[];dlgNext();return true}if(askEl&&!askEl.hidden){askEl.hidden=true;return true}if(bagOpen){closeBag();return true}return false}
  const m={KeyE:'bag',KeyI:'bag',KeyQ:'use',KeyZ:'zl',KeyC:'dodge',KeyM:'map',KeyR:'pet',KeyX:'sit'}[code];if(m){P4.btn(m,true);return true}
  if(/^Digit[1-6]$/.test(code)){const i=+code.slice(5)-1;if(i<hotN()){sel=i;drawBar()}return true}return false};
-P4.dbg=()=>pl;P4.S=()=>S;P4.NP=NP;P4.EXT=EXT;P4.T={lostWin,giveGP,startClean,finishClean,startBox,boxPick,deliverBox,gate,stageClear,vaultTry,caught,addItem,has,talkLF,talkGP,talkMN,talkST,startChase,pickStart,pickRelease,trashCan,doorUse,drawer,say,dlgNext,get near(){return near},get dlg(){return dlg},get trash(){return trashMesh}};
+P4.dbg=()=>pl;P4.S=()=>S;P4.NP=NP;P4.EXT=EXT;P4.T={tapDrink,setTDoor,trashCanF:trashCan,ticketPuzzle,settle,lostGame,askBoxST,takeMop,lostWin,giveGP,startClean,finishClean,startBox,boxPick,deliverBox,gate,stageClear,vaultTry,caught,addItem,has,talkLF,talkGP,talkMN,talkST,startChase,pickStart,pickRelease,trashCan,doorUse,drawer,say,dlgNext,get near(){return near},get dlg(){return dlg},get trash(){return trashMesh}};
 P4.busy=()=>bagOpen||(askEl&&!askEl.hidden)||(dlg&&!dlg.hidden)||($('p4mg')&&!$('p4mg').hidden)||fading;
 
 /* ================= 진입 · 프레임 ================= */
@@ -843,7 +917,7 @@ function update(dt){
  if(pl.run&&pl.moving)S.sk.run=(S.sk.run||0)+dt*.25;
  if(S.wt<=0||S.fd<=0||S.sl<=0){S.zeroT=(S.zeroT||0)+dt;if(S.zeroT>25){faint();return}}else S.zeroT=0;
  // 수배 감소
- if(S.star>0&&NP.gd&&NP.gd.mode!=='chase'){S.calm=(S.calm||0)+dt*(S.hideT>0?3:1);if(S.hideT>0)S.hideT-=dt*.2;if(S.calm>60){S.calm=0;S.star--;B.tip(S.star?`⭐ 수배가 조금 가라앉았어요 (${S.star})`:'✅ 수배가 풀렸어요',2000)}}else S.calm=0;
+ if(S.star>0&&NP.gd&&NP.gd.mode!=='chase'){S.calm=(S.calm||0)+dt*(S.hideT>0?3:1)*(pl.x>24.2&&pl.y>5?1.5:1);if(S.hideT>0)S.hideT-=dt*.2;if(S.calm>60){S.calm=0;S.star--;B.tip(S.star?`⭐ 수배가 조금 가라앉았어요 (${S.star})`:'✅ 수배가 풀렸어요',2000)}}else S.calm=0;
  if(alarmT>0){alarmT-=dt;if(alarmT<=0)$('p4alarm').classList.remove('on')}
  for(let i=0;i<4;i++){if(laneT[i]>0){laneT[i]-=dt;FLAPS[i].visible=false;FLAPS[i].userData.sol.off=true}else{FLAPS[i].visible=true;FLAPS[i].userData.sol.off=false}}
  if(door.userData.open&&!inOffice(pl.x,pl.z)&&Math.hypot(pl.x-OFFICE.dx,pl.z-OFFICE.dz)>2.5){doorT+=dt;if(doorT>5)setDoor(0)}
@@ -873,14 +947,14 @@ function update(dt){
  const h=hourNow();
  if(pl.z<-50&&pl.y>10){if(h>=1&&h<5){pl.z=-49.6;if(!update.sh||performance.now()-update.sh>3000){update.sh=performance.now();B.tip('🚪 출구 셔터가 내려져 있어요 (새벽 1~5시)',2200)}}else if(pl.z<-52.3&&!S.cleared)stageClear()}
  // 역무실 잠입 감시
- if(inOffice(pl.x,pl.z)){const g=NP.gd;if(g&&g.mode!=='sleep'&&g.mode!=='chase'&&Math.hypot(g.x-OFFICE.dx,g.z-OFFICE.dz)<7&&guardSees(pl.x,pl.z,pl.y,9)){caught('office');return}
+ if(inOffice(pl.x,pl.z)&&(S.q.errand===dayIdx()||S.q.legitBox===dayIdx())){S.q.stCaught=1}else if(inOffice(pl.x,pl.z)){const g=NP.gd;if(g&&g.mode!=='sleep'&&g.mode!=='chase'&&Math.hypot(g.x-OFFICE.dx,g.z-OFFICE.dz)<7&&guardSees(pl.x,pl.z,pl.y,9)){caught('office');return}
   if(stOnDuty()&&NP.st&&!S.q.stCaught){S.q.stCaught=1;pl.x=10.75;pl.z=-25.8;say(NP.st,[['👮','박 역무원','손님! 거긴 직원만 들어가요! 나오세요!']]);setDoor(0)}}else S.q.stCaught=0;
  npcUpd(dt);extUpd(dt);trainUpd(dt);breadUpd();pickTick(dt);if((update.gs=(update.gs||0)+dt)>.3){update.gs=0;glowSync()}glowTick(dt);
  // 박스 들고 이동 · 떨어뜨린 박스
  // 쓰레기 줍기
  // 상호작용 찾기
  near=null;let bd=9;const fx=Math.sin(pl.ry),fz=Math.cos(pl.ry);
- const cand=INT.filter(o=>!o.inOffice||inOffice(pl.x,pl.z)).map(o=>{const L=o.dynLabel?o.dynLabel():null;return L?Object.assign({},o,{label:L}):o});
+ const cand=INT.filter(o=>(!o.inOffice||inOffice(pl.x,pl.z))&&(!o.cond||o.cond())).map(o=>{const L=o.dynLabel?o.dynLabel():null;return L?Object.assign({},o,{label:L}):o});
  if(S.job&&S.job.k==='clean')for(const m of trashMesh)cand.push({x:m.position.x,y:m.position.y,z:m.position.z,r:1.3,label:'🧹 쓰레기 줍기',pickup:1,fn:()=>{const J=S.job;if(J.hold>=bagCap()){B.tip(`✋ 손이 꽉 찼어요 (${bagCap()}개) — 쓰레기통에 먼저 버려요`,2000);return}pickupAnim(m.position.x,m.position.z,()=>{if(!S.job||trashMesh.indexOf(m)<0)return;const J2=S.job;J2.hold++;J2.spots=J2.spots.filter(i=>i!==m.userData.i);root.remove(m);trashMesh.splice(trashMesh.indexOf(m),1);B.tone('triangle',700,900,.06,.03);saveS()})}});
  for(const m of dropped)cand.push({x:m.position.x,y:m.position.y-.28,z:m.position.z,r:1.4,label:'📦 떨어진 박스 줍기',pickup:1,fn:()=>{if(S.job.carry)return;pickupAnim(m.position.x,m.position.z,()=>{if(dropped.indexOf(m)<0||S.job.carry)return;root.remove(m);dropped.splice(dropped.indexOf(m),1);S.job.carry=true;holdBox();B.tip('📦 다시 들었어요 — 조심조심',1400)})}});
  if(breadBag)cand.push({x:breadBag.x,y:0,z:breadBag.z,r:1.4,label:'🥐 빵 봉지 살펴보기',pickup:1,fn:breadBagAct});
@@ -898,7 +972,8 @@ function animAv(dt){const u=av.userData,t=performance.now()/1000;pl.ph+=dt*(pl.m
  if(pl.pose==='lie'){const L=pl.poseAt;P=Object.assign({},LIE,{crx:.01*Math.sin(t*1.2)});rx=-Math.PI/2;ry=L.ry;px=L.x;py=L.y;pz=L.z;k=Math.min(1,dt*6)}
  else if(pl.pose==='sit'){const L=pl.poseAt;P=Object.assign({},SIT,{crx:.06+.015*Math.sin(t*1.8),hx:.03*Math.sin(t*.8)});ry=L.ry;px=L.x;py=L.y;pz=L.z;k=Math.min(1,dt*8)}
  else if(pl.act){const a=pl.act,q=Math.min(1,a.t/a.dur),s=Math.sin(q*Math.PI);
-  if(a.k==='pick')P={py:-.34*s,hL:-1.05*s,hR:-.85*s,kL:1.75*s,kR:1.45*s,aL:-.55*s,aR:-.45*s,crx:.62*s,sL:-1.05*s,sR:-1.15*s,sLz:.12,sRz:.12,eL:-.35*s,eR:-.3*s,wL:-.3*s,wR:-.3*s,hx:.25*s};
+  if(a.k==='drink')P={py:-.08*s,crx:.62*s,hx:.25*s,hL:-.2*s,hR:-.2*s,kL:.4*s,kR:.4*s,sL:-1.5*s,sR:-1.5*s,sLz:-.12*s,sRz:-.12*s,eL:-1.1*s,eR:-1.1*s,wL:-.4*s,wR:-.4*s};
+  else if(a.k==='pick')P={py:-.34*s,hL:-1.05*s,hR:-.85*s,kL:1.75*s,kR:1.45*s,aL:-.55*s,aR:-.45*s,crx:.62*s,sL:-1.05*s,sR:-1.15*s,sLz:.12,sRz:.12,eL:-.35*s,eR:-.3*s,wL:-.3*s,wR:-.3*s,hx:.25*s};
   else P={sR:-1.25*s,eR:-.25*s,wR:-.2*s,crx:.08*s,sLz:.06,eL:-.14,hx:-.05*s};k=Math.min(1,dt*18)}
  else{P=walkPose(pl.ph,pl.moving,pl.run,t);
   if(!pl.g&&!pl.vault){P.hL=-.7;P.hR=-.25;P.kL=1.1;P.kR=.5;P.sL=-.6;P.sR=.4;P.eL=P.eR=-.6}
@@ -917,6 +992,9 @@ function camUpd(){B.P.pitch=clamp(B.P.pitch,-1.15,.85);const yaw=B.P.yaw,pit=B.P
 let hudT=0;
 P4.frame=function(dt){if(!P4.on)return;
  if(!B.paused&&!P4.busy())update(dt);else if(!B.paused&&dlgN){npcUpd(0)}
+ for(const L of lids){if(L&&L.userData.spin>0){L.userData.spin-=dt;const k=Math.max(0,L.userData.spin);L.rotation.y+=dt*16*k;L.position.y=6.92+Math.sin((1-k)*Math.PI)*.18}else if(L){L.position.y=6.92}}
+ for(const f of FAUC){if(f.t>0){f.t-=dt;f.st.visible=f.dr.visible=true;f.st.scale.y=.85+Math.random()*.3;f.dr.scale.setScalar(.8+Math.random()*.4)}else if(f.st.visible){f.st.visible=f.dr.visible=false}}
+ if(tDoor&&tDoor.userData.open&&Math.hypot(pl.x-24.1,pl.z+21.4)>2.6){tDoorT+=dt;if(tDoorT>6)setTDoor(0)}
  animAv(dt);camUpd();if(swirl)swirl.rotation.z+=dt*1.5;if(alarmT>0)alarmM.forEach(m=>m.material.color.setHex((performance.now()/250|0)%2?0xff3030:0x5de38a));else alarmM[0]&&alarmM[0].material.color.setHex(0x5de38a);
  hudT+=dt;if(hudT>.25){hudT=0;drawHud()}
  B.renderer.render(scene,cam)};
