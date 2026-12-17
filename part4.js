@@ -27,7 +27,7 @@ const ITEMS={
  key:{n:'역무실 열쇠',ic:'🗝️',tab:'tool',d:'밤에 잠긴 역무실 문을 열 수 있어요'},
  wallet:{n:'남의 지갑',ic:'👛',tab:'clue',d:'주인 신분증이 들어 있어요 · 분실물 센터에 맡길 수 있어요'}
 };
-const CLOTH={run:{n:'흰 런닝',ic:'🎽',cap:0},pants:{n:'사각 팬티',ic:'🩲',cap:0},hood:{n:'낡은 후드티',ic:'🧥',cap:4},slip:{n:'슬리퍼',ic:'🩴',cap:0}};
+const CLOTH={run:{n:'흰 런닝',ic:'🎽',cap:0},pants:{n:'사각 팬티',ic:'🩲',cap:0},hood:{n:'낡은 후드티',ic:'🧥',cap:4},jeans:{n:'낡고 찢어진 청바지',ic:'👖',cap:2},slip:{n:'슬리퍼',ic:'🩴',cap:0}};
 const TABS=[['food','🍞 먹을 것'],['tool','🔧 도구'],['wear','👕 옷'],['clue','📜 단서'],['skill','⭐ 능력']];
 const SK=[['run','🏃 체력','달리기 · 계단 오르기'],['hand','🤏 손재주','소매치기 · 슬쩍하기'],['talk','💬 말솜씨','대화 · 설득'],['work','🛠️ 노동','아르바이트'],['good','🌱 선행','쓰레기 줍기 · 착한 일']];
 const WEAR=[['head','머리'],['top','상의'],['bottom','하의'],['feet','신발'],['bag','가방']];
@@ -136,7 +136,7 @@ function paintSkin(o){const c=document.createElement('canvas');c.width=64;c.heig
  const bs=o.botStyle||'pants';P(0,16,16,16,SKc);
  if(bs==='briefs'){const BR=hex(o.brief||0xcfe0f4);P(0,20,16,4,BR);P(0,20,16,1,'#f4f4f4');P(4,16,4,4,BR);P(0,30,16,2,shd(SKc,.9));P(8,16,4,4,shd(SKc,.85))}
  else if(bs==='skirt'){P(0,20,16,5,BOT);P(4,16,4,4,BOT);P(0,30,16,2,hex(o.shoe||0x222222));P(8,16,4,4,hex(o.shoe||0x222222))}
- else{P(0,20,16,10,BOT);P(4,16,4,4,BOT);P(0,30,16,2,hex(o.shoe||0x222222));P(8,16,4,4,shd(hex(o.shoe||0x222222),.8));if(o.jeans){P(4,22,1,6,shd(BOT,1.15));P(0,26,16,1,shd(BOT,.85))}}
+ else{P(0,20,16,10,BOT);P(4,16,4,4,BOT);P(0,30,16,2,hex(o.shoe||0x222222));P(8,16,4,4,shd(hex(o.shoe||0x222222),.8));if(o.jeans){P(4,22,1,6,shd(BOT,1.15));P(0,26,16,1,shd(BOT,.85))}if(o.torn){P(1,24,2,2,SKc);P(9,25,3,1,SKc);P(1,23,2,1,'#e8eef6');P(9,24,3,1,'#e8eef6');P(1,26,2,1,'#e8eef6');P(6,21,1,2,SKc);P(13,22,2,1,SKc);P(0,29,16,1,shd(BOT,1.25))}}
  if(o.coatLong){P(0,20,16,4,TOP)}
  if(o.slip){P(0,31,16,1,'#3a7ad0');P(8,16,4,4,'#3a7ad0');P(5,30,2,1,'#3a7ad0')}
  const im=x.getImageData(0,0,64,32),d=im.data;for(let i=0;i<64*32;i++){const k=.94+rnd(i*1.7+(o.sd||0))*.1;d[i*4]*=k;d[i*4+1]*=k;d[i*4+2]*=k}x.putImageData(im,0,0);
@@ -291,7 +291,7 @@ function rigExtras(o,r){const P=PXS,sk=hex(o.skin),HR=hex(o.hair||'#222');
    [.45*P,3.2*P,.35*P,W,-1*P,5.2*P,2.15*P],[.45*P,3.2*P,.35*P,W,1*P,5.1*P,2.15*P],[.7*P,.6*P,.5*P,'#cfcfcf',-1*P,3.45*P,2.2*P],[.7*P,.6*P,.5*P,'#cfcfcf',1*P,3.35*P,2.2*P]]));
   r.pelvis.add(partMesh([[5.8*P,2.6*P,.7*P,md,0,2.2*P,2.15*P],[5.8*P,.4*P,.8*P,dk,0,3.4*P,2.2*P],[.4*P,2.2*P,.8*P,dk,-2.75*P,2.1*P,2.2*P],[.4*P,2.2*P,.8*P,dk,2.75*P,2.1*P,2.2*P],[8.3*P,1*P,4.3*P,dk,0,.4*P,0]]));
   for(const A of[r.LA,r.RA]){A.el.add(partMesh([[3.9*P,1.1*P,3.9*P,lt,0,.05*P,0],[3.9*P,1*P,3.9*P,dk,0,-3.4*P,0],[3.7*P,.35*P,3.7*P,shd(C,.66),0,-3.95*P,0]]))}}
- for(const Lg of[r.L,r.R]){Lg.knee.add(partMesh([[3.9*P,1.1*P,3.9*P,o.botStyle==='briefs'?shd(sk,.92):shd(hex(o.bot||0x333333),1.05),0,0,.1*P]]));
+ for(const Lg of[r.L,r.R]){Lg.knee.add(partMesh([[3.9*P,1.1*P,3.9*P,o.botStyle==='briefs'||o.torn?shd(sk,.92):shd(hex(o.bot||0x333333),1.05),0,0,.1*P]]));
   if(o.slip)Lg.ank.add(partMesh([[4.4*P,.7*P,6.6*P,'#f2f2f2',0,-2.05*P,.9*P],[4.5*P,1*P,1.8*P,'#3a7ad0',0,-1.3*P,2.2*P],[4.5*P,.4*P,1.9*P,'#2a5aa8',0,-.75*P,2.2*P]]));
   else if(o.botStyle!=='briefs')Lg.ank.add(partMesh([[4.3*P,.6*P,6.5*P,'#e8e8e8',0,-2.05*P,.9*P]]))}}
 const POSE0={ab:0,py:0,pry:0,prx:0,crx:0,cry:0,hL:0,hR:0,kL:0,kR:0,aL:0,aR:0,sL:0,sR:0,sLz:0,sRz:0,eL:0,eR:0,wL:0,wR:0,hx:0,hy:0};
@@ -311,6 +311,7 @@ function walkPose(ph,moving,run,t){const s=Math.sin(ph),c=Math.cos(ph);if(moving
   sL:A*.85*s,sR:-A*.85*s,sLz:.08,sRz:.08,eL:-(run?1.25:.3)-.2*Math.max(0,-s),eR:-(run?1.25:.3)-.2*Math.max(0,s),hx:run?-.12:0}}
 const SIT={ab:1,py:.45-12*PXS,hL:-1.5,hR:-1.5,kL:1.5,kR:1.5,aL:.05,aR:.05,crx:.06,sL:-.35,sR:-.35,sLz:.1,sRz:.1,eL:-.7,eR:-.7};
 const FLOORSIT={ab:1,py:.12-12*PXS,hL:-1.45,hR:-1.45,kL:.45,kR:.45,crx:.12,sL:-.5,sR:-.5,sLz:.15,sRz:.15,eL:-.5,eR:-.5};
+const SQUAT={ab:1,py:.36-12*PXS,hL:-1.75,hR:-1.6,kL:2.35,kR:2.25,aL:-.55,aR:-.5,crx:.42,prx:.08,sL:-.85,sR:-.8,sLz:.18,sRz:.18,eL:-.55,eR:-.6,wL:-.2,wR:-.2,hx:-.28};
 const LIE={hL:-.12,hR:-.12,kL:.35,kR:.35,sLz:.12,sRz:.12,eL:-.15,eR:-.15,hx:-.15};
 
 /* ================= 역 만들기 ================= */
@@ -557,7 +558,7 @@ let av=null,boxHeld=null;
 function playerLook(){let C={};try{C=JSON.parse(localStorage.getItem('bw_cust')||'{}')}catch(_){}
  const st=C.style|0,top=S.wear.top,bot=S.wear.bottom;
  return{skin:C.skin||'#ecb890',hair:C.hair||'#16120f',eye:C.eye||'#2a1a10',hs:st===1?'long':st===2?'pony':st===3?'messy':'short',beard:(C.beard|0)>0?(C.beard===3?'#eeeeee':C.hair||'#16120f'):null,
-  top:top==='hood'?0x8a8f99:0xf4f4f0,topStyle:top==='hood'?'hood':'tank',botStyle:bot==='pants'?'briefs':'pants',brief:0xcfe0f4,bot:0x2a3a5a,slip:S.wear.feet==='slip',sd:7,cute:1,hair3d:1,hoodie:top==='hood'}}
+  top:top==='hood'?0x8a8f99:0xf4f4f0,topStyle:top==='hood'?'hood':'tank',botStyle:bot==='jeans'?'pants':'briefs',brief:0xcfe0f4,bot:bot==='jeans'?0x4d6f9e:0x2a3a5a,jeans:bot==='jeans',torn:bot==='jeans',shoe:S.wear.feet==='slip'?0x2d6fb7:(C.skin||'#ecb890'),slip:S.wear.feet==='slip',sd:7,cute:1,hair3d:1,hoodie:top==='hood'}}
 function refreshAv(){if(!av)return;const held=!!boxHeld;if(boxHeld){boxHeld.parent.remove(boxHeld);boxHeld=null}scene.remove(av);av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,real:false,headS:.93}));scene.add(av);if(held)holdBox()}
 function boxHit(x,z,feet,top,st){for(const b of SOL){if(b.off||x+PR<=b.x0||x-PR>=b.x1||z+PR<=b.z0||z-PR>=b.z1)continue;if(b.y1>feet+st&&b.y0<top)return true}return false}
 function groundAt(x,z,feet){let g=-60;for(const b of SOL){if(b.off||x+PR<=b.x0||x-PR>=b.x1||z+PR<=b.z0||z-PR>=b.z1)continue;if(b.y1<=feet+.55&&b.y1>g)g=b.y1}return g}
@@ -844,13 +845,14 @@ const inGateOK=p=>!Array.isArray(p)||p[1]<3||p[2]>-28.8;
 let trashMesh=[];const TSPOT=[[-20,0,-2],[-10,0,1],[0,0,2.4],[10,0,-1.6],[22,0,1.5],[-28,0,1],[-12,6,-19],[6,6,-20.4],[15,6,-26],[-6,6,-27],[18,6,-19.5],[-13,6,-26.5],[0,6,-24],[-4,6,-22],[12,6,-23]];
 function startClean(n){const G=['👮','박 역무원'];S.job={k:'clean',done:0,hold:0,until:S.t+240,spots:[]};const amb=(S.litter||[]).filter(inGateOK).slice(0,10);S.litter=[];const pool=TSPOT.map((p,i)=>i).sort(()=>Math.random()-.5).slice(0,Math.max(0,7-amb.length));S.job.spots=[...amb,...pool];spawnTrash();saveS();
  say(n,[[...G,'오, 해 주시게요? 고마워요! 역 바닥에 반짝이는 쓰레기 10개를 주워서 쓰레기통에 버려 주세요.'],[...G,'4시간 안에 끝내면 800원 드릴게요. 적다고요? 역 예산이 빠듯해서요… 손에 들 수 있는 만큼만 들 수 있으니까, 중간중간 쓰레기통에 비우세요!']])}
-function spawnTrash(){clearTrashMesh();const L=S.job&&S.job.k==='clean'?S.job.spots:(S.litter||[]);for(const i of L){const ar=Array.isArray(i),[x,y,z]=ar?i:TSPOT[i];const col=[0xd0d0d0,0xf2f2f2,0xc8323a,0x2d6fb7,0x2fa84f][ar?Math.abs(Math.round(x*7+z*3))%5:i%4];const m=partMesh([[.22,.3,.22,col,0,.15,0],[.26,.04,.26,0xffffff,0,.32,0]]);m.position.set(x,y,z);m.userData.i=i;root.add(m);trashMesh.push(m)}}
+function addTrashMesh(i){const ar=Array.isArray(i),[x,y,z]=ar?i:TSPOT[i];const col=[0xd0d0d0,0xf2f2f2,0xc8323a,0x2d6fb7,0x2fa84f][ar?Math.abs(Math.round(x*7+z*3))%5:i%4];const m=partMesh([[.22,.3,.22,col,0,.15,0],[.26,.04,.26,0xffffff,0,.32,0]]);m.position.set(x,y,z);m.userData.i=i;root.add(m);trashMesh.push(m);return m}
+function spawnTrash(){clearTrashMesh();const L=S.job&&S.job.k==='clean'?S.job.spots:(S.litter||[]);for(const i of L)addTrashMesh(i)}
 let litT=25,dirtV=-1,dirtMesh=null,sparks=[];
 function litterDrop(){const J=S.job&&S.job.k==='clean'?S.job:null;
  const cands=EXT.filter(e=>(e.mode==='in'||e.mode==='out'||e.mode==='wander')&&(Math.abs(e.y-6)<.05&&e.z<-17.8&&e.z>-28.6&&Math.abs(e.x)<23&&!(e.x>7.8&&e.x<13.8&&e.z<-26.8)||Math.abs(e.y)<.05&&e.z>-4.5&&e.z<3&&Math.abs(e.x)<33));
  let e=cands[Math.floor(Math.random()*cands.length)],pos;
  if(e)pos=[+(e.x+(Math.random()-.5)*.4).toFixed(2),Math.abs(e.y-6)<.1?6:0,+(e.z+(Math.random()-.5)*.4).toFixed(2)];else if(J){const f=TSPOT[Math.floor(Math.random()*TSPOT.length)];pos=[f[0]+(Math.random()-.5),f[1],f[2]+(Math.random()-.5)]}else return;
- if(J)J.spots.push(pos);else{S.litter=S.litter||[];S.litter.push(pos)}spawnTrash();const m=trashMesh[trashMesh.length-1];if(m){m.userData.fall=1;m.position.y+=1.1}
+ if(J)J.spots.push(pos);else{S.litter=S.litter||[];S.litter.push(pos)}const m=addTrashMesh(pos);if(m){m.userData.fall=1;m.position.y+=1.1}
  if(e&&Math.hypot(pl.x-e.x,pl.z-e.z)<12&&Math.abs(pl.y-e.y)<3){B.tip(J?'🚯 지나가던 행인이 쓰레기를 툭 버리고 갔어요 — 주워서 버려요!':'🚯 지나가던 행인이 쓰레기를 툭 버리고 갔어요…',2000);B.tone('triangle',420,300,.08,.02)}saveS()}
 function litterTick(dt){for(const m of trashMesh)if(m.userData.fall>0){m.userData.fall-=dt*2.5;m.position.y-=dt*2.75;if(m.userData.fall<=0){m.userData.fall=0;const p=m.userData.i;if(Array.isArray(p))m.position.y=p[1]}}
  litT-=dt;if(litT<=0){const J=S.job&&S.job.k==='clean'?S.job:null;
@@ -889,7 +891,7 @@ function buildDirt(){const t=cvTex(128,128,(c,W,H)=>{for(let i=0;i<14;i++){const
  const R=()=>Math.random();for(let i=0;i<16;i++)add((R()-.5)*44,6.012,-18.5-R()*20,.8+R()*1.4,.8+R()*1.4);for(let i=0;i<8;i++)add((R()-.5)*60,.012,-3.8+R()*6.6,.8+R()*1.4,.8+R()*1.2);
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);
  dirtMesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,opacity:0,polygonOffset:true,polygonOffsetFactor:-2}));dirtMesh.userData.dyn=1;dirtMesh.renderOrder=1;root.add(dirtMesh)}
-function pickTrash(m){const J=S.job;if(J.hold>=bagCap()){B.tip(`✋ 손이 꽉 찼어요 (${bagCap()}개) — 쓰레기통에 먼저 버려요`,2000);return}pickupAnim(m.position.x,m.position.z,()=>{if(!S.job||trashMesh.indexOf(m)<0)return;const J2=S.job;J2.hold++;J2.spots=J2.spots.filter(i=>i!==m.userData.i&&!(Array.isArray(i)&&Array.isArray(m.userData.i)&&i[0]===m.userData.i[0]&&i[2]===m.userData.i[2]));root.remove(m);trashMesh.splice(trashMesh.indexOf(m),1);B.tone('triangle',700,900,.06,.03);saveS()})}
+function pickTrash(m){const J=S.job;if(J.hold>=bagCap()){B.tip(`✋ 손이 꽉 찼어요 (${bagCap()}개) — 쓰레기통에 먼저 버려요`,2000);return}const px0=m.position.x,pz0=m.position.z;if(pl.act&&pl.act.k==='reach')pl.act=null;if(!pickupAnim(px0,pz0,()=>{if(!S.job)return;if(trashMesh.indexOf(m)<0){const alt=trashMesh.find(t=>Math.hypot(t.position.x-px0,t.position.z-pz0)<.5);if(!alt)return;m=alt}const J2=S.job;J2.hold++;J2.spots=J2.spots.filter(i=>i!==m.userData.i&&!(Array.isArray(i)&&Array.isArray(m.userData.i)&&i[0]===m.userData.i[0]&&i[2]===m.userData.i[2]));root.remove(m);trashMesh.splice(trashMesh.indexOf(m),1);B.tone('triangle',700,900,.06,.03);B.tip(`🧹 쓰레기를 주웠어요 — 손에 ${J2.hold}/${bagCap()}개`,1200);saveS()}))B.tip('🧹 잠깐만요… 하던 동작이 끝나면 다시 X',1000)}
 function clearTrashMesh(){for(const m of trashMesh)root.remove(m);trashMesh=[]}
 function clearJobs(){clearTrashMesh();if(boxHeld){boxHeld.parent.remove(boxHeld);boxHeld=null}freight.visible=false;dropped.forEach(m=>root.remove(m));dropped=[]}
 function finishClean(n){const G=['👮','박 역무원'];const late=S.t>S.job.until;const pay=late?400:800;S.money+=pay;S.sk.work+=50;S.sk.good+=30;S.q.cleanDay=dayIdx();S.q.cleaned=(S.q.cleaned||0)+1;S.job=null;clearJobs();S.litter=[];S.cleanAt=S.t;S.cleanUntil=S.t+360;sparkleFloor();saveS();
@@ -991,8 +993,8 @@ function lostGame(){const IT=[['📚','책'],['✏️','필통'],['🎧','이어
  const end=(win)=>{clearInterval(tm);el.innerHTML=`<div class="bx"><h3>${win?'🎉 정리 완료!':'😅 아깝다!'}</h3><div class="itm">${win?'🧥':'📦'}</div><div class="nm">${done}/5명에게 돌려줬어요</div><div class="dw" style="grid-template-columns:1fr"><button data-r="1">${win?'옷 받기':'다시 도전'}</button>${win?'':'<button data-r="0">그만두기</button>'}</div></div>`;
   el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{el.hidden=true;if(win)lostWin();else if(b.dataset.r==='1')lostGame()})};
  newOrder()}
-function lostWin(){const n=NP.lf,G=['📦','분실물 직원'];S.q.lf1=1;S.wear.top='hood';S.wear.feet='slip';S.sk.work+=30;S.sk.good+=20;refreshAv();saveS();
- say(n,[[...G,'와, 덕분에 다 끝났어요! 약속대로 이거 드릴게요. 주인 없는 지 1년이 넘은 옷이에요.'],['🧥','낡은 후드티 · 슬리퍼를 입었어요!','주머니가 4칸 늘었어요 (2→6칸) · 이제 시민들이 피하지 않고 매점도 이용할 수 있어요'],[...G,'아 참, 정리하다 보니 몇 달째 안 찾아간 신분증이 하나 있던데… 주인 이름이 김정기 씨였나? 아는 분 있으면 알려 주세요.']]);B.tone('triangle',523,1046,.4,.05)}
+function lostWin(){const n=NP.lf,G=['📦','분실물 직원'];S.q.lf1=1;S.wear.top='hood';S.wear.bottom='jeans';S.wear.feet='slip';S.sk.work+=30;S.sk.good+=20;refreshAv();saveS();
+ say(n,[[...G,'와, 덕분에 다 끝났어요! 약속대로 이거 드릴게요. 주인 없는 지 1년이 넘은 옷이에요.'],['🧥','낡은 후드티 · 찢어진 청바지 · 슬리퍼를 입었어요!','주머니가 6칸 늘었어요 (2→8칸) · 이제 시민들이 피하지 않고 매점도 이용할 수 있어요'],[...G,'아 참, 정리하다 보니 몇 달째 안 찾아간 신분증이 하나 있던데… 주인 이름이 김정기 씨였나? 아는 분 있으면 알려 주세요.']]);B.tone('triangle',523,1046,.4,.05)}
 
 /* --- 역무실 · 소화기함 · 발권기 · 자판기 · 쓰레기통 --- */
 let doorT=0;
@@ -1155,8 +1157,8 @@ function reachAnim(){if(!pl.act)pl.act={k:'reach',t:0,dur:.38,touch:.2,fired:1}}
 function actTick(dt){const a=pl.act;if(!a)return;a.t+=dt;if(!a.fired&&a.t>=a.touch){a.fired=1;try{a.fn&&a.fn()}catch(e){console.error(e)}}if(a.t>=a.dur){pl.act=null;try{a.done&&a.done()}catch(e){console.error(e)}}}
 const BENCH=[[-19.4,-16.6,0,-4.35,0],[-7.4,-4.6,0,-4.35,0],[4.6,7.4,0,-4.35,0],[16.6,19.4,0,-4.35,0],[-5.8,-2.2,6,-21.75,0],[2.2,5.8,6,-21.75,0]];
 function nearBench(){let best=null,bd=1.9;for(const b of BENCH){const x=clamp(pl.x,b[0]+.3,b[1]-.3),d=Math.hypot(pl.x-x,pl.z-b[3]);if(d<bd&&Math.abs(pl.y-b[2])<1){bd=d;best={x,y:b[2],z:b[3],ry:b[4],b}}}if(best){for(const e of EXT)if(e.mode==='sit'&&Math.hypot(e.x-best.x,e.z-best.z)<.7){best.x+=best.x<e.x?-.75:.75;if(best.x<best.b[0]+.3||best.x>best.b[1]-.3)return null}}return best}
-function sitToggle(){if(pl.pose==='sit'){standUp();return}if(pl.pose||pl.act)return;if(S.job&&S.job.carry){placeBox();return}
- const b=nearBench();if(!b){B.tip('🪑 벤치 가까이에서 A를 누르면 앉을 수 있어요',1800);return}
+function sitToggle(){if(pl.pose==='sit'||pl.pose==='squat'){standUp();return}if(pl.pose||pl.act)return;if(S.job&&S.job.carry){placeBox();return}
+ const b=nearBench();if(!b){if(!pl.g)return;pl.pose='squat';pl.poseAt={x:pl.x,y:pl.y,z:pl.z,ry:pl.ry,wx:pl.x,wy:pl.y,wz:pl.z};pl.run=false;runLbl();B.tone('triangle',260,200,.08,.03);if($('bSit'))$('bSit').textContent='일어나기';return}
  pl.pose='sit';pl.poseAt={x:b.x,y:b.y,z:b.z-.12,ry:b.ry};B.P.yaw=b.ry+.35;B.P.pitch=-.22;pl.x=b.x;pl.z=b.z+.5;pl.ry=b.ry;pl.run=false;runLbl();B.tone('triangle',300,220,.1,.03);
  if($('bSit'))$('bSit').textContent='일어나기';B.tip('🪑 벤치에 앉았어요 — A(일어나기)나 이동하면 일어나요 · X로 누워서 잘 수 있어요',2600)}
 function standUp(){if(!pl.pose)return;const was=pl.pose;pl.pose=null;if(was==='sit'){pl.x=pl.poseAt.x+Math.sin(pl.poseAt.ry)*.55;pl.z=pl.poseAt.z+Math.cos(pl.poseAt.ry)*.55;pl.y=pl.poseAt.y}else{pl.x=pl.poseAt.wx;pl.z=pl.poseAt.wz;pl.y=pl.poseAt.wy}if($('bSit'))$('bSit').textContent='앉기';B.tone('triangle',220,320,.1,.03)}
@@ -1189,7 +1191,7 @@ function soon(m){B.tip(m,2800);B.tone('sine',440,520,.08,.03)}
 function useHot(){const k=S.hot[sel];if(!k){B.tip('✋ 손에 든 게 없어요 — 가방에서 물건을 골라 하단 칸에 등록해요',2200);return}const it=ITEMS[k];if(it&&it.use)it.use();else if(it)B.tip(`${it.ic} ${it.n} — ${it.d}`,2200)}
 function useLQ(){if(!S.lq||!ITEMS[S.lq]){B.tip('🎮 L은 비어 있어요 — 가방에서 먹을 것을 고르고 「L 단축키 설정」을 눌러요',2600);return}const it=ITEMS[S.lq];if(it.use)it.use()}
 function useZL(){if(!S.zl||!ITEMS[S.zl]){B.tip('🎮 ZL은 비어 있어요 — 가방에서 먹을 것을 고르고 「ZL 단축키 설정」을 눌러요',2600);return}const it=ITEMS[S.zl];if(it.use)it.use()}
-function act(){if(pl.act)return;if(pl.pose==='lie')return;if(S.job&&S.job.carry&&!(near&&near.deliver)){placeBox();return}if(near){if(!near.pickup)sfx('ui');if(!near.npc&&!near.pickup&&!near.pick)reachAnim();near.fn();return}B.tip('✋ 주변에 할 수 있는 게 없어요',1200)}
+function act(){if(pl.act)return;if(pl.pose==='lie')return;if(pl.pose==='squat')standUp();if(S.job&&S.job.carry&&!(near&&near.deliver)){placeBox();return}if(near){if(!near.pickup)sfx('ui');if(!near.npc&&!near.pickup&&!near.pick)reachAnim();near.fn();return}B.tip('✋ 주변에 할 수 있는 게 없어요',1200)}
 function dodge(){if(pl.dcd>0||!pl.g||(S.job&&S.job.carry))return;pl.dash=.28;pl.dcd=1.1;B.tone('triangle',260,140,.12,.04)}
 const P4=window.P4={on:false};
 P4.btn=(k,down)=>{if(!P4.on)return;if(askEl&&!askEl.hidden)return;if($('p4mg')&&!$('p4mg').hidden)return;if(fading)return;
@@ -1219,12 +1221,12 @@ P4.prevRender=function(dt,x,y,w,h){try{if(!S)S=loadS();const R=B.renderer;
  if(key!==PV.key){PV.key=key;if(PV.av)PV.sc.remove(PV.av);PV.av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,headS:.93}));PV.av.rotation.order='YXZ';PV.sc.add(PV.av)}
  PV.t+=dt;PV.av.rotation.y=Math.sin(PV.t*.6)*.6;setPose(PV.av.userData,walkPose(0,false,false,PV.t),1);
  PV.cm.aspect=w/h;PV.cm.updateProjectionMatrix();R.setScissorTest(true);R.setScissor(x,innerHeight-y-h,w,h);R.setViewport(x,innerHeight-y-h,w,h);R.clearDepth();R.render(PV.sc,PV.cm);R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight)}catch(e){console.error(e)}};
-P4.dbg=()=>pl;P4.S=()=>S;P4.NP=NP;P4.EXT=EXT;P4.T={releaseJail:()=>releaseJail(),bell:()=>bell(),spawnTrash:()=>spawnTrash(),giveID:n=>giveID(n),talkLF:n=>talkLF(n),stealShop:()=>stealShop(),vaultTry:()=>vaultTry(),pickFail:()=>pickFail(),setPick:(e)=>{pick={e,t:0,gw:.2,c:.5,sp:1}},tapDrink,setTDoor,trashCanF:trashCan,ticketPuzzle,settle,lostGame,askBoxST,takeMop,lostWin,giveGP,startClean,finishClean,startBox,boxPick,deliverBox,gate,stageClear,vaultTry,caught,addItem,has,talkLF,talkGP,talkMN,talkST,startChase,pickStart,pickRelease,trashCan,doorUse,drawer,say,dlgNext,get near(){return near},get dlg(){return dlg},get trash(){return trashMesh}};
+P4.dbg=()=>pl;P4.S=()=>S;P4.NP=NP;P4.EXT=EXT;P4.T={litterDrop:()=>litterDrop(),releaseJail:()=>releaseJail(),bell:()=>bell(),spawnTrash:()=>spawnTrash(),giveID:n=>giveID(n),talkLF:n=>talkLF(n),stealShop:()=>stealShop(),vaultTry:()=>vaultTry(),pickFail:()=>pickFail(),setPick:(e)=>{pick={e,t:0,gw:.2,c:.5,sp:1}},tapDrink,setTDoor,trashCanF:trashCan,ticketPuzzle,settle,lostGame,askBoxST,takeMop,lostWin,giveGP,startClean,finishClean,startBox,boxPick,deliverBox,gate,stageClear,vaultTry,caught,addItem,has,talkLF,talkGP,talkMN,talkST,startChase,pickStart,pickRelease,trashCan,doorUse,drawer,say,dlgNext,get near(){return near},get dlg(){return dlg},get trash(){return trashMesh}};
 P4.busy=()=>bagOpen||(askEl&&!askEl.hidden)||(dlg&&!dlg.hidden)||($('p4mg')&&!$('p4mg').hidden)||fading;
 
 /* ================= 진입 · 프레임 ================= */
 let built=false,saveT=0,lastLbl='';
-P4.enter=function(){S=loadS();try{if(has('pass')){takeItem('pass',cnt('pass'));if(!S.q.idGiven&&!has('idcard'))addItem('idcard',1,true);S.q.idGot=1}S.litter=(S.litter||[]).filter(inGateOK);if(S.job&&S.job.k==='clean')S.job.spots=S.job.spots.map(p=>inGateOK(p)?p:Math.floor(Math.random()*TSPOT.length))}catch(_){}if(!built){build();mkUI();av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,real:false,headS:.93}));scene.add(av);spawnCore();train=mkTrain();built=true}
+P4.enter=function(){S=loadS();try{if(S.q.lf1&&S.wear.top==='hood'&&S.wear.bottom==='pants')S.wear.bottom='jeans';if(has('pass')){takeItem('pass',cnt('pass'));if(!S.q.idGiven&&!has('idcard'))addItem('idcard',1,true);S.q.idGot=1}S.litter=(S.litter||[]).filter(inGateOK);if(S.job&&S.job.k==='clean')S.job.spots=S.job.spots.map(p=>inGateOK(p)?p:Math.floor(Math.random()*TSPOT.length))}catch(_){}if(!built){build();mkUI();av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,real:false,headS:.93}));scene.add(av);spawnCore();train=mkTrain();built=true}
  S.in=1;pl.x=S.x;pl.y=S.y;pl.z=S.z;pl.ry=S.ry;pl.vy=0;pl.run=false;B.P.yaw=pl.ry+Math.PI;B.P.pitch=-.12;refreshAv();
  if(!S.job)spawnTrash();if(S.job){if(S.job.k==='clean')spawnTrash();if(S.job.k==='box'){freight.visible=true;freight.children.forEach((b,i)=>b.visible=i<S.job.left);if(S.job.carry)holdBox();dropped.forEach(m=>root.remove(m));dropped=[];(S.job.drop||[]).forEach(d=>boxMesh(d[0],d[1],d[2],d[3]||0))}}
  hud.hidden=false;setLabels(true);drawBar();drawHud();P4.on=true;saveS();
@@ -1253,7 +1255,7 @@ function update(dt){
  // 이동
  const K=B.keys,j=B.joy,yaw=B.P.yaw;
  actTick(dt);
- if(pl.pose==='sit'){const jm=Math.hypot(B.joy.x,B.joy.y)+(B.keys.KeyW||B.keys.KeyS||B.keys.KeyA||B.keys.KeyD?1:0);if(jm>.35)standUp()}
+ if(pl.pose==='sit'||pl.pose==='squat'){const jm=Math.hypot(B.joy.x,B.joy.y)+(B.keys.KeyW||B.keys.KeyS||B.keys.KeyA||B.keys.KeyD?1:0);if(jm>.35)standUp()}
  if(pl.act||pl.pose){pl.moving=0;pl.vy=0}
  else if(pl.vault){const v=pl.vault;v.t+=dt/.55;const k=Math.min(1,v.t);pl.x=v.x0+(v.x1-v.x0)*k;pl.z=v.z0+(v.z1-v.z0)*k;pl.y=6+Math.sin(k*Math.PI)*1.1;pl.moving=1;if(k>=1){pl.vault=null;pl.y=6;S.exitBy='jump';crimeGate(2,1)}}
  else if(pl.stun>0){pl.stun-=dt;pl.moving=0}
@@ -1289,9 +1291,9 @@ function update(dt){
  if(breadBag)cand.push({x:breadBag.x,y:0,z:breadBag.z,r:1.4,label:'🥐 빵 봉지 살펴보기',pickup:1,fn:breadBagAct});
  const mn=NP.mn;if(mn&&mn.here&&mn.turned&&!(S.job&&S.job.carry))cand.push({x:-19.2,y:6,z:-20.6,r:1.9,label:'🤏 진열대 빵 슬쩍하기',fn:stealShop,pri:1});
  for(const o of cand){const ddx=o.x-pl.x,ddz=o.z-pl.z,d=Math.hypot(ddx,ddz);if(d>o.r||Math.abs(o.y-pl.y)>1.6)continue;const sc=d-(d>.01?(ddx*fx+ddz*fz)/d:1)*.6-(o.pri||0)*.3;if(sc<bd){bd=sc;near=o}}
- {const nn=nearNPC();if(nn&&!(near&&near.trash&&Math.hypot(near.x-pl.x,near.z-pl.z)<1.2)&&(!near||Math.hypot(nn.x-pl.x,nn.z-pl.z)<Math.hypot(near.x-pl.x,near.z-pl.z)+(nn===NP.gp?1.6:.4)))near={x:nn.x,z:nn.z,npc:1,label:'대화 — '+nn.name.replace(/^\S+\s/,''),fn:()=>nn.talk(nn)}}
- if(!pick){const pt=pickTarget();if(pt&&(!near||bd>.6))near={x:pt.x,z:pt.z,label:'🤏 소매치기 (X 길게 누르기)',pick:pt,fn:()=>{}}}
- let lb=near?'✖ X · '+near.label:'';if(!pl.pose&&!near&&nearBench())lb='Ⓐ A · 벤치에 앉기  ·  ✖ X · 눕기';if(S.job&&S.job.carry&&!pl.pose)lb=near&&near.deliver?'✖ X · 📦 매점에 배달하기':'✖ X · 📦 박스 내려놓기';if(pl.pose==='sit')lb='Ⓐ A · 일어나기  ·  ✖ X · 누워서 자기';if(lb!==lastLbl){lastLbl=lb;prompt.textContent=lb;prompt.classList.toggle('on',!!lb)}
+ {const nn=nearNPC();if(nn&&!(near&&near.trash)&&(!near||Math.hypot(nn.x-pl.x,nn.z-pl.z)<Math.hypot(near.x-pl.x,near.z-pl.z)+(nn===NP.gp?1.6:.4)))near={x:nn.x,z:nn.z,npc:1,label:'대화 — '+nn.name.replace(/^\S+\s/,''),fn:()=>nn.talk(nn)}}
+ if(!pick&&!(near&&near.trash)){const pt=pickTarget();if(pt&&(!near||bd>.6))near={x:pt.x,z:pt.z,label:'🤏 소매치기 (X 길게 누르기)',pick:pt,fn:()=>{}}}
+ let lb=near?'✖ X · '+near.label:'';if(pl.pose==='squat')lb='Ⓐ A · 일어나기'+(near?'  ·  ✖ X · '+near.label:'');if(!pl.pose&&!near&&nearBench())lb='Ⓐ A · 벤치에 앉기  ·  ✖ X · 눕기';if(S.job&&S.job.carry&&!pl.pose)lb=near&&near.deliver?'✖ X · 📦 매점에 배달하기':'✖ X · 📦 박스 내려놓기';if(pl.pose==='sit')lb='Ⓐ A · 일어나기  ·  ✖ X · 누워서 자기';if(lb!==lastLbl){lastLbl=lb;prompt.textContent=lb;prompt.classList.toggle('on',!!lb)}
  if(S.job&&S.job.k==='clean'&&S.t>S.job.until+60&&!S.job.late){S.job.late=1;B.tip('⏰ 청소 시간이 지났어요 — 박 역무원에게 가면 절반은 받을 수 있어요',2800)}
  saveT+=dt;if(saveT>5){saveT=0;S.x=pl.x;S.y=pl.y;S.z=pl.z;S.ry=pl.ry;saveS()}
 }
@@ -1299,6 +1301,7 @@ function lerpAng(a,b,t){let d=b-a;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)
 function animAv(dt){const u=av.userData,t=performance.now()/1000;pl.ph+=dt*(pl.moving?(pl.run?10.9:8.1)*(av.userData.real?.82:1):0);let k=Math.min(1,dt*(pl.run?18:12));let P;
  av.rotation.order='YXZ';let rx=0,ry=pl.ry,px=pl.x,py=pl.y,pz=pl.z;
  if(pl.pose==='lie'){const L=pl.poseAt;P=Object.assign({},LIE,{crx:.01*Math.sin(t*1.2)});rx=-Math.PI/2;ry=L.ry;px=L.x;py=L.y;pz=L.z;k=Math.min(1,dt*6)}
+ else if(pl.pose==='squat'){const L=pl.poseAt;P=Object.assign({},SQUAT,{crx:.42+.02*Math.sin(t*1.6),hx:-.28+.04*Math.sin(t*.7)});ry=L.ry;px=L.x;py=L.y;pz=L.z;k=Math.min(1,dt*9)}
  else if(pl.pose==='sit'){const L=pl.poseAt;P=Object.assign({},SIT,{crx:.06+.015*Math.sin(t*1.8),hx:.03*Math.sin(t*.8)});ry=L.ry;px=L.x;py=L.y;pz=L.z;k=Math.min(1,dt*8)}
  else if(pl.act){const a=pl.act,q=Math.min(1,a.t/a.dur),s=Math.sin(q*Math.PI);
   if(a.k==='drink')P={py:-.08*s,crx:.62*s,hx:.25*s,hL:-.2*s,hR:-.2*s,kL:.4*s,kR:.4*s,sL:-1.5*s,sR:-1.5*s,sLz:-.12*s,sRz:-.12*s,eL:-1.1*s,eR:-1.1*s,wL:-.4*s,wR:-.4*s};
