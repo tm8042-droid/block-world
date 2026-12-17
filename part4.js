@@ -323,7 +323,7 @@ function sign(txt,sub,x,y,z,ry,w,h,bg,fg){const H=Math.round(512*h/w);const t=cv
 function lightStrip(x0,x1,z,y){bx(x0,y-.06,z-.12,x1,y,z+.12,M.light,{solid:false})}
 function interact(x,y,z,r,label,fn,o){const it=Object.assign({x,y,z,r,label,fn},o||{});INT.push(it);return it}
 function stairs(x0,x1,zStart,dir,y0,n){for(let i=0;i<n;i++){const za=zStart+dir*i*.5,zb=za+dir*.5;bx(x0,y0-1,Math.min(za,zb),x1,y0+.25*(i+1),Math.max(za,zb),i%2?M.floor:M.steel)}}
-let tDoor=null,tDoorT=0,gDoor=null;const lids=[],FAUC=[];
+let tDoor=null,tDoorT=0,gDoor=null,fDoor=null;const fItems={};const lids=[],FAUC=[];
 let swirl=null,door=null,FLAPS=[],alarmM=[],freight=null,shutter=null;
 const OFFICE={x0:8.2,x1:13.3,z0:-30.2,z1:-27.2,dx:10.75,dz:-26.9};
 function build(){
@@ -463,7 +463,26 @@ function build(){
  interact(10.75,6,-26.4,1.6,'역무실 문',()=>doorUse(),{dynLabel:()=>door.userData.open?'역무실 문 닫기':'역무실 문 열기'});
  bx(11.4,6,-30.15,13.25,6.8,-29.3,M.wood);bx(12,6.8,-30,12.9,7.5,-29.8,M.dark,{solid:false});sign('📺 CCTV',null,12.45,7.18,-29.79,0,.82,.6,'#0a2a14','#5de38a');
  interact(12.4,6,-28.8,1.3,'CCTV 보기',()=>cctv(),{inOffice:1});bx(11.5,6.8,-30.05,12,7.15,-29.55,M.dark,{solid:false});sign('회수함',null,11.75,7.05,-29.54,0,.5,.18,'#c8323a','#fff');interact(11.6,6,-28.8,1.1,'🎫 회수 승차권함',()=>recoveryBox(),{inOffice:1});bx(9.6,6,-30.15,9.7,7.6,-30.05,M.wood,{solid:false});bx(9.4,6,-30.2,9.9,6.25,-30,M.white,{solid:false});interact(9.65,6,-29.4,1.2,'🧹 대걸레 챙기기',()=>takeMop(),{inOffice:1,cond:()=>S.q.errand===dayIdx()&&S.q.mop!==dayIdx()});
- bx(8.25,6,-30.15,9.3,8.2,-29.4,M.steel);interact(8.8,6,-28.9,1.3,'사물함 열기',()=>locker(),{inOffice:1});
+ { // 냉장고 (투도어 · 아래 냉장실 문이 열림)
+  const fz=bx(8.25,6,-30.15,9.3,8.2,-29.4,M.steel,{dyn:1});fz.visible=false;// 충돌용
+  const W=0xf2f4f6,Wd=0xd8dde2,G=0x9aa3ad;
+  const body=partMesh([[1.05,.06,.75,Wd,0,0,0],[1.05,.05,.75,W,0,2.17,0],[.05,2.2,.75,W,-.5,1.1,0],[.05,2.2,.75,W,.5,1.1,0],[1.05,2.2,.05,Wd,0,1.1,-.35],[.95,.04,.68,0xbfc8d0,0,1.48,0],
+   [.95,.02,.6,0xdfe8f0,0,.98,.0],[.95,.02,.6,0xdfe8f0,0,.6,.0],[.9,1.35,.02,0xe8f6ff,0,.78,-.32],[.08,.03,.08,0x333333,-.42,.03,.33],[.08,.03,.08,0x333333,.42,.03,.33]]);
+  body.position.set(8.775,6,-29.775);body.userData.dyn=1;root.add(body);
+  // 냉동실 문 (고정) + 손잡이
+  const fzd=partMesh([[1.03,.66,.06,W,0,1.84,.39],[.05,.36,.05,G,.42,1.84,.44],[.2,.06,.008,0x2d6fb7,-.28,2.05,.425]]);fzd.position.set(8.775,6,-29.775);fzd.userData.dyn=1;root.add(fzd);
+  // 냉장실 문 (경첩 = 왼쪽)
+  fDoor=bx(8.26,6.04,-29.43,9.29,7.47,-29.37,M.steel,{dyn:1,solid:false});fDoor.material=new THREE.MeshLambertMaterial({color:W});
+  fDoor.add(partMesh([[.05,.5,.05,G,.42,.15,.06],[.9,.02,.01,0xe0e4e8,0,.6,.035],[.86,1.2,.02,0xe6eaee,0,-.05,-.045],[.8,.03,.08,0xcfd6dd,0,.25,-.09],[.8,.03,.08,0xcfd6dd,0,-.25,-.09]]));
+  hingeDoor(fDoor,8.26,-29.4,'x',1);fDoor.userData.open=0;fDoor.userData.openAng=-Math.PI*.6;fDoor.userData.sol={off:0};
+  const lt=new THREE.Mesh(new THREE.BoxGeometry(.6,.02,.3),new THREE.MeshBasicMaterial({color:0xfff6d8}));lt.position.set(8.775,7.4,-29.9);lt.visible=false;lt.userData.dyn=1;root.add(lt);fDoor.userData.lamp=lt;
+  fItems.lunch=partMesh([[.34,.12,.24,0x1a1a1a,0,.06,0],[.34,.03,.24,0xc8323a,0,.135,0],[.1,.02,.02,0xffffff,0,.15,.11]]);fItems.lunch.position.set(8.62,6.99,-29.75);
+  fItems.water=partMesh([[.09,.28,.09,0xbfe3ff,0,.14,0],[.06,.04,.06,0x2d6fb7,0,.3,0],[.095,.08,.095,0xffffff,0,.14,0]]);fItems.water.position.set(9.05,6.61,-29.75);
+  fItems.milk=partMesh([[.12,.22,.1,0xffffff,0,.11,0],[.12,.05,.1,0x3a8ad6,0,.245,0]]);fItems.milk.position.set(8.55,6.61,-29.8);
+  for(const k in fItems){fItems[k].userData.dyn=1;root.add(fItems[k])}
+  sign('❄',null,8.5,8.05,-29.33,0,.12,.12,'#ffffff','#2d6fb7');
+ }
+ interact(8.8,6,-28.9,1.3,'냉장고',()=>fridgeUse(),{inOffice:1,dynLabel:()=>fridgeLabel()});
  bx(12.5,6,-28.4,13.25,6.9,-27.6,M.dark);interact(12.3,6,-28,1.1,'금고',()=>B.tip('🔒 금고가 단단히 잠겨 있어요… 비밀번호 4자리. 언젠가 열 수 있을까?',2600),{inOffice:1});
  // 소화기함
  bx(13.5,6,-27.15,14.5,7.75,-26.88,M.red);
@@ -488,11 +507,11 @@ function build(){
 }
 const TRASH=[[-8,-18.1,Math.PI],[8,-20,Math.PI],[-15,-28,0],[16,-29.5,0],[-9,-38.6,0]];
 const DOORS=[];
-function hingeDoor(m,hx,hz,ax){const g=new THREE.Group();g.position.set(hx,0,hz);g.userData.dyn=1;root.add(g);m.position.x-=hx;m.position.z-=hz;g.add(m);
+function hingeDoor(m,hx,hz,ax,noH){const g=new THREE.Group();g.position.set(hx,0,hz);g.userData.dyn=1;root.add(g);m.position.x-=hx;m.position.z-=hz;g.add(m);
  const p=m.geometry.parameters,len=ax==='x'?p.width:p.depth,th=(ax==='x'?p.depth:p.height&&p.width)/2+.035,fe=len/2-.16;
  const parts=[];for(const sd of[-1,1]){if(ax==='x'){parts.push([.08,.26,.03,0x8a9096,fe,-.02,sd*th],[.2,.045,.06,0xd7dce0,fe-.08,.06,sd*(th+.03)],[.05,.05,.05,0xb0b6bc,fe,.06,sd*th])}
   else parts.push([.03,.26,.08,0x8a9096,sd*th,-.02,fe],[.06,.045,.2,0xd7dce0,sd*(th+.03),.06,fe-.08],[.05,.05,.05,0xb0b6bc,sd*th,.06,fe])}
- const h=partMesh(parts);h.position.y=7.05-m.position.y;m.add(h);DOORS.push({g,m});m.userData.hinge=g;return g}
+ if(!noH){const h=partMesh(parts);h.position.y=7.05-m.position.y;m.add(h)}DOORS.push({g,m});m.userData.hinge=g;return g}
 let NBUF=null;
 function nz(dur,f0,f1,q,vol,delay,type){const ac=B.ac;if(!ac||!B.out)return;try{if(!NBUF){NBUF=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=NBUF.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
  const t=ac.currentTime+(delay||0),sr=ac.createBufferSource();sr.buffer=NBUF;sr.loop=true;const f=ac.createBiquadFilter();f.type=type||'bandpass';f.Q.value=q||1;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);
@@ -1007,7 +1026,13 @@ function setDoor(o){door.userData.open=o;door.userData.sol.off=!!o;doorT=0;sfx(o
 function cctv(){const g=NP.gd;let where=g.mode==='sleep'?'경비실 앞 의자 · 💤 졸고 있음':g.mode==='chase'?'추격 중!!':(g.z>-22?'대합실 계단 쪽':g.x<-5?'대합실 서쪽 (매점 · 분실물 센터)':g.x<12?'개찰구 · 역무실 앞!!':'대합실 동쪽 (경비실 · 화장실)')+' · 순찰 중';
  B.tip(`📺 CCTV — 💂 강 경비: ${where}`,3200);B.tone('sine',900,900,.06,.02)}
 function drawer(){B.tip('🗄️ 서랍엔 볼펜이랑 서류뿐이에요',1600)}
-function locker(){const d=dayIdx();if(S.q.lunchDay===d){B.tip('🗄️ 사물함이 비어 있어요',1500);return}S.q.lunchDay=d;if(addItem('lunch',1,true)){S.stl.lunch=(S.stl.lunch||0)+1;B.tip('🍱 역무원의 도시락을 챙겼어요… 조금 미안해요 (걸리면 압수돼요)',2600)}saveS()}
+function fridgeHas(k){const d=dayIdx();return k==='lunch'?S.q.lunchDay!==d:k==='water'?S.q.fwDay!==d:false}
+function fridgeSync(){for(const k of['lunch','water'])if(fItems[k])fItems[k].visible=fridgeHas(k);if(fDoor)fDoor.userData.lamp.visible=!!fDoor.userData.open}
+function fridgeLabel(){if(!fDoor||!fDoor.userData.open)return'🧊 냉장고 문 열기';if(fridgeHas('lunch'))return'🍱 도시락 꺼내기';if(fridgeHas('water'))return'💧 생수 꺼내기';return'🧊 냉장고 문 닫기'}
+function fridgeUse(){if(!fDoor.userData.open){fDoor.userData.open=1;fridgeSync();nz(.3,900,300,.8,.05);B.tone('sine',220,200,.6,.015,.1);B.tip('🧊 냉장고 문을 열었어요 — 차가운 바람이 훅!',1600);return}
+ const k=fridgeHas('lunch')?'lunch':fridgeHas('water')?'water':null;if(!k){fDoor.userData.open=0;fridgeSync();sfx('doorC');return}
+ pl.ry=Math.atan2(8.78-pl.x,-29.75-pl.z);pl.act={k:'reach',t:0,dur:.7,touch:.38,fired:0,fn:()=>{if(k==='lunch')locker();else{S.q.fwDay=dayIdx();if(addItem('water',1,true)){S.stl.water=(S.stl.water||0)+1;B.tip('💧 역무원의 생수를 꺼냈어요… (걸리면 압수돼요)',2200)}saveS()}fridgeSync()}}}
+function locker(){const d=dayIdx();if(S.q.lunchDay===d){B.tip('🗄️ 사물함이 비어 있어요',1500);return}S.q.lunchDay=d;if(addItem('lunch',1,true)){S.stl.lunch=(S.stl.lunch||0)+1;B.tip('🍱 냉장고에서 역무원의 도시락을 꺼냈어요… 조금 미안해요 (걸리면 압수돼요)',2600)}else S.q.lunchDay=null;fridgeSync();saveS()}
 function extBox(){if(has('key')){B.tip('🧯 빨간 소화기가 들어 있어요',1400);return}const h=hourNow(),night=h>=23||h<6;
  if(!S.q.gpKey){B.tip('🧯 빨간 소화기가 들어 있어요',1400);return}if(!night){B.tip('🧯 소화기함 뒤를 더듬어 봤지만 아무것도 없어요… (할배 말로는 밤 11시 넘어서라던데)',2600);return}
  if(guardSees(pl.x,pl.z,pl.y,9)){B.tip('💂 강 경비가 이쪽을 보고 있어요! 나중에 다시…',2000);return}addItem('key',1);B.tip('🗝️ 소화기함 뒤에서 역무실 열쇠를 찾았어요!',2400)}
@@ -1177,7 +1202,7 @@ function glowSync(){const want=[];
  if(S.job&&S.job.k==='box'&&!S.job.carry&&S.job.left>0)want.push([30,.7,-4.3,1.5,'fr']);
  if(breadBag)want.push([breadBag.x,.62,breadBag.z,.8,'bb']);
  const h=hourNow();if(S.q.gpKey&&!has('key')&&(h>=23||h<6))want.push([14,7.1,-26.9,.8,'ext']);
- if(inOffice(pl.x,pl.z)){if(S.q.boxTry!==dayIdx()&&!has('ticket'))want.push([11.75,7.3,-29.8,.6,'dr']);if(S.q.errand===dayIdx()&&S.q.mop!==dayIdx())want.push([9.65,7,-30.1,.7,'mop']);if(S.q.lunchDay!==dayIdx())want.push([8.8,7.1,-29.35,.7,'lk'])}
+ if(inOffice(pl.x,pl.z)){if(S.q.boxTry!==dayIdx()&&!has('ticket'))want.push([11.75,7.3,-29.8,.6,'dr']);if(S.q.errand===dayIdx()&&S.q.mop!==dayIdx())want.push([9.65,7,-30.1,.7,'mop']);if(fridgeHas('lunch')||fridgeHas('water'))want.push([8.8,7.1,-29.35,.7,'lk'])}
  if(S.job&&S.job.k==='clean'&&S.job.hold>0)for(const [x,z] of TRASH)want.push([x,7.05,z,.7,'tc'+x]);
  if(S.job&&S.job.k==='box'&&S.job.carry)want.push([-17.95,7.45,-21.25,.7,'bell']);
  const keyOf=w=>typeof w[4]==='string'?w[4]:w[4].uuid;const map=new Map(glows.map(q=>[q.key,q]));const next=[];
@@ -1221,12 +1246,12 @@ P4.prevRender=function(dt,x,y,w,h){try{if(!S)S=loadS();const R=B.renderer;
  if(key!==PV.key){PV.key=key;if(PV.av)PV.sc.remove(PV.av);PV.av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,headS:.93}));PV.av.rotation.order='YXZ';PV.sc.add(PV.av)}
  PV.t+=dt;PV.av.rotation.y=Math.sin(PV.t*.6)*.6;setPose(PV.av.userData,walkPose(0,false,false,PV.t),1);
  PV.cm.aspect=w/h;PV.cm.updateProjectionMatrix();R.setScissorTest(true);R.setScissor(x,innerHeight-y-h,w,h);R.setViewport(x,innerHeight-y-h,w,h);R.clearDepth();R.render(PV.sc,PV.cm);R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight)}catch(e){console.error(e)}};
-P4.dbg=()=>pl;P4.S=()=>S;P4.NP=NP;P4.EXT=EXT;P4.T={litterDrop:()=>litterDrop(),releaseJail:()=>releaseJail(),bell:()=>bell(),spawnTrash:()=>spawnTrash(),giveID:n=>giveID(n),talkLF:n=>talkLF(n),stealShop:()=>stealShop(),vaultTry:()=>vaultTry(),pickFail:()=>pickFail(),setPick:(e)=>{pick={e,t:0,gw:.2,c:.5,sp:1}},tapDrink,setTDoor,trashCanF:trashCan,ticketPuzzle,settle,lostGame,askBoxST,takeMop,lostWin,giveGP,startClean,finishClean,startBox,boxPick,deliverBox,gate,stageClear,vaultTry,caught,addItem,has,talkLF,talkGP,talkMN,talkST,startChase,pickStart,pickRelease,trashCan,doorUse,drawer,say,dlgNext,get near(){return near},get dlg(){return dlg},get trash(){return trashMesh}};
+P4.dbg=()=>pl;P4.S=()=>S;P4.NP=NP;P4.EXT=EXT;P4.T={fridgeUse:()=>fridgeUse(),litterDrop:()=>litterDrop(),releaseJail:()=>releaseJail(),bell:()=>bell(),spawnTrash:()=>spawnTrash(),giveID:n=>giveID(n),talkLF:n=>talkLF(n),stealShop:()=>stealShop(),vaultTry:()=>vaultTry(),pickFail:()=>pickFail(),setPick:(e)=>{pick={e,t:0,gw:.2,c:.5,sp:1}},tapDrink,setTDoor,trashCanF:trashCan,ticketPuzzle,settle,lostGame,askBoxST,takeMop,lostWin,giveGP,startClean,finishClean,startBox,boxPick,deliverBox,gate,stageClear,vaultTry,caught,addItem,has,talkLF,talkGP,talkMN,talkST,startChase,pickStart,pickRelease,trashCan,doorUse,drawer,say,dlgNext,get near(){return near},get dlg(){return dlg},get trash(){return trashMesh}};
 P4.busy=()=>bagOpen||(askEl&&!askEl.hidden)||(dlg&&!dlg.hidden)||($('p4mg')&&!$('p4mg').hidden)||fading;
 
 /* ================= 진입 · 프레임 ================= */
 let built=false,saveT=0,lastLbl='';
-P4.enter=function(){S=loadS();try{if(S.q.lf1&&S.wear.top==='hood'&&S.wear.bottom==='pants')S.wear.bottom='jeans';if(has('pass')){takeItem('pass',cnt('pass'));if(!S.q.idGiven&&!has('idcard'))addItem('idcard',1,true);S.q.idGot=1}S.litter=(S.litter||[]).filter(inGateOK);if(S.job&&S.job.k==='clean')S.job.spots=S.job.spots.map(p=>inGateOK(p)?p:Math.floor(Math.random()*TSPOT.length))}catch(_){}if(!built){build();mkUI();av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,real:false,headS:.93}));scene.add(av);spawnCore();train=mkTrain();built=true}
+P4.enter=function(){S=loadS();setTimeout(()=>{try{fridgeSync()}catch(_){}},0);try{if(S.q.lf1&&S.wear.top==='hood'&&S.wear.bottom==='pants')S.wear.bottom='jeans';if(has('pass')){takeItem('pass',cnt('pass'));if(!S.q.idGiven&&!has('idcard'))addItem('idcard',1,true);S.q.idGot=1}S.litter=(S.litter||[]).filter(inGateOK);if(S.job&&S.job.k==='clean')S.job.spots=S.job.spots.map(p=>inGateOK(p)?p:Math.floor(Math.random()*TSPOT.length))}catch(_){}if(!built){build();mkUI();av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,real:false,headS:.93}));scene.add(av);spawnCore();train=mkTrain();built=true}
  S.in=1;pl.x=S.x;pl.y=S.y;pl.z=S.z;pl.ry=S.ry;pl.vy=0;pl.run=false;B.P.yaw=pl.ry+Math.PI;B.P.pitch=-.12;refreshAv();
  if(!S.job)spawnTrash();if(S.job){if(S.job.k==='clean')spawnTrash();if(S.job.k==='box'){freight.visible=true;freight.children.forEach((b,i)=>b.visible=i<S.job.left);if(S.job.carry)holdBox();dropped.forEach(m=>root.remove(m));dropped=[];(S.job.drop||[]).forEach(d=>boxMesh(d[0],d[1],d[2],d[3]||0))}}
  hud.hidden=false;setLabels(true);drawBar();drawHud();P4.on=true;saveS();
@@ -1329,8 +1354,9 @@ P4.frame=function(dt){if(!P4.on)return;fpsN++;fpsT+=dt;if(fpsT>=1){const f=Math.
  for(const f of FAUC){if(f.t>0){f.t-=dt;f.st.visible=f.dr.visible=true;f.st.scale.y=.85+Math.random()*.3;f.dr.scale.setScalar(.8+Math.random()*.4)}else if(f.st.visible){f.st.visible=f.dr.visible=false}}
  if(tDoor&&tDoor.userData.open&&Math.hypot(pl.x-24.1,pl.z+21.4)>2.6){tDoorT+=dt;if(tDoorT>6)setTDoor(0)}
  litterTick(dt);
+ if(fDoor&&fDoor.userData.open&&Math.hypot(pl.x-8.8,pl.z+29.2)>3){fDoor.userData.open=0;fridgeSync()}
  if(gDoor&&gDoor.userData.open&&NP.gd&&NP.gd.mode!=='walkout'&&NP.gd.mode!=='scold'&&pl.x<23.4&&Math.hypot(pl.x-24.1,pl.z+27.4)>2.5){setGDoor(0)}
- for(const D of DOORS){const tg=D.m.userData.open?Math.PI/2:0;D.g.rotation.y+=(tg-D.g.rotation.y)*Math.min(1,dt*8)}
+ for(const D of DOORS){const tg=D.m.userData.open?(D.m.userData.openAng||Math.PI/2):0;D.g.rotation.y+=(tg-D.g.rotation.y)*Math.min(1,dt*8)}
  animAv(dt);camUpd();if(swirl)swirl.rotation.z+=dt*1.5;if(alarmT>0)alarmM.forEach(m=>m.material.color.setHex((performance.now()/250|0)%2?0xff3030:0x5de38a));else alarmM[0]&&alarmM[0].material.color.setHex(0x5de38a);
  hudT+=dt;if(hudT>.25){hudT=0;drawHud()}
  B.renderer.render(scene,cam)};
