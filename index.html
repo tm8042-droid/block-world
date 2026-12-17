@@ -443,6 +443,20 @@ body.touch :is(#btns,#dpad,#shL,#shR,#joy,#joyR,#bPet){opacity:.45} body.touch :
 #craftNote{font-size:9.5px!important;line-height:1.2!important;opacity:.8}
 }
 </style><style>#m4,#m4Back{display:none!important}
+#p4story{position:fixed;inset:0;z-index:70;background:radial-gradient(ellipse at center,#1c2438,#06080f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom));color:#fff;font-family:inherit}
+#p4story[hidden]{display:none}
+#p4story .stTop{width:min(92vw,140vh);display:flex;align-items:center;gap:8px}#p4story .stCh{font:400 18px "Black Han Sans",sans-serif;color:#ffd23a;text-shadow:2px 2px 0 #000}
+#p4story .stCh.new{animation:stIn .6s ease-out}@keyframes stIn{0%{opacity:0;transform:translateX(-20px)}100%{opacity:1;transform:none}}
+#p4story .stNo{margin-left:auto;font:800 12px monospace;opacity:.7}#p4story .stX{border:0;border-radius:999px;padding:6px 12px;background:#ffffff22;color:#fff;font:800 13px inherit}
+#p4story .stPan{width:min(92vw,calc((100vh - 170px)*1.777));aspect-ratio:16/9;border:4px solid #000;border-radius:8px;box-shadow:0 0 0 3px #fff,0 10px 30px #000a;overflow:hidden;background:#000}
+#p4story .stPan.flip{animation:stFl .35s ease-out}@keyframes stFl{0%{transform:scale(.96) rotate(-1deg);opacity:.3}100%{transform:none;opacity:1}}
+#p4story canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+#p4story .stTx{width:min(92vw,140vh);display:flex;flex-direction:column;gap:5px;min-height:56px}
+#p4story .sb{background:#fff;color:#111;border:3px solid #000;border-radius:14px;padding:6px 12px;font:600 14px/1.4 inherit;box-shadow:3px 3px 0 #000;position:relative}
+#p4story .sb b{display:inline-block;margin-right:8px;color:#c8323a}#p4story .sb.cap{background:#ffe9a0;border-radius:4px;font-style:italic}
+#p4story .stNav{display:flex;gap:10px}#p4story .stNav button{border:3px solid #000;border-radius:999px;padding:8px 18px;font:800 15px inherit;box-shadow:0 4px 0 #000;cursor:pointer}
+#p4story .stPrev{background:#e8e8e8}#p4story .stSkip{background:#4a4f5a;color:#fff}#p4story .stNext{background:#ffd23a}
+@media (orientation:landscape) and (max-height:500px){#p4story .stPan{width:min(70vw,calc((100vh - 150px)*1.777))}#p4story .sb{font-size:12px;padding:4px 10px}#p4story{gap:5px}}
 #pickBox{display:none}body.pick #pickBox{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 body.pick #menu>*:not(.logoW):not(#pickBox){display:none!important}
 .pkb{width:min(270px,40vw);padding:18px 14px;border-radius:16px;border:3px solid #000;color:#fff;cursor:pointer;box-shadow:0 6px 0 #0008,inset 0 0 0 2px #ffffff33;font-family:inherit}
@@ -501,11 +515,11 @@ body.p4m #menu{background:linear-gradient(#0000 0%,#0002 55%,#000a 100%),var(--p
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v328</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v329</div></div></div>
  <div id="pickBox"><button class="pkb" id="pk13"><b>📖 1부 ~ 3부 정주행</b><small>블록 세계의 모험 · 처음부터</small></button><button class="pkb" id="pk4"><b>🏙️ 4부부터</b><small>어나더 월드 · 도시 생존 D-100</small></button></div>
  <button class="homeb" id="mHome">🏠 처음 화면</button>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
- <div class="p4sub">🏙️ 4부 · 어나더 월드 — <b id="p4mD">D-100</b></div><button class="mbtn green p4only" id="m4Cont">▶ 4부 이어하기</button><button class="mbtn p4only" id="m4New">🔄 4부 새로 하기 (D-100)</button><button class="mbtn p4only" id="m4Back">🌀 1~3부 원래 세계로</button><button class="mbtn green" id="mCont" hidden>계속하기</button><button class="mbtn p4go" id="m4">🏙️ 4부 어나더 월드</button>
+ <div class="p4sub">🏙️ 4부 · 어나더 월드 — <b id="p4mD">D-100</b></div><button class="mbtn green p4only" id="m4Cont">▶ 4부 이어하기</button><button class="mbtn p4only" id="m4Story">📜 이전 이야기 보기</button><button class="mbtn p4only" id="m4New">🔄 4부 새로 하기 (D-100)</button><button class="mbtn p4only" id="m4Back">🌀 1~3부 원래 세계로</button><button class="mbtn green" id="mCont" hidden>계속하기</button><button class="mbtn p4go" id="m4">🏙️ 4부 어나더 월드</button>
  <button class="mbtn" id="mNew">새 세계 만들기</button>
  <button class="mbtn" id="mSlots">저장 / 불러오기</button>
  <button class="mbtn d1" id="mMob">난이도: 약간 어려움</button>
@@ -8597,6 +8611,117 @@ $('m4New').onclick=e=>{e.stopPropagation();const d=document.createElement('div')
  d.querySelectorAll('button').forEach(b=>b.onclick=ev=>{ev.stopPropagation();d.remove();if(b.dataset.g!=='1')return;if(window.P4&&P4.restart)P4.restart();else try{localStorage.removeItem('blockworld-p4')}catch(_){}$('p4mD').textContent='D-100';if(P4ON){play()}else{p4NoWorld=$('mCont').hidden;$('menu').hidden=true;p4Enter()}})};
 $('m4Back').onclick=e=>{e.stopPropagation();p4Mode(false);if(P4ON){play();setTimeout(()=>p4Exit(),50);return}if(p4Mus!=null){musicOn=p4Mus;p4Mus=null}};
 {const sm=showMenu;showMenu=function(){sm();if(P4ON)p4Mode(true)}}
+/* ===== 4부 · 지난 이야기 카툰 ===== */
+const STORY=(()=>{const W=192,H=108;let cv,x,idx=0,raf=0,t0=0,el;
+ const R=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a|0,b|0,w|0,h|0)};
+ const sky=(a,b)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,W,H)};
+ const ground=(y,c,c2)=>{R(0,y,W,H-y,c);for(let i=0;i<W;i+=8)R(i,y,4,2,c2)};
+ const sun=(a,b,s,c)=>{R(a,b,s,s,c);x.globalAlpha=.25;R(a-3,b-3,s+6,s+6,c);x.globalAlpha=1};
+ const cloud=(a,b,c)=>{R(a,b,16,4,c||'#fff');R(a+4,b-3,8,3,c||'#fff')};
+ // 복셀 사람: o={sk,hr,top,bot,beard,mask,hat,s}
+ const man=(px,py,o,t)=>{const s=o.s||1,P=(a,b,w,h,c)=>R(px+a*s,py+b*s,w*s,h*s,c),bob=o.bob?Math.round(Math.sin(t*o.bob)*1):0;py+=bob;
+  P(-3,-16,6,6,o.sk||'#f0c8a0');P(-3,-16,6,2,o.hr||'#5a3a22');P(-3,-14,1,2,o.hr||'#5a3a22');P(2,-14,1,2,o.hr||'#5a3a22');
+  if(o.mask)P(-3,-15,6,4,o.mask);else{P(-2,-13,1,1,'#111');P(1,-13,1,1,'#111')}
+  if(o.beard)P(-3,-11,6,3,o.beard);if(o.hat)P(-5,-18,10,2,o.hat),P(-2,-20,4,2,o.hat);
+  P(-3,-10,6,6,o.top||'#f4f4f0');P(-4,-10,1,5,o.arm||o.top||'#f0c8a0');P(3,-10,1,5,o.arm||o.top||'#f0c8a0');P(-3,-4,6,2,o.bot||'#cfe0f4');P(-3,-2,2,2,o.sk||'#f0c8a0');P(1,-2,2,2,o.sk||'#f0c8a0')};
+ const hero=(a,b,t,ex)=>man(a,b,Object.assign({sk:'#ecb890',hr:'#5a3a22',top:'#f4f4f0',arm:'#ecb890',bot:'#cfe0f4',bob:4},ex||{}),t);
+ const doyun=(a,b,t,ex)=>{man(a,b,Object.assign({sk:'#e6b893',hr:'#dddddd',beard:'#eeeeee',top:'#7a5a3a',bot:'#5a4030',s:1},ex||{}),t);R(a+5,b-16,1,16,'#8a6a3a')};
+ const crack=(t)=>{x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();let px=96,py=0;x.moveTo(px,py);for(let i=0;i<6;i++){px+=(i%2?8:-8)+Math.sin(t*3+i)*2;py+=6;x.lineTo(px,py)}x.stroke();x.strokeStyle='#c8a0ff';x.lineWidth=1;x.stroke()};
+ const spark=(a,b,t,c)=>{const k=(Math.sin(t*6+a)+1)/2;x.globalAlpha=.4+k*.6;R(a,b-2,1,5,c);R(a-2,b,5,1,c);x.globalAlpha=1};
+ const P=[
+ {ch:'1부 · 심연의 섬',draw:t=>{sky('#5aa8f0','#cfe9ff');sun(150,10,12,'#ffe27a');cloud(20,18);cloud(90,12);ground(78,'#6aa84f','#4d8a3a');R(0,86,W,22,'#8a6a42');for(let i=0;i<W;i+=12)R(i,86,1,22,'#6a5032');
+   const y=20+((t*30)%40);for(let i=0;i<4;i++)R(92,y-14-i*6,1,4,'#ffffff88');hero(96,y+18,t,{bob:0});x.fillStyle='#000';x.font='bold 9px sans-serif';x.fillText('!?',103,y-2)},
+  L:[['주인공','…여긴 어디? 왜 다 네모야?!']]},
+ {ch:'1부 · 심연의 섬',draw:t=>{sky('#7ec0f2','#e8f6ff');ground(80,'#6aa84f','#4d8a3a');R(0,88,W,20,'#8a6a42');
+   for(const[a,c]of[[14,'#b07a4a'],[150,'#9a6a3a']]){R(a,52,30,28,c);R(a-2,46,34,6,'#7a3a2a');R(a+11,66,8,14,'#4a2a1a')}
+   doyun(80,80,t);hero(112,80,t);R(66,40,36,14,'#fff');R(76,54,4,3,'#fff');x.fillStyle='#222';x.font='bold 6px sans-serif';x.fillText('용사여!!',72,50)},
+  L:[['장로 도윤','용사여! 바다 너머 숨겨진 「심연의 섬」에 몬스터를 부르는 군주가 있다네.']]},
+ {ch:'1부 · 심연의 섬',draw:t=>{sky('#3a2030','#8a3a2a');ground(82,'#3a2a2a','#2a1a1a');
+   const b=Math.sin(t*3)*2;R(18,50+b,26,30,'#e8602a');R(22,44+b,18,8,'#ffb03a');R(24,58+b,4,4,'#fff');R(34,58+b,4,4,'#fff');
+   R(150,40,10,42,'#2aa89a');R(146,34,18,10,'#2aa89a');R(149,37,3,3,'#fff');R(158,37,3,3,'#fff');R(160,60,16,6,'#2aa89a');
+   for(let i=0;i<5;i++)R(60+i*14,90-Math.abs(Math.sin(t*2+i))*12,4,20,'#7a3a9a');R(70,74,50,12,'#9a4aba');
+   hero(98,80,t);R(103,62,2,10,'#8a6a3a');R(100,60,8,3,'#9aa');x.fillStyle='#ffd23a';x.font='bold 8px sans-serif';x.fillText('VS',90,28)},
+  L:[['','곡괭이 하나로 시작해… 마그마 군주 · 나가 여왕 · 크라켄을 차례로 쓰러뜨리고!']]},
+ {ch:'1부 · 심연의 섬',draw:t=>{sky('#1a0a20','#4a1a2a');crack(t);ground(84,'#2a1a1a','#1a0a0a');
+   const f=Math.sin(t*4)*3;R(70,40+f,52,6,'#5a1a1a');R(60,34+f,14,10,'#7a1a1a');R(118,34+f,14,10,'#7a1a1a');
+   R(86,44,20,30,'#a02a2a');R(88,36,16,10,'#c03a3a');R(90,39,3,3,'#ffde3a');R(99,39,3,3,'#ffde3a');R(76,50,8,3,'#aaa');R(108,50,8,3,'#aaa');R(74,46,3,10,'#ddd');R(115,46,3,10,'#ddd');
+   R(86,74,20,4,'#00000055')},
+  L:[['벨카르','크크… 균열은 이미 열렸다… 「시간의 탑」이 뒤틀린 이상, 네놈들은 결코 막을 수 없다…!']]},
+ {ch:'2부 · 그림자의 맹세와 얼어붙은 북해',draw:t=>{sky('#cfe9ff','#8ac0f0');R(0,0,W,22,'#2a6ab0');for(let i=0;i<W;i+=10)R(i+(t*8%10),20,6,2,'#7ab8f0');
+   for(const[a,b]of[[30,56],[120,46],[80,70]]){R(a,b,28,6,'#6aa84f');R(a+2,b+6,24,8,'#8a6a42');R(a+8,b+14,12,4,'#8a6a42')}
+   cloud(20,96,'#ffffffcc');cloud(140,92,'#ffffffcc');hero(94,70,t)},
+  L:[['','균열 너머 「멀티버스 대륙」 — 하늘엔 바다가 흐르고, 땅 밑엔 구름이 핀다.'],['주인공','세계가… 거꾸로야!']]},
+ {ch:'2부 · 그림자의 맹세와 얼어붙은 북해',draw:t=>{sky('#f0c890','#e88a5a');ground(80,'#7a6a4a','#5a4a32');
+   R(8,50,34,30,'#c8a070');R(4,44,42,6,'#3a3a3a');R(150,50,34,30,'#2a2a3a');R(146,44,42,6,'#1a1a1a');
+   man(64,80,{sk:'#e6b893',hr:'#111',top:'#f4f0e0',bot:'#3a5a8a',hat:'#111'},t);man(128,80,{sk:'#e6b893',hr:'#111',top:'#1a1a22',bot:'#1a1a22',mask:'#1a1a22'},t);
+   R(72,62,16,2,'#ccc');R(104,62,16,2,'#ccc');spark(96,62,t,'#fff8a0')},
+  L:[['삼한 천군 · 그림자 한조','(동시에) 저 녀석들 탓이다!']]},
+ {ch:'2부 · 그림자의 맹세와 얼어붙은 북해',draw:t=>{sky('#a8d8f0','#e8f8ff');R(0,80,W,28,'#d8f0ff');for(let i=0;i<W;i+=16)R(i,80,10,3,'#b8e0f8');
+   R(110,52,60,28,'#3a6a5a');R(116,46,48,8,'#4a7a6a');R(160,56,14,10,'#4a7a6a');R(165,58,3,3,'#fff');
+   R(20,40,6,40,'#bfe8ff');R(40,30,6,50,'#bfe8ff');
+   man(82,80,{sk:'#ddd',hr:'#333',top:'#4a3a5a',bot:'#2a2a3a',mask:'#f2f2f2',bob:2},t);R(80,64,6,1,'#111');R(79,66,2,1,'#111');R(84,66,2,1,'#111')},
+  L:[['','얼어붙은 북해 — 얼음 미궁, 주작의 깃털, 거대한 현무… 그리고 가면 쓴 「무면」.'],['무면','…도윤에게 전해 다오. 우물 밑의 모래시계는 아직 멈추지 않았다고.']]},
+ {ch:'2부 · 그림자의 맹세와 얼어붙은 북해',draw:t=>{sky('#1a1a4a','#4a3a8a');ground(84,'#3a3a2a','#2a2a1a');
+   for(let i=0;i<5;i++){const a=20+i*38,b=14+((i*17)%20),r=(t*20+i*7)%14;x.globalAlpha=1-r/14;for(let k=0;k<8;k++){const an=k/8*6.28;R(a+Math.cos(an)*r,b+Math.sin(an)*r,2,2,['#ffd23a','#ff6a6a','#7ad8ff','#9aff7a','#ff9aff'][i])}x.globalAlpha=1}
+   const w=Math.sin(t*2)*3;R(40,44+w,110,8,'#e8c040');R(140,38+w,16,12,'#f0d050');R(150,41+w,3,3,'#c00');
+   man(84,84,{sk:'#e6b893',hr:'#111',top:'#f4f0e0',bot:'#3a5a8a',hat:'#111'},t);man(108,84,{sk:'#e6b893',hr:'#111',top:'#1a1a22',bot:'#1a1a22',mask:'#1a1a22'},t);R(87,72,18,2,'#e6b893')},
+  L:[['','타락했던 흑룡이 빛을 되찾아 「신룡」으로 돌아오고, 두 마을이 함께 축제를 연다.'],['한조','이제 두 마을은 다시 이웃이다. 그림자 마을의 이름으로!']]},
+ {ch:'3부 · 귀환 — 멈춘 시계의 마을',draw:t=>{sky('#b8c0c8','#e0e4e8');ground(80,'#8a9a7a','#7a8a6a');R(0,88,W,20,'#8a7a62');
+   R(130,60,30,20,'#9ab0c0');R(142,40,6,22,'#cfe8ff');R(136,36,18,6,'#cfe8ff');
+   R(40,40,8,6,'#fff');R(44,38,4,3,'#c00');R(46,46,1,4,'#e8a030');x.fillStyle='#555';x.font='bold 7px sans-serif';x.fillText('…멈춤',30,34);
+   hero(96,80,t,{bob:0});x.fillStyle='#000';x.font='bold 10px sans-serif';x.fillText('!!',101,56);
+   for(let i=0;i<3;i++){const a=20+i*60;x.strokeStyle='#666';x.beginPath();x.arc(a,14,5,0,7);x.stroke();R(a,10,1,4,'#666')}},
+  L:[['주인공','…시간이 멈췄어?! 닭이 공중에 떠 있잖아!']]},
+ {ch:'3부 · 귀환 — 멈춘 시계의 마을',draw:t=>{sky('#3a2a1a','#7a5a3a');R(0,0,W,H,'#00000033');
+   x.globalAlpha=.55;R(110,20,72,46,'#f4e8c8');x.globalAlpha=1;R(108,18,76,2,'#c8b088');
+   man(126,60,{sk:'#f0c8a0',hr:'#222',top:'#4a7ab0',bot:'#2a3a5a',s:.8},t);man(146,60,{sk:'#f0c8a0',hr:'#5a3a22',top:'#b04a4a',bot:'#2a3a5a',s:.8},t);man(164,60,{sk:'#f0c8a0',hr:'#3a2a1a',top:'#f0a0c0',bot:'#f0a0c0',s:.65},t);
+   doyun(50,92,t,{s:1.2});R(64,64,22,14,'#fffbe8');R(66,68,16,1,'#888');R(66,71,12,1,'#888');R(66,74,14,1,'#888')},
+  L:[['','「도윤 오빠랑 소리랑, 셋이 평생 친구」 — 삐뚤빼뚤한 어린아이 글씨.'],['장로 도윤','40년 전… 나와 무현, 그리고 무현의 여동생 소리. 내가… 거짓말을 했네.']]},
+ {ch:'3부 · 귀환 — 멈춘 시계의 마을',draw:t=>{sky('#2a0a3a','#6a2a8a');for(let i=0;i<20;i++)R((i*37)%W,(i*23)%60,1,1,'#fff');ground(86,'#3a2a3a','#2a1a2a');
+   const d=Math.min(30,(t*12)%60);R(80,8+d,32,40,'#3a1a5a');R(84,2+d,24,14,'#5a2a8a');R(88,4+d,16,10,'#c8a0ff');R(92,6+d,8,6,'#3a1a5a');
+   R(120,20+d,10,16,'#e8d8a0');R(122,24+d,6,2,'#c8a040');R(122,30+d,6,2,'#c8a040');for(let i=0;i<6;i++)spark(70+i*10,60+d,t+i,'#c8a0ff')},
+  L:[['','하늘에서 모래시계 가면의 「틈새의 군주 녹스」가 내려온다!'],['녹스','모든 걸 40년 전으로 되돌려 주마!']]},
+ {ch:'3부 · 귀환 — 멈춘 시계의 마을',draw:t=>{sky('#1a0a2a','#3a1a5a');ground(84,'#2a1a2a','#1a0a1a');
+   R(130,20,30,40,'#3a1a5a');R(134,14,22,12,'#c8a0ff');x.strokeStyle='#fff';x.lineWidth=1;x.beginPath();x.moveTo(140,14);x.lineTo(146,22);x.lineTo(142,26);x.stroke();
+   doyun(40,84,t);man(64,84,{sk:'#e6b893',hr:'#888',top:'#4a3a5a',bot:'#2a2a3a'},t);hero(92,84,t);
+   const g=(Math.sin(t*5)+1)/2;x.globalAlpha=.5+g*.5;R(96,58,6,6,'#fff6a0');x.globalAlpha=.25;R(92,54,14,14,'#fff6a0');x.globalAlpha=1;
+   x.globalAlpha=.6+g*.4;R(100,40,34,3,'#fff6a0');x.globalAlpha=1},
+  L:[['도윤 · 무현','미안하다, 무현. / …그 말을 40년 동안 기다렸다.'],['','"시간이여, 거꾸로 흘러라!" — 녹스의 가면에 쩍, 금이 간다!']]},
+ {ch:'3부 · 귀환 — 멈춘 시계의 마을',draw:t=>{sky('#7ec8f2','#fff0c8');sun(20,12,14,'#ffd84a');ground(82,'#6aa84f','#4d8a3a');
+   R(40,40,6,42,'#8a6a42');R(150,40,6,42,'#8a6a42');R(30,30,26,14,'#3f9a46');R(140,30,26,14,'#3f9a46');
+   const sw=Math.sin(t*1.5)*2;x.strokeStyle='#e8d8a0';x.lineWidth=2;x.beginPath();x.moveTo(46,52);x.quadraticCurveTo(98,70+sw,150,52);x.stroke();
+   hero(98,66+sw,t,{bob:0});x.fillStyle='#4a6a9a';x.font='bold 8px sans-serif';x.fillText('z',112,44-((t*8)%8));x.fillText('Z',118,38-((t*8)%8));
+   R(150,64,30,14,'#fff');x.fillStyle='#c8323a';x.font='bold 8px sans-serif';x.fillText('휴가 7일',152,74)},
+  L:[['','다시 흐르는 시간. 마을엔 웃음이 돌아오고, 용사에겐 꿀맛 같은 7일 휴가가…'],['','그렇게 세계는 평화를 되찾았… 을까?']]},
+ {ch:'4부 예고 · 어나더 월드',draw:t=>{sky('#0a0a1a','#1a1a3a');ground(84,'#3a3a3a','#2a2a2a');
+   R(66,60,60,26,'#6a6a6a');R(62,56,68,6,'#8a8a8a');for(let i=0;i<4;i++)R(68+i*15,62,1,24,'#555');
+   x.save();x.beginPath();x.ellipse(96,59,30,4,0,0,7);x.clip();R(60,50,72,14,'#0a2a4a');for(let i=0;i<8;i++){const h=4+((i*7)%9);R(68+i*8,62-h,6,h,'#6a8ab0')}x.restore();
+   const g=(Math.sin(t*4)+1)/2;x.globalAlpha=.3+g*.4;R(64,30,64,26,'#7ad8ff');x.globalAlpha=1;
+   for(let i=0;i<10;i++){const h=10+((i*13)%26);R(4+i*19,20-h/3,12,h,'#20304a');for(let k=0;k<h;k+=4)R(6+i*19,22-h/3+k,2,2,'#ffd27a')}
+   R(150,40,34,14,'#111');x.fillStyle='#ff2a2a';x.font='bold 9px monospace';x.fillText('D-100',153,50);
+   hero(96,104,t,{bob:0,s:.9});R(90,74,12,4,'#7ad8ff88')},
+  L:[['???','문명은 실수였다. 100일 뒤, 이 도시를 원시로 되돌리겠다. — 닥터 제로'],['주인공','또 나야아아아—?! (런닝셔츠만 남기고 쏙)']]}
+ ];
+ function draw(){const t=(performance.now()-t0)/1000;x.imageSmoothingEnabled=false;x.clearRect(0,0,W,H);P[idx].draw(t);raf=requestAnimationFrame(draw)}
+ function show(i){idx=Math.max(0,Math.min(P.length-1,i));const p=P[idx],ch=el.querySelector('.stCh'),first=idx===0||P[idx-1].ch!==p.ch;
+  ch.textContent=p.ch;ch.classList.toggle('new',first);el.querySelector('.stNo').textContent=`${idx+1} / ${P.length}`;
+  el.querySelector('.stTx').innerHTML=p.L.map(([who,s])=>who?`<div class="sb"><b>${who}</b>${s}</div>`:`<div class="sb cap">${s}</div>`).join('');
+  el.querySelector('.stPrev').style.visibility=idx?'visible':'hidden';el.querySelector('.stNext').textContent=idx===P.length-1?'🏙️ 4부로!':'다음 ▶';
+  el.querySelector('.stPan').classList.remove('flip');void el.offsetWidth;el.querySelector('.stPan').classList.add('flip');
+  try{tone('triangle',520+idx*20,700+idx*20,.08,.03)}catch(_){}}
+ function open(){if(!el){el=document.createElement('div');el.id='p4story';el.innerHTML=`<div class="stTop"><span class="stCh"></span><span class="stNo"></span><button class="stX">✕ 닫기</button></div><div class="stPan"><canvas width="${W}" height="${H}"></canvas></div><div class="stTx"></div><div class="stNav"><button class="stPrev">◀ 이전</button><button class="stSkip">건너뛰기</button><button class="stNext">다음 ▶</button></div>`;document.body.appendChild(el);
+   cv=el.querySelector('canvas');x=cv.getContext('2d');
+   el.querySelector('.stX').onclick=el.querySelector('.stSkip').onclick=e=>{e.stopPropagation();close()};
+   el.querySelector('.stPrev').onclick=e=>{e.stopPropagation();show(idx-1)};
+   el.querySelector('.stNext').onclick=e=>{e.stopPropagation();if(idx===P.length-1)close();else show(idx+1)};
+   el.querySelector('.stPan').onclick=e=>{e.stopPropagation();const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left+r.width*.3)show(idx-1);else if(idx<P.length-1)show(idx+1)};
+   let sx=null;el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)show(idx+(dx<0?1:-1))},{passive:true});
+   ['pointerdown','mousedown','keydown'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()))}
+  el.hidden=false;t0=performance.now();show(0);cancelAnimationFrame(raf);draw()}
+ function close(){if(el)el.hidden=true;cancelAnimationFrame(raf)}
+ return{open,close,count:P.length}})();
+$('m4Story').onclick=e=>{e.stopPropagation();startAudio();STORY.open()};
+
 function pickMode(on){document.body.classList.toggle('pick',!!on)}
 pickMode(true);
 $('pk13').onclick=e=>{e.stopPropagation();startAudio();pickMode(false);p4Mode(false);if(p4Mus!=null){musicOn=p4Mus;p4Mus=null}if(P4ON){play();setTimeout(()=>p4Exit(),50)}};
