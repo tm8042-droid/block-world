@@ -23,6 +23,8 @@ const ITEMS={
  ticket:{n:'지하철 승차권',ic:'🎫',tab:'clue',d:'개찰구에 대면 나갈 수 있어요 (1회용)'},
  pass:{n:'김정기의 정기권',ic:'🪪',tab:'clue',d:'할배의 옛 동료 이름이 적힌 정기권 · 개찰구 통과'},
  note:{n:'할배의 쪽지',ic:'📝',tab:'clue',d:'“이 사람에게 김정기의 신분증을 내주시오 — 꼬질”'},
+ jug:{n:'빈 물통',ic:'🪣',tab:'clue',d:'김씨에게 받은 물통 · 분수대에서 채워요'},jugF:{n:'물 담긴 물통',ic:'🪣',tab:'clue',d:'텐트촌 공용 물통에 부어요'},bag:{n:'김씨의 침낭',ic:'🛌',tab:'clue',d:'불량배에게서 되찾은 침낭'},resid:{n:'임시 거주 확인증',ic:'📄',tab:'clue',d:'불심검문 통과'},meter:{n:'제이의 측정기',ic:'📻',tab:'tool',d:'방사능 측정기'},token:{n:'Z-LAB 출입 토큰',ic:'🪙',tab:'clue',d:'분수대 바닥에서 찾은 토큰'},memo:{n:'김정기의 수첩',ic:'📓',tab:'clue',d:'「제어기는 셋으로 나뉘어 있다…」'},ctrl:{n:'제어기 부품 1/3',ic:'🧊',tab:'clue',d:'닥터 제로 핵폭탄 제어기의 부품'},pass2:{n:'공사 인부 출입증',ic:'🪖',tab:'clue',d:'지하차도 출입'},can:{n:'빈 캔',ic:'🥫',tab:'clue',d:'고물상 30원'},paper:{n:'폐지',ic:'📰',tab:'clue',d:'고물상 20원'},
+ onigiri:{n:'삼각김밥',ic:'🍙',tab:'food',zl:1,d:'배고픔 +30',use(){eat('onigiri',{fd:30},'참치마요 최고!')}},
  idcard:{n:'김정기의 신분증',ic:'🪪',tab:'clue',d:'할배의 옛 동료 · 전 역무원 김정기의 낡은 신분증 · 꼬질 할배에게 가져다주자'},
  key:{n:'역무실 열쇠',ic:'🗝️',tab:'tool',d:'밤에 잠긴 역무실 문을 열 수 있어요'},
  wallet:{n:'남의 지갑',ic:'👛',tab:'clue',d:'주인 신분증이 들어 있어요 · 분실물 센터에 맡길 수 있어요'}
@@ -317,9 +319,10 @@ const LIE={hL:-.12,hR:-.12,kL:.35,kR:.35,sLz:.12,sRz:.12,eL:-.15,eR:-.15,hx:-.15
 /* ================= 역 만들기 ================= */
 let scene,root,cam,amb,hemi,dl;
 const SOL=[],INT=[];
-function bx(x0,y0,z0,x1,y1,z1,mat,o){o=o||{};const w=x1-x0,h=y1-y0,d=z1-z0;const g=new THREE.BoxGeometry(w,h,d);if(mat.map)uvScale(g,w,h,d,mat.userData.ts||1);const m=new THREE.Mesh(g,mat);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);root.add(m);if(o.dyn)m.userData.dyn=1;let s=null;if(o.solid!==false){s={x0,x1,y0,y1,z0,z1};SOL.push(s)}m.userData.sol=s;return m}
-function cyl(x,y0,z,r,h,mat,solid){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,8),mat);m.position.set(x,y0+h/2,z);root.add(m);if(solid!==false)SOL.push({x0:x-r,x1:x+r,y0,y1:y0+h,z0:z-r,z1:z+r});return m}
-function sign(txt,sub,x,y,z,ry,w,h,bg,fg){const H=Math.round(512*h/w);const t=cvTex(512,H,(c,W,Hh)=>{c.fillStyle=bg;c.fillRect(0,0,W,Hh);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';c.font=`bold ${Math.round(Hh*(sub?.4:.56))}px sans-serif`;c.fillText(txt,W/2,sub?Hh*.37:Hh/2,W*.94);if(sub){c.font=`${Math.round(Hh*.22)}px sans-serif`;c.fillText(sub,W/2,Hh*.78,W*.94)}});const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,y,z);m.rotation.y=ry||0;root.add(m);return m}
+let CUR=null;
+function bx(x0,y0,z0,x1,y1,z1,mat,o){o=o||{};const w=x1-x0,h=y1-y0,d=z1-z0;const g=new THREE.BoxGeometry(w,h,d);if(mat.map)uvScale(g,w,h,d,mat.userData.ts||1);const m=new THREE.Mesh(g,mat);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);(CUR||root).add(m);if(o.dyn)m.userData.dyn=1;let s=null;if(o.solid!==false){s={x0,x1,y0,y1,z0,z1};SOL.push(s)}m.userData.sol=s;return m}
+function cyl(x,y0,z,r,h,mat,solid){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,8),mat);m.position.set(x,y0+h/2,z);(CUR||root).add(m);if(solid!==false)SOL.push({x0:x-r,x1:x+r,y0,y1:y0+h,z0:z-r,z1:z+r});return m}
+function sign(txt,sub,x,y,z,ry,w,h,bg,fg){const H=Math.round(512*h/w);const t=cvTex(512,H,(c,W,Hh)=>{c.fillStyle=bg;c.fillRect(0,0,W,Hh);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';c.font=`bold ${Math.round(Hh*(sub?.4:.56))}px sans-serif`;c.fillText(txt,W/2,sub?Hh*.37:Hh/2,W*.94);if(sub){c.font=`${Math.round(Hh*.22)}px sans-serif`;c.fillText(sub,W/2,Hh*.78,W*.94)}});const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,y,z);m.rotation.y=ry||0;(CUR||root).add(m);return m}
 function lightStrip(x0,x1,z,y){bx(x0,y-.06,z-.12,x1,y,z+.12,M.light,{solid:false})}
 function interact(x,y,z,r,label,fn,o){const it=Object.assign({x,y,z,r,label,fn},o||{});INT.push(it);return it}
 function stairs(x0,x1,zStart,dir,y0,n){for(let i=0;i<n;i++){const za=zStart+dir*i*.5,zb=za+dir*.5;bx(x0,y0-1,Math.min(za,zb),x1,y0+.25*(i+1),Math.max(za,zb),i%2?M.floor:M.steel)}}
@@ -502,6 +505,7 @@ function build(){
  bx(-3.7,6,-56,-3.5,16,-40,M.wall);bx(3.5,6,-56,3.7,16,-40,M.wall);
  bx(-3.5,12,-56,3.5,12.4,-52,M.floor);bx(-3.5,12.4,-56.2,3.5,16,-56,M.sky,{solid:true});
  bx(-3.5,15,-52,3.5,15.2,-40,M.ceil,{solid:false});
+ interact(0,12,-54.6,2.2,'☀️ 지상 광장으로 나가기',()=>{if(S.cleared)enterPlaza()},{cond:()=>!!(S&&S.cleared)});
  const sun=new THREE.PointLight(0xfff2d0,1.2,22);sun.position.set(0,14,-53);scene.add(sun);
  buildDirt();buildDepth();mergeStatic();
 }
@@ -565,8 +569,8 @@ function T_SQ(){B.tone('square',1800,1400,.04,.012)}
 function tapDrink(kind,x,z){if(pl.act&&pl.act.k!=='reach')return;pl.act=null;const f=faucetAt(x,z);pl.ry=Math.atan2(x-pl.x,z-pl.z);
  if(!(f.t>0)){pl.act={k:'reach',t:0,dur:.6,touch:.3,fired:0,fn:()=>{f.t=9;T_SQ();sfx('water');B.tip('🚰 물이 콸콸 나와요 — 한 번 더 X를 눌러 물을 마셔요',2200)}};return}
  f.t=Math.max(f.t,2.4);pl.act={k:'drink',t:0,dur:1.8,touch:.4,fired:0,fn:()=>{sfx('gulp')},done:()=>{drinkT=0;drink(kind);f.t=Math.min(f.t,.6)}}}
-function mergeStatic(){const groups=new Map(),rm=[];root.updateMatrixWorld(true);for(const m of root.children){if(!m.isMesh||m===swirl||m.userData.dyn||Array.isArray(m.material))continue;const k=m.material.uuid;if(!groups.has(k))groups.set(k,{mat:m.material,list:[]});groups.get(k).list.push({geo:m.geometry,matrix:m.matrix.clone()});rm.push(m)}
- for(const m of rm)root.remove(m);for(const {mat,list} of groups.values())root.add(new THREE.Mesh(mergeGeos(list),mat))}
+function mergeStatic(G){G=G||root;const groups=new Map(),rm=[];G.updateMatrixWorld(true);for(const m of G.children){if(!m.isMesh||m===swirl||m.userData.dyn||Array.isArray(m.material))continue;const k=m.material.uuid;if(!groups.has(k))groups.set(k,{mat:m.material,list:[]});groups.get(k).list.push({geo:m.geometry,matrix:m.matrix.clone()});rm.push(m)}
+ for(const m of rm)G.remove(m);for(const {mat,list} of groups.values())G.add(new THREE.Mesh(mergeGeos(list),mat))}
 function mkSwirl(){const t=cvTex(128,128,(c,W)=>{const g=c.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'#ffffff');g.addColorStop(.3,'#b8f4ff');g.addColorStop(.7,'#8a5cff');g.addColorStop(1,'rgba(60,20,160,0)');c.fillStyle=g;c.beginPath();c.arc(64,64,62,0,7);c.fill();c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=5;for(let k=0;k<4;k++){c.beginPath();for(let a=0;a<5.5;a+=.1){const r=8+a*9,q=a+k*Math.PI/2;c.lineTo(64+Math.cos(q)*r,64+Math.sin(q)*r)}c.stroke()}});
  return new THREE.Mesh(new THREE.CircleGeometry(1.1,36),new THREE.MeshBasicMaterial({map:t,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,opacity:.85}))}
 
@@ -640,6 +644,7 @@ body.p4 #bPlus{visibility:visible!important;pointer-events:auto!important;displa
 @keyframes p4lb{0%{transform:translateY(110%)}22%{transform:translateY(55%)}32%{transform:translateY(82%)}55%{transform:translateY(35%)}66%{transform:translateY(52%)}100%{transform:translateY(0)}}
 #p4eye.cl{background:rgba(10,0,0,.28);transition:background 1s}
 #p4fps{position:fixed;right:calc(8px + env(safe-area-inset-right));bottom:calc(4px + env(safe-area-inset-bottom));z-index:6;font:800 11px monospace;color:#7dff9a;background:#0008;padding:2px 6px;border-radius:6px;pointer-events:auto}#p4fps.lo{color:#ffd23a}#p4fps.bad{color:#ff6060}
+.p4mini{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:#0008}.p4mini .bx{background:#1c2230;border:3px solid #000;border-radius:14px;padding:14px 18px;text-align:center;color:#fff;box-shadow:0 8px 0 #0008;min-width:260px}.p4mini h3{margin:0 0 6px;font-size:17px}.p4mini .bt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}.p4mini button{border:2px solid #000;border-radius:10px;padding:10px 14px;font:800 16px inherit;background:#ffd23a;color:#222;cursor:pointer}.p4mini .tm{font:800 13px monospace;color:#9fd}
 #p4vig{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(160,0,0,.55) 78%,rgba(90,0,0,.9) 100%)}
 #p4bust{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:41;pointer-events:none;opacity:0;font:900 44px sans-serif;color:#fff;text-shadow:0 0 0 #000,3px 3px 0 #b00000,-2px -2px 0 #000,0 0 18px #ff2020;white-space:nowrap;text-align:center}
 #p4bust small{display:block;font:900 18px sans-serif;color:#ffd23a;text-shadow:2px 2px 0 #000;margin-top:4px}
@@ -667,11 +672,12 @@ function getPop(ic,name,sub,k){const el=document.createElement('div');el.classNa
   const ie=el.querySelector('i'),r=ie.getBoundingClientRect();if(tgt){ie.style.transition='transform .55s cubic-bezier(.5,-.3,.7,1),opacity .55s';ie.style.transform=`translate(${tgt.left+tgt.width/2-(r.left+r.width/2)}px,${tgt.top+tgt.height/2-(r.top+r.height/2)}px) scale(.45)`}
   el.classList.add('out');setTimeout(()=>{el.remove();if(tgt){const bar=$('p4bar');bar&&bar.classList.remove('bump');void(bar&&bar.offsetWidth);bar&&bar.classList.add('bump')}},600)},1100)}
 function drawBar(){const b=$('p4bar');if(!b||!S)return;const n=hotN();let h='';for(let i=0;i<n;i++){const k=S.hot[i];h+=`<div data-i="${i}" class="${i===sel?'on':''}">${k&&ITEMS[k]?ITEMS[k].ic:''}${k&&cnt(k)>1?`<i>${cnt(k)}</i>`:''}</div>`}b.innerHTML=h}
+function pzLoc(){const x=pl.x-OX,z=pl.z;if(x<-28&&Math.abs(z)<8)return'24 편의점';if(x<-28&&z>20)return'파출소 앞';if(x<-26&&z<-26)return'지하차도 입구';if(x>16&&z<-22)return'공사장';if(x>26&&z>22)return'고물상';if(x>28)return'공원 · 텐트촌';if(z<-28)return'전광판 아래';if(Math.abs(x)<6&&Math.abs(z)<6)return'분수대';if(z>15&&Math.abs(x)<5)return'역 출구';return'광장'}
 function locName(){if(inOffice(pl.x,pl.z))return'역무실';if(pl.x>24.2&&pl.y>5)return'화장실';return pl.z>-5?'승강장':pl.z>-17?'계단':pl.z>-31?'대합실':pl.z>-40?'개찰구 밖':'나가는 계단'}
 function drawHud(){if(!S)return;const g=(id,v)=>{const e=$(id);e.querySelector('s').style.width=clamp(v,0,100)+'%';const u=e.querySelector('u');if(u)u.textContent=Math.round(clamp(v,0,100));e.classList.toggle('low',v<20)};g('p4gw',S.wt);g('p4gf',S.fd);g('p4gs',S.sl);$('p4mo').textContent=S.money.toLocaleString();if(lastMo!=null&&S.money!==lastMo){sfx(S.money>lastMo?'coin':'pay');const me=$('p4mo');me.style.color=S.money>lastMo?'#7dff9a':'#ff8a8a';clearTimeout(moT);moT=setTimeout(()=>me.style.color='',700)}lastMo=S.money;
  const d=Math.max(0,100-dayIdx()),m=Math.floor(S.t%1440),hh=Math.floor(m/60),mm=Math.floor(m%60);$('p4day').textContent='D-'+d;$('p4clk').textContent=`${dayIdx()+1}일째 · ${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;$('p4star').textContent='⭐'.repeat(S.star);
- const J=S.job;$('p4job').textContent=!J?'':J.k==='box'?`📦 박스 ${5-J.left-(J.carry?1:0)}/5 배달`:J.k==='clean'?`🧹 쓰레기 ${J.done}/10 · 손에 ${J.hold}개 · ${Math.max(0,Math.ceil((J.until-S.t)/60))}시간 남음`:'';
- const lt='🚇 어나더 시티 중앙역 · '+locName(),le=$('p4loc');if(le.textContent!==lt){le.textContent=lt;le.classList.add('new');clearTimeout(locT);locT=setTimeout(()=>le.classList.remove('new'),3000)}
+ const J=S.job;$('p4job').textContent=!J?'':J.k==='box'?`📦 박스 ${5-J.left-(J.carry?1:0)}/5 배달`:J.k==='clean'?`🧹 쓰레기 ${J.done}/10 · 손에 ${J.hold}개 · ${Math.max(0,Math.ceil((J.until-S.t)/60))}시간 남음`:'';if(!J&&S.zone==='plaza'){const b=S.base||{};$('p4job').textContent=`${b.shelter?'✅':'⬜'}🛏️ ${b.income?'✅':'⬜'}💰 ${b.food?'✅':'⬜'}🍙 ${b.id?'✅':'⬜'}🪪 · 🔍${clueN()}/8`}
+ const lt=S.zone==='plaza'?'🏙️ 중앙역 앞 광장 · '+pzLoc():'🚇 어나더 시티 중앙역 · '+locName(),le=$('p4loc');if(le.textContent!==lt){le.textContent=lt;le.classList.add('new');clearTimeout(locT);locT=setTimeout(()=>le.classList.remove('new'),3000)}
  const te=document.getElementById('tip'),tv=te&&te.style.opacity==='1'&&te.textContent;le.style.top=tv?`calc(${te.offsetHeight+22}px + env(safe-area-inset-top))`:''}
 let locT=0,lastMo=null,moT=0;
 function setLabels(on){const L={bBr:'상호작용',bPl:'사용',bSit:'앉기',bJ:'점프'};
@@ -718,7 +724,7 @@ function iconTag(txt){const t=cvTex(64,64,(c)=>{c.font='48px sans-serif';c.textA
 const NPCS=[],EXT=[];const NP={};
 const SEAT=[[-18,0,-4.35,0],[-6,0,-4.35,0],[6,0,-4.35,0],[18,0,-4.35,0],[-5,6,-21.75,0],[-3,6,-21.75,0],[3,6,-21.75,0],[5,6,-21.75,0]];
 function placeY(p){const g=groundAt(p.x,p.z,p.y);if(g>-50)p.y=g}
-function coreNPC(id,name,col,look,x,z,ry,talk,y0){const g=mkPerson(Object.assign(look,{rig:1}));root.add(g);const tag=nameTag(name,col);tag.position.y=2.15;g.add(tag);
+function coreNPC(id,name,col,look,x,z,ry,talk,y0){const g=mkPerson(Object.assign(look,{rig:1}));(CUR||root).add(g);const tag=nameTag(name,col);tag.position.y=2.15;g.add(tag);
  const n={id,name,g,x,z,y:y0||0,ry,talk,tag,home:[x,z,ry],mode:'idle',t:0,ph:Math.random()*6,here:true};placeY(n);g.position.set(n.x,n.y,n.z);g.rotation.y=ry;NPCS.push(n);NP[id]=n;n.zz=iconTag('💤');n.zz.position.y=2.05;n.zz.visible=false;g.add(n.zz);return n}
 function spawnCore(){
  coreNPC('gp','🧔 꼬질 할배','#ffd27a',{skin:0xdcae88,hair:0x9a9a9a,beanie:0x5b3a2a,beard:0xbdbdbd,top:0x6b5a45,topStyle:'coat',coatLong:1,bot:0x4a4038,shoe:0x3a2a1a,sd:3},-30.3,-3.2,Math.PI*.15,talkGP);
@@ -731,6 +737,13 @@ function spawnCore(){
 /* --- 핵심 NPC 행동 --- */
 function guardSees(x,z,y,range){const g=NP.gd;if(!g||g.mode==='sleep'||!g.here)return false;if(Math.abs(y-g.y)>2.2)return false;const dx=x-g.x,dz=z-g.z,d=Math.hypot(dx,dz);if(d>(range||8))return false;if(d<2.2)return true;let a=Math.atan2(dx,dz)-g.ry;while(a>Math.PI)a-=Math.PI*2;while(a<-Math.PI)a+=Math.PI*2;return Math.abs(a)<.62}
 function stOnDuty(){const h=hourNow();return h>=6&&h<23&&h!==12}
+function pzNpc(n,dt,h){n.sleep=false;n.poseP=null;const id=n.id;
+ if(id==='kim'){n.sleep=h<6;n.poseP=Object.assign({},FLOORSIT,n.sleep?{hx:.55,crx:.25}:{hx:Math.sin(n.ph*.5)*.06})}
+ else if(id==='gm'){n.here=h>=8&&h<18;n.poseP=Object.assign({},SIT,{hx:.1+Math.sin(n.ph*.7)*.05,sR:-.6+Math.sin(n.ph*3)*.3})}
+ else if(id==='pk')n.here=h>=8&&h<20;
+ else if(id==='jy')n.here=h>=10||h<2;
+ else if(id==='po'){n.here=(h>=8&&h<22)||!!poChase;if(n.here&&!poChase&&!n.talking){const[tx,tz]=n.route[n.ri],dx=tx-n.x,dz=tz-n.z,d=Math.hypot(dx,dz);if(d<.4)n.ri=(n.ri+1)%n.route.length;else{n.x+=dx/d*1.7*dt;n.z+=dz/d*1.7*dt;n.ry=lerpAng(n.ry,Math.atan2(dx,dz),Math.min(1,dt*6));n.walk=1}}if(poChase)n.walk=1}
+ else if(id[0]==='b'&&id.length===2){n.here=h>=22||h<5;n.sleep=h>=2&&h<5;if(n.sleep)n.poseP=Object.assign({},FLOORSIT,{hx:.55,crx:.25})}}
 function npcUpd(dt){const h=hourNow();
  for(const n of NPCS){n.ph+=dt;const u=n.g.userData;n.walk=0;
   if(n.id==='st'){n.here=stOnDuty();}
@@ -739,17 +752,19 @@ function npcUpd(dt){const h=hourNow();
   if(n.id==='lf'){n.here=h>=9&&h<18}
   if(n.id==='gp'){n.sleep=h>=23||h<6;n.zz.visible=n.sleep}
   if(n.id==='gd')gdUpd(n,dt,h);
+  if(n.pz)pzNpc(n,dt,h);
   n.g.visible=n.here!==false;
   if(n.talking){const dx=pl.x-n.x,dz=pl.z-n.z;n.ry=lerpAng(n.ry,Math.atan2(dx,dz),Math.min(1,dt*8))}
   placeY(n);n.g.position.set(n.x,n.y,n.z);n.g.rotation.y=n.ry;
   let P;const k=Math.min(1,(dt||.016)*10);
   if(n.id==='gp')P=Object.assign({},FLOORSIT,n.sleep?{hx:.55,crx:.25}:{hx:Math.sin(n.ph*.6)*.06});
   else if(n.id==='gd'&&n.mode==='sleep')P=Object.assign({},FLOORSIT,{hx:.5+Math.sin(n.ph*1.2)*.05,crx:.2});
+  else if(n.poseP)P=Object.assign({},n.poseP);
   else{P=walkPose(n.ph*(n.chase?11:7),n.walk,!!n.chase,n.ph);if(n.chase){P.sR=-1.3;P.eR=-.4}
    if(n.id==='mn'&&n.turned){P.sL=P.sR=-2.3+Math.sin(n.ph*4)*.2;P.eL=P.eR=-.3;P.hx=-.25}
    if(n.talking){P.sR=-.5+Math.sin(n.ph*3)*.15;P.eR=-.9}}
   setPose(u,P,k);
-  n.zz.visible=n.id==='gp'?n.sleep:n.id==='gd'?n.mode==='sleep':false;
+  n.zz.visible=n.pz?!!n.sleep:n.id==='gp'?n.sleep:n.id==='gd'?n.mode==='sleep':false;
   n.tag.visible=Math.hypot(pl.x-n.x,pl.z-n.z)<14}}
 function gdUpd(n,dt,h){const sleepT=h>=0&&h<5;
  if(n.mode==='chase'){chaseStep(n,dt);return}
@@ -792,7 +807,7 @@ function scoldJail(){const n=NP.gd,G=['💂','강 경비'],J=jailInfo||{hrs:6,lo
 function releaseJail(){const n=NP.gd;if(!n||n.mode!=='scold')return;S.sk.good+=5;setGDoor(1);B.tip('🚪 철컥 — 경비원이 경비실 문을 열어 줬어요',2200);
  setTimeout(()=>B.tip(`🛡️ 풀려났어요 — 남은 날 D-${Math.max(0,100-dayIdx())}`,2600),2300);
  n.mode='walkout';n.path=[[25.2,-27.4],[22.6,-27.4]];saveS()}
-function faint(){if(fading)return;fading=1;eyeFx('close',()=>{fading=0;fadeDo('😵 눈앞이 캄캄해져요… 털썩','',()=>{passTime(6*60);S.wt=Math.max(S.wt,30);S.fd=Math.max(S.fd,25);S.sl=Math.max(S.sl,50);S.zeroT=0;pl.x=-29.6;pl.z=-1.6;pl.y=0;pl.vy=0;saveS();
+function faint(){if(fading)return;fading=1;eyeFx('close',()=>{fading=0;fadeDo('😵 눈앞이 캄캄해져요… 털썩','',()=>{passTime(6*60);S.wt=Math.max(S.wt,30);S.fd=Math.max(S.fd,25);S.sl=Math.max(S.sl,50);S.zeroT=0;if(S.zone==='plaza'){const sh=S.base&&S.base.shelter;pl.x=sh?X(36.6):X(-28.6);pl.z=sh?-4.5:28;pl.y=0;pl.vy=0;saveS();setTimeout(()=>{const n=sh?NP.kim:NP.yn;if(n)say(n,sh?[['🧔','김씨','쯧… 광장 한복판에 뻗어 있길래 끌고 왔다. 물 마셔. 몸 챙기라고 했지.']]:[['👮','윤 순경','길에 쓰러져 계셨어요! 119 부를 뻔했잖아요. 물이라도 드세요… 잘 곳은 있어요?']])},500);return}pl.x=-29.6;pl.z=-1.6;pl.y=0;pl.vy=0;saveS();
   setTimeout(()=>{const n=NP.gp;if(n)say(n,[['🧔','꼬질 할배','정신이 드나? 승강장에 쓰러져 있길래 끌고 왔지. 물이랑 빵 부스러기 좀 먹였어. 몸 좀 챙기라고, 젊은이.']])},500)},1600);setTimeout(()=>eyeFx('open'),2300)})}
 function sleepAt(where){if(S.star>0){B.tip('⭐ 수배 중엔 마음 놓고 잘 수 없어요!',2000);return}if(S.sl>85){B.tip('😴 아직 졸리지 않아요',1500);return}
  if(where==='box'&&!S.q.gpBox){const n=NP.gp,f=foodForGP();say(n,[['🧔','꼬질 할배',f?`어이어이, 거긴 내 자리야! …응? 그 ${ITEMS[f].n}… 그거 나 주면 생각해 보지.`:'어이어이, 거긴 내 자리야! …빵이라도 하나 구해 오면 생각해 보지.',f?[[`${ITEMS[f].ic} ${ITEMS[f].n} 드리기`,()=>giveGP(n,f)],['할배와 이야기하기',()=>talkGP(n)],['그냥 가기',null]]:[['할배와 이야기하기',()=>talkGP(n)],['알겠어요',null]]]]);return}
@@ -1102,7 +1117,7 @@ function crimeGate(st,vault){alarm(6);B.tone('square',1000,1000,.15,.06);B.tone(
 const TITLE={hint:'🎫 할배의 단서',pay:'💳 정직한 승객',ticket:'🎫 운 좋은 승객',clean:'🧹 성실한 청소부',pass:'🪪 정기권의 주인',steal:'🌑 역무실의 그림자',jump:'🏃 전설의 개찰구 점퍼'};
 function stageClear(){if(S.stage>=2&&S.cleared){return}S.stage=2;S.cleared=1;const by=S.exitBy||(S.star>0?'jump':'ticket');S.exitBy=by;const g=NP.gd;if(g.mode==='chase'){g.mode='return';g.chase=0}saveS();
  fadeDo('☀️ …눈부셔!','',()=>{B.tip('🏙️ 빌딩 숲 사이로 하늘이 보여요. 전광판마다 닥터 제로의 얼굴이…',3600);setTimeout(()=>B.tip(`📺 “보아라, 회색 숲을. 100일 뒤, 이 도시는 다시 초록으로 돌아갈 것이다…” — 남은 날 D-${Math.max(0,100-dayIdx())}`,4400),3800);
-  setTimeout(()=>ask('🎉 1스테이지 클리어!',`중앙역 탈출 성공 — 칭호 <b>${TITLE[by]}</b>${S.star>0?'<br>⭐ 수배를 단 채로 지상에 나왔어요…':''}<br><br>2스테이지 「지상 도심」은 다음 업데이트에서 열려요.`,[['역으로 돌아가 더 놀기',()=>{pl.x=0;pl.z=-50;pl.y=11;pl.ry=0}],['원래 세계로',()=>B.exit()]]),8600)},1200)}
+  setTimeout(()=>ask('🎉 1스테이지 클리어!',`중앙역 탈출 성공 — 칭호 <b>${TITLE[by]}</b>${S.star>0?'<br>⭐ 수배를 단 채로 지상에 나왔어요…':''}<br><br>☀️ 지상 「중앙역 앞 광장」에서 새 이야기가 시작돼요!`,[['☀️ 지상 광장으로 나가기',()=>enterPlaza()],['역으로 돌아가 더 놀기',()=>{pl.x=0;pl.z=-50;pl.y=11;pl.ry=0}],['원래 세계로',()=>B.exit()]]),8600)},1200)}
 
 /* --- 소매치기 게이지 --- */
 let pick=null;
@@ -1228,7 +1243,7 @@ P4.btn=(k,down)=>{if(!P4.on)return;if(askEl&&!askEl.hidden)return;if($('p4mg')&&
  if(bagOpen&&k!=='bag')return;
  if(k==='bag')bagOpen?closeBag():openBag();else if(k==='act')act();else if(k==='use')useHot();else if(k==='zl')useZL();else if(k==='lq')useLQ();else if(k==='dodge')dodge();
  else if(k==='sit')sitToggle();else if(k==='pet')dodge();
- else if(k==='map')B.tip('🗺️ 지도는 휴대폰을 구하면 볼 수 있어요',2000);else if(k==='prev'){sel=(sel+hotN()-1)%hotN();drawBar()}else if(k==='next'){sel=(sel+1)%hotN();drawBar()}
+ else if(k==='map'){if(S.zone==='plaza')pzMap();else B.tip('🗺️ 지도는 휴대폰을 구하면 볼 수 있어요',2000)}else if(k==='prev'){sel=(sel+hotN()-1)%hotN();drawBar()}else if(k==='next'){sel=(sel+1)%hotN();drawBar()}
  else if(k==='craft')B.tip('🔨 4부에서는 블록 제작을 할 수 없어요 — 도시에서 구하거나 사야 해요',2400)};
 P4.key=(code,down)=>{if(!P4.on)return false;if(code==='ShiftLeft'||code==='ShiftRight'){if(!(S.job&&S.job.carry)){pl.run=!!down;runLbl()}return true}
  if(code==='KeyF'){P4.btn('act',!!down);return true}
@@ -1236,6 +1251,261 @@ P4.key=(code,down)=>{if(!P4.on)return false;if(code==='ShiftLeft'||code==='Shift
  if(code==='Escape'){if(dlg&&!dlg.hidden){dlgQ=[];dlgNext();return true}if(askEl&&!askEl.hidden){askEl.hidden=true;return true}if(bagOpen){closeBag();return true}return false}
  const m={KeyE:'bag',KeyI:'bag',KeyQ:'use',KeyZ:'zl',KeyC:'dodge',KeyV:'lq',KeyM:'map',KeyR:'dodge',KeyX:'sit'}[code];if(m){P4.btn(m,true);return true}
  if(/^Digit[1-6]$/.test(code)){const i=+code.slice(5)-1;if(i<hotN()){sel=i;drawBar()}return true}return false};
+/* ===================== 4부 2스테이지 · 1구역 「중앙역 앞 광장」 ===================== */
+const OX=300;let PZ=null,pzBuilt=false,PW=[],pzScreen=null,pzScreenT=0,rainP=null,truck=null,pzCans=[],pzCanMesh=[],poChase=null;
+const PZT={
+ grass:dot(p=>{p(0,0,16,16,'#5f9a45');for(let i=0;i<30;i++)p(rnd(i)*16|0,rnd(i+3)*16|0,1,2,rnd(i+9)<.5?'#4d8a3a':'#74b052')}),
+ asph:dot(p=>{p(0,0,16,16,'#4a4d54');for(let i=0;i<24;i++)p(rnd(i+2)*16|0,rnd(i+4)*16|0,1,1,'#5a5e66')}),
+ pave:dot(p=>{p(0,0,16,16,'#c9b8a0');p(0,0,16,1,'#a8967e');p(0,8,16,1,'#a8967e');p(0,0,1,8,'#a8967e');p(8,8,1,8,'#a8967e');p(4,3,2,2,'#d6c6ae')}),
+ conc:dot(p=>{p(0,0,16,16,'#b4b6b8');p(0,0,16,1,'#9a9c9e');p(0,0,1,16,'#9a9c9e')}),
+ brick:dot(p=>{p(0,0,16,16,'#a85a42');for(let y=0;y<16;y+=4){p(0,y,16,1,'#d8c8b8');for(let x=(y/4%2)*4;x<16;x+=8)p(x,y,1,4,'#d8c8b8')}}),
+ facade:dot(p=>{p(0,0,16,16,'#8fa3b8');for(let y=2;y<16;y+=5)for(let x=2;x<16;x+=5)p(x,y,3,3,'#cfe4f6');p(0,0,16,1,'#7a8ea3')}),
+ facade2:dot(p=>{p(0,0,16,16,'#d9cfbf');for(let y=2;y<16;y+=5)for(let x=2;x<16;x+=5)p(x,y,3,3,'#6f9fc8')}),
+ leaf:dot(p=>{p(0,0,16,16,'#3f8f3a');for(let i=0;i<20;i++)p(rnd(i+11)*16|0,rnd(i+13)*16|0,2,2,'#5cb050')}),
+ tent:dot(p=>{p(0,0,16,16,'#3a6a8a');p(0,7,16,2,'#2a5a7a')}),
+ fence:dot(p=>{p(0,0,16,16,'#f0c020');for(let i=-16;i<16;i+=6)for(let k=0;k<16;k++)if(i+k>=0&&i+k<16)p(i+k,k,3,1,'#222')})
+};
+const PMt={grass:lam({map:PZT.grass},.5),asph:lam({map:PZT.asph},.5),pave:lam({map:PZT.pave},.6),conc:lam({map:PZT.conc},1),brick:lam({map:PZT.brick},.5),
+ fac:lam({map:PZT.facade},.25),fac2:lam({map:PZT.facade2},.25),leaf:lam({map:PZT.leaf},1),trunk:M.wood,tent:lam({map:PZT.tent},1),fence:lam({map:PZT.fence},.5),
+ water:new THREE.MeshLambertMaterial({color:0x5ab8e8,transparent:true,opacity:.75}),whiteL:lam({color:0xf4f4f4}),line:lam({color:0xf2f2f2}),orange:lam({color:0xe8703a})};
+const X=v=>OX+v;
+const PB=(x0,y0,z0,x1,y1,z1,m,o)=>bx(X(x0),y0,z0,X(x1),y1,z1,m,o);
+const PS=(t,s,x,y,z,ry,w,h,bg,fg)=>sign(t,s,X(x),y,z,ry,w,h,bg,fg);
+const PI_=(x,z,r,label,fn,o)=>interact(X(x),0,z,r,label,fn,Object.assign({pz:1},o||{}));
+const inPZ=()=>pl.x>OX-60;
+function pzCode(){if(!S.pz.code){const a=[1,2,3,4];for(let i=3;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}S.pz.code=a.join('')}return S.pz.code}
+function tree(x,z,s){s=s||1;PB(x-.2,0,z-.2,x+.2,2.2*s,z+.2,PMt.trunk);PB(x-1.3*s,2*s,z-1.3*s,x+1.3*s,3.8*s,z+1.3*s,PMt.leaf,{solid:false});PB(x-.8*s,3.8*s,z-.8*s,x+.8*s,4.6*s,z+.8*s,PMt.leaf,{solid:false})}
+function pbench(x,z,ry){PB(x-1.2,0,z-.25,x+1.2,.45,z+.25,M.wood);PB(x-1.2,.45,z+(ry?-.3:.2),x+1.2,1,z+(ry?-.2:.3),M.wood,{solid:false});BENCH.push([X(x-1.2),X(x+1.2),0,z+(ry?.15:-.15),ry?Math.PI:0])}
+function building(x0,z0,x1,z1,h,m,top){PB(x0,0,z0,x1,h,z1,m);PB(x0-.2,h,z0-.2,x1+.2,h+.4,z1+.2,top||M.dark,{solid:false})}
+function buildPlaza(){if(pzBuilt)return;pzBuilt=true;S.pz=S.pz||{};PZ=new THREE.Group();scene.add(PZ);CUR=PZ;
+ // 바닥: 광장 · 도로 · 공원
+ PB(-60,-.5,-60,60,0,60,PMt.asph);PB(-27,0,-27,27,.05,27,PMt.pave);
+ for(const[a,b,c,d]of[[-30,-30,30,-27],[-30,27,30,30],[-30,-27,-27,27],[27,-27,30,27]])PB(a,0,b,c,.12,d,PMt.conc);
+ for(let i=-24;i<=24;i+=2){PB(i,.01,32,i+1,.02,36,PMt.line,{solid:false});PB(i,.01,-36,i+1,.02,-32,PMt.line,{solid:false})}
+ PB(30,0,-26,42,.06,22,PMt.grass);
+ // 외곽 빌딩 숲
+ const B=[[-60,-60,-40,-40,28,PMt.fac],[-38,-60,-16,-46,22,PMt.fac2],[16,-60,38,-46,26,PMt.fac2],[40,-60,60,-42,34,PMt.fac],[-60,40,-44,60,24,PMt.fac2],[-40,44,-14,60,18,PMt.fac],[14,44,40,60,30,PMt.fac2],[44,40,60,60,22,PMt.fac],[46,-38,60,38,20,PMt.fac2],[-60,-38,-46,38,26,PMt.fac]];
+ for(const[a,b,c,d,h,m]of B)building(a,b,c,d,h,m);
+ PB(-44,0,-44,44,8,-43.8,M.dark,{solid:true});PB(-44,0,43.8,44,8,44,M.dark);PB(-44,0,-44,-43.8,8,44,M.dark);PB(43.8,0,-44,44,8,44,M.dark);
+ // 🚇 지하철 출구
+ PB(-3.5,0,16,3.5,.3,22,M.floor);PB(-3.6,.3,16,-3.4,3.2,22,M.steel);PB(3.4,.3,16,3.6,3.2,22,M.steel);PB(-3.8,3.2,15.8,3.8,3.5,22.2,M.glass,{solid:false});PB(-3.5,.3,21.8,3.5,3.2,22,M.dark);
+ PB(-3,.31,17,3,.33,21.6,M.dark,{solid:false});PS('🚇 중앙역','CENTRAL STATION',0,3.9,15.75,Math.PI,4.4,.8,'#1d6e3a','#fff');
+ PI_(0,19.6,2,'🚇 중앙역으로 내려가기',()=>exitPlaza());
+ // ⛲ 분수대
+ PB(-5,0,-5,5,.7,-4.4,PMt.conc);PB(-5,0,4.4,5,.7,5,PMt.conc);PB(-5,0,-4.4,-4.4,.7,4.4,PMt.conc);PB(4.4,0,-4.4,5,.7,4.4,PMt.conc);
+ PB(-4.4,0,-4.4,4.4,.45,4.4,PMt.water,{solid:false});PB(-.6,0,-.6,.6,2.2,.6,PMt.conc);PB(-1.2,2.2,-1.2,1.2,2.4,1.2,PMt.conc);
+ const spray=new THREE.Mesh(new THREE.CylinderGeometry(.08,.5,1.6,8,1,true),new THREE.MeshBasicMaterial({color:0xbfe8ff,transparent:true,opacity:.5,side:THREE.DoubleSide}));spray.position.set(X(0),3.2,0);PZ.add(spray);spray.userData.dyn=1;PZ.userData.spray=spray;
+ PI_(0,5.6,1.8,'⛲ 분수대',()=>fountainMenu(),{dynLabel:()=>'⛲ 분수대 (물 · 동전)'});
+ pbench(8,7,0);pbench(-8,7,0);pbench(8,-7,1);for(const[a,b]of[[-8,6.4],[8,-6.4],[36,5.4],[36,-17.4]])PI_(a,b,1.4,'🪑 벤치에서 자기',()=>{if(isRain()&&!underRoof()){B.tip('☔ 벤치가 흠뻑 젖어서 누울 수 없어요',1800);return}sleepAt('bench')});
+ // 📺 전광판 빌딩 (북쪽)
+ building(-14,-44,14,-34,34,PMt.fac);
+ pzScreen=new THREE.Mesh(new THREE.PlaneGeometry(18,10),new THREE.MeshBasicMaterial({map:cvTex(512,284,()=>{})}));pzScreen.position.set(X(0),14,-33.9);PZ.add(pzScreen);pzScreen.userData.dyn=1;drawScreen();
+ PI_(0,-30.5,3,'📺 전광판 지켜보기',()=>watchScreen());
+ // 🏪 24시 편의점 (서쪽)
+ PB(-40,0,-8,-28.2,.08,8,M.floor,{solid:false});PB(-40,0,-8.2,-28,4.2,-8,M.white);PB(-40,0,8,-28,4.2,8.2,M.white);PB(-40.2,0,-8,-40,4.2,8,M.white);
+ PB(-28.2,0,-8,-28,4.2,-1.4,M.glass);PB(-28.2,0,1.4,-28,4.2,8,M.glass);PB(-28.2,3,-1.4,-28,4.2,1.4,M.white);PB(-40.2,4.2,-8.2,-27.8,4.6,8.2,M.white,{solid:false});
+ PB(-28.1,4.6,-8,-27.9,5.6,8,lam({color:0x2fa84f}),{solid:false});PS('24 편의점  OPEN','삼각김밥 · 생수 · 신문',-27.85,5.1,0,Math.PI/2,7,.95,'#2fa84f','#fff');
+ PB(-35,0,-3,-34,1.1,3,M.wood);for(let k=0;k<3;k++)PB(-39.6,.5+k*.8,-7.5,-38.6,.56+k*.8,7.5,M.steel,{solid:false});PB(-39.6,0,-7.5,-38.6,.5,7.5,M.steel);
+ for(let k=0;k<3;k++)for(let i=0;i<10;i++)PB(-39.5,.56+k*.8,-7.2+i*1.45,-38.8,.86+k*.8,-6.4+i*1.45,[M.red,M.blue,M.green,M.box,lam({color:0xf0c330})][(i+k)%5],{solid:false});
+ PB(-31,0,6,-29.5,1,7.5,M.steel);PS('📰',null,-30.25,1.15,5.95,Math.PI,.5,.4,'#fff','#222');
+ PI_(-30.2,5,1.3,'📰 신문 가판대',()=>readNews());
+ // 🌳 공원 + ⛺ 텐트촌 (동쪽)
+ for(const[a,b,s]of[[34,-22,1],[40,-14,1.1],[33,18,1],[40,12,.9],[36,-2,.8]])tree(a,b,s);
+ pbench(36,6,0);pbench(36,-18,1);
+ for(const[a,b]of[[38,-8],[40.5,-5],[38,-2.5]]){PB(a-1.1,0,b-1,a+1.1,1.4,b+1,PMt.tent);PB(a-.7,1.4,b-.6,a+.7,1.8,b+.6,PMt.tent,{solid:false});PB(a-.4,0,b+1,a+.4,.9,b+1.02,M.dark,{solid:false})}
+ PB(34,0,-10,35,1.2,-9,M.blue);PS('공용 물통',null,34.5,1.4,-8.98,0,1,.25,'#2d6fb7','#fff');
+ PI_(35.4,-9.5,1.4,'🪣 공용 물통',()=>tankUse(),{dynLabel:()=>has('jugF')?'🪣 물통 붓기 ('+(S.pz.water||0)+'/3)':'🪣 공용 물통'});
+ PI_(38,-6.2,1.5,'⛺ 텐트',()=>tentUse(),{dynLabel:()=>S.base&&S.base.shelter?'⛺ 내 텐트에서 자기':'⛺ 김씨네 텐트'});
+ PB(31,0,-15,33.5,.8,-13.8,M.wood);cylP(32.2,.8,-14.4,.35,.5,M.steel);PS('🍲 무료 급식 11:30~13:00',null,32.25,1.6,-13.75,0,2.4,.35,'#fff4dc','#8a5a12');
+ PI_(32.2,-13,1.5,'🍲 무료 급식소',()=>mealUse());
+ // 🏗️ 공사장 (북동)
+ PB(16,0,-30,16.2,2.4,-22,PMt.fence);PB(16,0,-22.2,30,2.4,-22,PMt.fence);
+ for(const[a,b]of[[22,-27],[26,-25],[28,-29]])PB(a-1,0,b-.6,a+1,.6+rnd(a)*.5,b+.6,M.steel);
+ PB(24,0,-31,26,1,-29.6,M.wood);PB(24,1,-31,26,1.05,-29.6,lam({color:0x2a5a8a}),{solid:false});PS('출입금지',null,20.25,1.6,-21.9,0,2.2,.5,'#f0c020','#111');
+ PI_(25,-28.8,1.6,'📻 수상한 팔레트',()=>radiation());
+ // 🚓 파출소 (남서)
+ PB(-40,0,22,-31,3.6,34,lam({color:0xe8eef6}));PB(-31.2,3.2,22,-30.8,4,34,M.blue,{solid:false});PS('🚓 광장 파출소','POLICE',-30.75,3.6,28,Math.PI/2,5,.9,'#1d3e8a','#fff');PB(-30.9,0,26.8,-30.8,2.4,29.2,M.glass,{solid:false});
+ // 📦 고물상 (남동)
+ PB(26,0,24,26.2,2,40,M.steel);PB(26,0,23.8,40,2,24,M.steel);for(const[a,b]of[[30,30],[34,34],[37,28]])PB(a-1.4,0,b-1.2,a+1.4,1.2+rnd(b)*.8,b+1.2,M.box);
+ PS('♻️ 고물상 · 캔 · 폐지 삽니다',null,33,2.6,23.75,Math.PI,5,.7,'#2a6a3a','#fff');
+ // 🚧 지하차도 (북서)
+ PB(-40,-.02,-40,-28,0,-28,M.dark,{solid:false});PB(-40,0,-40.2,-28,4,-40,M.dark);PB(-40,3.4,-40,-28,4,-36,PMt.conc,{solid:false});
+ PS('지하차도 · 통제 중',null,-34,3.2,-35.9,0,5,.7,'#c8323a','#fff');
+ for(let i=0;i<5;i++)PB(-39+i*2.4,0,-33.2,-37.8+i*2.4,1,-32.8,PMt.fence);
+ PB(-26.5,0,-31,-25.7,1.4,-30.4,M.steel);PS('⚡',null,-26.1,1.1,-30.38,0,.4,.4,'#f0c020','#111');
+ PI_(-34,-31.6,2.4,'🚧 지하차도 바리케이드',()=>gateMenu());PI_(-26.1,-29.6,1.3,'⚡ 배전함',()=>switchBox());
+ // 비 · 트럭
+ const rg=new THREE.BufferGeometry(),rp=new Float32Array(600*3);for(let i=0;i<600;i++){rp[i*3]=(Math.random()-.5)*40;rp[i*3+1]=Math.random()*14;rp[i*3+2]=(Math.random()-.5)*40}rg.setAttribute('position',new THREE.BufferAttribute(rp,3));
+ rainP=new THREE.Points(rg,new THREE.PointsMaterial({color:0xaad4ff,size:.08,transparent:true,opacity:.7}));rainP.visible=false;PZ.add(rainP);
+ truck=new THREE.Group();truck.add(partMesh([[2.4,2.2,5,0xe8e8e8,0,1.5,0],[2.4,1.6,1.8,0x2a2a32,0,1.2,3.3],[2.2,.6,1.6,0x9fd0f0,0,1.9,3.5],[.6,.6,.6,0x111111,-1.1,.35,2.6],[.6,.6,.6,0x111111,1.1,.35,2.6],[.6,.6,.6,0x111111,-1.1,.35,-1.8],[.6,.6,.6,0x111111,1.1,.35,-1.8],[1.2,.8,.05,0x2a2a2a,0,2,-2.52]]));truck.visible=false;PZ.add(truck);
+ PI_(-34,-24,2.6,'🚚 냉동 트럭 짐칸에 숨어 타기',()=>truckHide(),{cond:()=>truckStop()});
+ // NPC
+ CUR=PZ;
+ const npc=(id,name,col,look,x,z,ry,talk)=>{const n=coreNPC(id,name,col,look,X(x),z,ry,talk);n.pz=1;return n};
+ npc('kim','🧔 김씨','#ffb37a',{skin:0xd8a27a,hair:0x2a2a2a,beard:0x3a3a3a,top:0x4a5a3a,topStyle:'coat',bot:0x3a3a3a,shoe:0x2a2a2a,beanie:0x6a2a2a,sd:21},36.5,-6,-Math.PI/2,talkKim);
+ npc('sa','🏪 점장 수아','#8fe3a0',{skin:0xf6d5b8,hair:0x6a3a2a,hs:'pony',top:0x2fa84f,topStyle:'apron',apron:0x2fa84f,bot:0x2d2d2d,shoe:0xffffff,sd:23},-35.6,0,Math.PI/2,talkSua);
+ npc('gm','👵 비둘기 할머니','#e6d0ff',{skin:0xe8c0a0,hair:0xdddddd,top:0x9a6a8a,topStyle:'cardigan',bot:0x4a4a5a,glasses:1,shoe:0x5a4030,sd:25},X(8)-OX,6.85,Math.PI,talkGM);
+ npc('pk','♻️ 고물상 박사장','#ffd27a',{skin:0xc58b5f,hair:0x111111,top:0x3a4a6a,topStyle:'guard',bot:0x2a2a2a,cap:0x2a4a2a,shoe:0x222222,sd:27},30,27,Math.PI*.8,talkPK);
+ npc('yn','👮 윤 순경','#9ac8ff',{skin:0xe8b48a,hair:0x111111,top:0x1d3e8a,topStyle:'uniform',collar:0x9cc6ea,tie:0x111111,bot:0x1d2f5a,cap:0x1d2f5a,capBadge:1,shoe:0x111111,sd:29},-29.6,28,Math.PI/2,talkYun);
+ npc('jy','🧢 제이','#c8f0a0',{skin:0xf1c9a5,hair:0x1a1a1a,top:0x2a2a3a,topStyle:'hood',bot:0x4a5568,shoe:0xffffff,sd:31},6,-30,Math.PI,talkJay);
+ npc('po','🚓 순찰 경찰','#9ac8ff',{skin:0xd8a27a,hair:0x111111,top:0x1d3e8a,topStyle:'uniform',bot:0x1d2f5a,cap:0x1d2f5a,shoe:0x111111,sd:33},-20,20,0,()=>talkPO());
+ NP.po.route=[[X(-20),20],[X(20),20],[X(20),-20],[X(-20),-20]];NP.po.ri=0;
+ for(let i=0;i<3;i++)npc('b'+i,['😠 불량배 A','😠 불량배 B','😠 불량배 C'][i],'#ff9a9a',{skin:0xe0b090,hair:[0xd0a020,0x111111,0x8a2a2a][i],top:[0x111111,0x8a2a2a,0x2a2a2a][i],topStyle:'tee',bot:0x2a2a3a,shoe:0x111111,sd:41+i},36+i*1.2,13+(i%2),Math.PI,talkBully);
+ CUR=null;
+ // 캔·폐지 자리
+ PZ.userData.canSpots=[[-14,12],[-20,-6],[14,-14],[20,10],[-6,24],[10,-24],[-18,-20],[22,-6],[3,12],[-24,14],[17,24],[-10,-12]];
+ mergeStatic(PZ);PZ.visible=false}
+function cylP(x,y,z,r,h,m){const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,10),m);c.position.set(X(x),y+h/2,z);PZ.add(c);return c}
+
+/* --- 존 전환 --- */
+function enterPlaza(silent){buildPlaza();S.zone='plaza';S.base=S.base||{};S.clue=S.clue||{};S.pz=S.pz||{};root.visible=false;PZ.visible=true;pl.x=X(0);pl.y=.3;pl.z=15;pl.vy=0;pl.ry=Math.PI;B.P.yaw=0;B.P.pitch=-.08;
+ pzSky(true);spawnCans();saveS();drawHud();
+ if(!silent&&!S.pz.intro){S.pz.intro=1;saveS();fadeDo('☀️ …눈부셔!','',()=>{setTimeout(()=>say(null,[['📺','전광판 (지직…)','D-'+Math.max(0,100-dayIdx())+'. 문명의 마지막 계절을 즐겨라. — Dr. ZERO'],['🙂','나','…저게 뭐야? 다들 웃기만 하네.'],['📋','1구역 · 중앙역 앞 광장','도시에서 버틸 「생존 기반」 4가지를 갖추자: 🛏️ 거처 · 💰 수입 · 🍙 식량 · 🪪 신분\n그리고… 광장 곳곳에 닥터 제로의 흔적이 있다. (지도 버튼으로 확인)']]),600)},900)}}
+function exitLight(){scene.background.setHex(0x15171c);scene.fog.color.setHex(0x15171c);scene.fog.near=26;scene.fog.far=70;amb.intensity=.62;hemi.intensity=.45;dl.intensity=.35;if(rainP)rainP.visible=false}
+function exitPlaza(){S.zone='station';root.visible=true;PZ.visible=false;pl.x=0;pl.y=12.4;pl.z=-53.6;pl.vy=0;pl.ry=0;B.P.yaw=Math.PI;exitLight();saveS();B.tip('🚇 중앙역 출구 계단으로 내려왔어요',1600)}
+function pzSky(force){const h=(S.t%1440)/60,day=h>=6&&h<19,dusk=(h>=17&&h<19)||(h>=5&&h<7);const c=day?(dusk?0xf0b890:0x9fd0f0):0x0e1628;
+ scene.background.setHex(c);scene.fog.color.setHex(c);scene.fog.near=40;scene.fog.far=130;amb.intensity=day?.42:.2;hemi.intensity=day?.42:.18;dl.intensity=day?.6:.1;
+ const rain=isRain();if(rainP)rainP.visible=rain;if(rain&&day){scene.background.setHex(0x8a96a4);scene.fog.color.setHex(0x8a96a4);amb.intensity=.34;dl.intensity=.3}}
+function isRain(){const d=dayIdx(),h=hourNow();return ((d*7+3)%10)<3&&h>=13&&h<21}
+
+/* --- 매 프레임 --- */
+function pzTick(dt){if(S.zone!=='plaza'||!PZ)return;const h=hourNow();
+ if((pzTick.k=(pzTick.k||0)+dt)>1){pzTick.k=0;pzSky();drawScreen()}
+ if(PZ.userData.spray)PZ.userData.spray.scale.y=.9+Math.sin(performance.now()/180)*.1;
+ if(rainP&&rainP.visible){const a=rainP.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-dt*14;if(y<0)y=14;a.setY(i,y)}a.needsUpdate=true;rainP.position.set(pl.x,0,pl.z);if(!underRoof())S.sl=Math.max(0,S.sl-dt*.04)}
+ // 보행자
+ const want=h>=7&&h<22?9:2;if(PW.length<want&&Math.random()<dt*.8)addWalker();
+ for(const w of PW.slice()){const t=w.path[w.i],dx=t[0]-w.x,dz=t[1]-w.z,d=Math.hypot(dx,dz);if(d<.4){w.i++;if(w.i>=w.path.length){PZ.remove(w.g);PW.splice(PW.indexOf(w),1);continue}}else{w.x+=dx/d*w.sp*dt;w.z+=dz/d*w.sp*dt;w.ry=Math.atan2(dx,dz)}
+  w.ph+=dt*8;const u=w.g.userData;if(u.legL){const s=Math.sin(w.ph)*.6;u.legL.rotation.x=s;u.legR.rotation.x=-s;u.armL.rotation.x=-s*.7;u.armR.rotation.x=s*.7}w.g.position.set(w.x,0,w.z);w.g.rotation.y=w.ry}
+ // 트럭 (03:00~03:40)
+ const m=S.t%1440;if(m>=180&&m<220){truck.visible=true;const k=(m-180)/40;let tz,tx=X(-34);if(k<.35){tz=44-(k/.35)*68}else if(k<.75){tz=-24}else{tz=-24-((k-.75)/.25)*20}truck.position.set(tx,0,tz);truck.rotation.y=Math.PI;
+  if(!S.clue[7]&&Math.hypot(pl.x-tx,pl.z-tz)<24&&pl.pose!=='lie'){gotClue(7,'🚚 Z 로고를 가린 냉동 트럭이 통제된 지하차도로 들어가요… 경찰이 바리케이드를 열어 줬어!')}}else if(truck)truck.visible=false;
+ // 불량배 (22~05)
+ const night=h>=22||h<5;if(night&&!(S.base&&S.base.shelter)&&S.money>0&&S.pz.robDay!==dayIdx()&&Math.hypot(pl.x-X(37),pl.z-13.5)<4.5&&!(h>=2&&h<5)){S.pz.robDay=dayIdx();const lost=Math.ceil(S.money/2);S.money-=lost;saveS();busted(null,'😠 털렸다!',`불량배들에게 ${lost.toLocaleString()}원을 뺏겼어요…`);B.tip('😠 “어이, 신입. 여기 지나가려면 통행료 내야지?” — 밤의 공원은 위험해요 (텐트촌에 자리를 얻으면 김씨가 지켜 줘요)',3600)}
+ // 순찰 경찰 불심검문
+ const po=NP.po;if(po&&po.here&&!poChase&&!(S.base&&S.base.id)&&!fading&&!dlgN&&Math.hypot(pl.x-po.x,pl.z-po.z)<3.2&&(S.pz.chkT||0)<S.t){S.pz.chkT=S.t+180;checkID()}
+ if(poChase){poChase.t-=dt;const dx=pl.x-po.x,dz=pl.z-po.z,d=Math.hypot(dx,dz);po.x+=dx/d*7.4*dt;po.z+=dz/d*7.4*dt;po.ry=Math.atan2(dx,dz);po.walk=1;
+  if(d<1.1){poChase=null;detain('도망치다 붙잡혔어요')}else if(d>20||poChase.t<=0){poChase=null;po.mode='';B.tip('😮‍💨 후… 경찰을 따돌렸어요',2200)}}
+ // 캔 반짝
+}
+function underRoof(){const lx=pl.x-OX;return (lx<-28&&lx>-40&&Math.abs(pl.z)<8)||(lx>-3.5&&lx<3.5&&pl.z>16&&pl.z<22)||(lx<-31&&pl.z>22&&pl.z<34)||(S.pz.inTent)}
+function addWalker(){const look=randLook();const g=mkPerson(look);PZ.add(g);const P=[[-26,-26],[26,-26],[26,26],[-26,26],[0,20],[0,-28],[-30,0],[30,0]];const a=P[Math.random()*P.length|0],b=P[Math.random()*P.length|0],c=P[Math.random()*P.length|0];
+ PW.push({g,x:X(a[0]),z:a[1],ry:0,ph:Math.random()*6,sp:1.4+Math.random()*.8,i:0,path:[[X(a[0]+(Math.random()-.5)*6),a[1]],[X(b[0]),b[1]],[X(c[0]),c[1]]]})}
+
+/* --- 전광판 --- */
+function drawScreen(){if(!pzScreen)return;const h=hourNow(),m=S.t%1440,zt=m<20,c=pzScreen.material.map.image.getContext('2d'),W=512,H=284;
+ if(zt){c.fillStyle='#000';c.fillRect(0,0,W,H);c.fillStyle=Math.random()<.5?'#ff2a2a':'#ffffff';c.font='bold 150px monospace';c.textAlign='center';c.fillText('Z',W/2,170);c.font='bold 40px monospace';c.fillStyle='#5de38a';c.fillText(pzCode().split('').join(' - '),W/2,250);for(let i=0;i<30;i++){c.fillStyle='rgba(255,255,255,.3)';c.fillRect(Math.random()*W,Math.random()*H,Math.random()*80,2)}}
+ else{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a2a5a');g.addColorStop(1,'#1a4a8a');c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle='#fff';c.font='bold 34px sans-serif';c.textAlign='left';c.fillText('어나더 시티 뉴스',24,52);
+  c.fillStyle='#ff4040';c.font='bold 110px monospace';c.textAlign='center';c.fillText('D-'+Math.max(0,100-dayIdx()),W/2,175);
+  const msgs=['시민 여러분, 장난 방송에 동요하지 마세요 — 시청','오늘 날씨: '+(isRain()?'오후 비 ☔':'맑음 ☀️'),'제로 연구소 「점검 중」 · 방문 불가','생수 · 통조림 사재기 주의'];c.fillStyle='#ffd23a';c.fillRect(0,H-56,W,56);c.fillStyle='#111';c.font='bold 26px sans-serif';c.fillText(msgs[Math.floor(S.t/30)%msgs.length],W/2,H-18)}
+ pzScreen.material.map.needsUpdate=true}
+function watchScreen(){if(S.t%1440<20){if(!S.clue[1]){S.pz.code=pzCode();gotClue(1,`📺 자정의 해킹 방송! 「Z」 로고와 숫자 ${pzCode().split('').join('-')} … 메모해 두자.`)}else B.tip(`📺 오늘도 Z 신호… 숫자는 ${pzCode().split('').join('-')}`,2400)}else B.tip(S.clue[1]?'📺 지금은 평범한 뉴스 화면이에요':'📺 D-day 카운트와 뉴스가 흘러가요… (제이 말로는 자정에 이상한 신호가 잡힌대)',2600)}
+
+/* --- 단서 --- */
+const CLUES={1:'자정의 해킹 방송 (Z · 숫자 코드)',2:'파란 냉각 케이블',3:'Z-LAB 출입 토큰',4:'연구원 집단 실종 기사',5:'할머니의 예언 「땅 밑의 차가운 심장」',6:'공사장의 방사능 반응',7:'새벽 3시의 냉동 트럭',8:'김정기의 수첩'};
+function clueN(){return Object.keys(S.clue||{}).length}
+function gotClue(i,msg){if(S.clue[i])return;S.clue[i]=1;saveS();getPop('🔍',`단서 ${clueN()}/8`,CLUES[i]);B.tip(msg,3600);sfx('item');drawHud()}
+function baseN(){const b=S.base||{};return ['shelter','income','food','id'].filter(k=>b[k]).length}
+function setBase(k,msg){S.base=S.base||{};if(S.base[k])return;S.base[k]=1;saveS();const ic={shelter:'🛏️',income:'💰',food:'🍙',id:'🪪'}[k];getPop(ic,'생존 기반 '+baseN()+'/4',msg);drawHud()}
+function pzStatus(){const b=S.base||{},ck=k=>b[k]?'✅':'⬜';return `${ck('shelter')} 🛏️ 거처 · ${ck('income')} 💰 수입 · ${ck('food')} 🍙 식량 · ${ck('id')} 🪪 신분<br>🔍 닥터 제로 단서 ${clueN()}/8 ${S.q.jMap?'· 🗺️ 제어기 위치 확인':''}`}
+function pzMap(){ask('🗺️ 1구역 · 중앙역 앞 광장',pzStatus()+'<br><br><small>⛲ 광장 중앙 분수대 · 📺 북쪽 전광판 · 🏪 서쪽 편의점 · 🌳 동쪽 공원·텐트촌<br>🏗️ 북동 공사장 · 🚓 남서 파출소 · ♻️ 남동 고물상 · 🚧 북서 지하차도 · 🚇 남쪽 역 출구</small>',[['닫기',null]])}
+
+/* --- 분수대 --- */
+function fountainMenu(){say(null,[['⛲','분수대','물이 졸졸 흘러요. 바닥엔 동전이 반짝반짝.',[['💧 물 마시기 (피로 ↑)',()=>{drink('toilet')}],['🪙 바닥 동전 살피기',()=>coinSearch()],...(has('jug')?[['🪣 물통 채우기',()=>{takeItem('jug');addItem('jugF',1,true);B.tip('🪣 물통에 물을 가득 채웠어요 — 공원 텐트촌 공용 물통에 부어요',2200)}]]:[]),['그만두기',null]]]])}
+function coinSearch(){const d=dayIdx();if(S.pz.coinDay===d){B.tip('🪙 오늘은 더 건질 게 없어요',1500);return}S.pz.coinDay=d;S.pz.coinN=(S.pz.coinN||0)+1;pl.act={k:'pick',t:0,dur:1,touch:.5,fired:0,fn:()=>{
+  if(!S.clue[3]&&S.pz.coinN>=2){addItem('token',1,true);gotClue(3,'🪙 동전 사이에 이상한 금속 토큰… 「Z-LAB 출입 토큰」이라고 새겨져 있어요!')}else{const c=10*(1+(Math.random()*5|0));S.money+=c;B.tip(`🪙 젖은 동전 ${c}원을 건졌어요 (조금 양심에 찔려요)`,2000)}saveS()}}}
+/* --- 신문 --- */
+function readNews(){if(!S.clue[4])gotClue(4,'📰 구석의 작은 기사: 「제로 연구소 연구원 12명 집단 실종… 연구소 측 “휴가 중”」');else B.tip('📰 오늘의 1면: 「D-day 장난 방송, 시민들 반응 엇갈려」',2200)}
+/* --- 방사능 --- */
+function radiation(){if(!has('meter')){B.tip('📦 파란 방수포가 덮인 팔레트… 뭔가 차가운 기운이 나요 (측정기가 있으면 좋을 텐데)',2600);return}if(!S.clue[6]){nz(.06,3000,3000,4,.05);for(let i=1;i<9;i++)nz(.04,3000,3000,4,.05,i*.09);gotClue(6,'📻 딱딱딱딱! 측정기가 미친 듯이 울려요 — 방수포 밑에 「Z」가 찍힌 빈 냉각 케이스!')}else B.tip('📻 여전히 딱딱… 여긴 오래 있으면 안 될 것 같아요',1800)}
+
+/* --- 텐트촌 · 김씨 --- */
+function talkKim(n){const G=['🧔','김씨'],q=S.pz;S.base=S.base||{};
+ if(S.base.shelter){say(n,[[...G,['밥은 먹고 다니냐.','비 오는 날엔 텐트 밖에 나다니지 마라.','불량배 녀석들, 너 건드리면 나한테 말해.'][dayIdx()%3]]]);return}
+ if(!q.kim0){q.kim0=1;saveS();say(n,[[...G,'…처음 보는 얼굴이네. 런닝 바람으로 어딜 기웃거려.'],[...ME,'잘 곳이 없어서요… 여기 텐트촌에 자리 좀 얻을 수 있을까요?'],[...G,'여긴 공짜가 없어. 시험 두 가지다. 공용 물통을 세 번 채워 놓을 것. 그리고 밤마다 공원에서 노는 불량배 녀석들이 뺏어 간 내 침낭을 되찾아 올 것.',[['🪣 물통부터 받을게요',()=>{addItem('jug',1,true);B.tip('🪣 빈 물통을 받았어요 — 분수대에서 채워 와요',2200)}]]]]);return}
+ const ch=[];if(has('bag'))ch.push(['🛌 침낭 돌려드리기',()=>{takeItem('bag');q.bagBack=1;saveS();kimCheck(n)}]);if(!has('jug')&&!has('jugF')&&(q.water||0)<3)ch.push(['🪣 물통 다시 받기',()=>addItem('jug',1,true)]);ch.push(['알겠어요',null]);
+ say(n,[[...G,`물통 ${q.water||0}/3 · 침낭 ${q.bagBack?'✅':'아직'}. 사흘 안에 해 와.`,ch]])}
+function kimCheck(n){const q=S.pz;if((q.water||0)>=3&&q.bagBack){setBase('shelter','김씨네 텐트촌에 자리를 얻었어요');say(n,[['🧔','김씨','…좋아. 오늘부터 저 끝 텐트는 네 거다. 이 동네 밤은 내가 지킨다. 대신 사고 치면 바로 쫓아낸다.'],['🧔','김씨','그리고… 파출소 윤 순경한테 가 봐. 주소지가 생겼으니 임시 거주 확인증을 받을 수 있을 거다. 내가 보증 섰다고 해.']])}else say(n,[['🧔','김씨','하나 됐고. 나머지도 마저 해 와.']])}
+function tankUse(){if(!has('jugF')){B.tip(S.pz.kim0?'🪣 분수대에서 물통을 채워 와요':'🪣 텐트촌 사람들이 같이 쓰는 물통이에요',1800);return}takeItem('jugF');S.pz.water=(S.pz.water||0)+1;sfx('water');B.tip(`🪣 콸콸 — 공용 물통 ${S.pz.water}/3`,1800);if(S.pz.water<3)addItem('jug',1,true);saveS();if(S.pz.water>=3&&S.pz.bagBack)kimCheck(NP.kim)}
+function tentUse(){if(!(S.base&&S.base.shelter)){B.tip('⛺ 김씨네 텐트예요 — 김씨에게 먼저 허락을 받아야 해요',1800);return}if(S.sl>85){B.tip('😴 아직 졸리지 않아요',1500);return}
+ S.pz.inTent=1;eyeFx('close',()=>fadeDo('⛺ 텐트 안, 빗소리도 아늑해요… zZ','',()=>{passTime(6*60,1);S.sl=Math.min(100,S.sl+90);S.pz.inTent=0;saveS();setTimeout(()=>eyeFx('open'),1600);B.tip('😴 푹 잤어요! 수면 +90 (6시간이 지났어요) · 텐트에선 아무도 못 털어 가요',2800)},1200))}
+function talkBully(n){const G=['😠',n.name.replace(/^\S+\s/,'')],h=hourNow(),asleep=h>=2&&h<5;
+ if(asleep){if(!S.pz.bagBack&&!has('bag')&&S.pz.kim0)say(n,[['💤','불량배들','드르렁… (곯아떨어졌어요. 옆에 낡은 침낭이 보여요)',[['🛌 침낭 몰래 가져오기',()=>{pl.act={k:'pick',t:0,dur:.8,touch:.45,fired:0,fn:()=>{addItem('bag',1,true);B.tip('🛌 살금살금… 침낭을 되찾았어요!',2000)}}}],['그냥 가기',null]]]]);else say(n,[['💤','불량배들','드르렁…']]);return}
+ const ch=[];if(S.pz.kim0&&!S.pz.bagBack&&!has('bag')){ch.push(['🛌 김씨 침낭 돌려줘요',()=>{if((S.sk.talk||0)>=80){addItem('bag',1,true);say(n,[[...G,'…쳇, 김씨 아저씨 거였어? 가져가, 가져가.']])}else say(n,[[...G,'돌려 달라고? 500원 내면 생각해 보지. 크크.',[['💰 500원 주기',()=>{if(S.money<500){B.tip('💰 돈이 모자라요',1400);return}S.money-=500;addItem('bag',1,true);saveS()}],['…싫어요',()=>B.tip('😠 “그럼 꺼져.” — 새벽 2시쯤엔 저 녀석들도 곯아떨어진대요…',2600)]]]])}])}
+ ch.push(['그냥 가기',null]);say(n,[[...G,'뭘 봐? 신입이냐?',ch]])}
+
+/* --- 급식소 --- */
+function mealUse(){const m=S.t%1440;if(m<690||m>=780){B.tip('🍲 무료 급식은 11:30~13:00에만 해요',1800);return}if(S.pz.mealDay===dayIdx()){B.tip('🍲 오늘은 이미 받았어요 — 내일 또 와요',1600);return}S.pz.mealDay=dayIdx();
+ S.fd=Math.min(100,S.fd+50);S.wt=Math.min(100,S.wt+10);startEat('🍲',false);sfx('crunch');B.tip('🍲 따끈한 국밥 한 그릇! 배고픔 +50',2200);setBase('food','무료 급식소 이용법을 알았어요');saveS()}
+
+/* --- 편의점 · 수아 --- */
+function talkSua(n){const G=['🏪','점장 수아'],h=hourNow(),d=dayIdx(),q=S.pz,ch=[];
+ if(q.workDay!==d)ch.push([h>=21||h<2?'🌙 야간 알바 할게요 (폐기 도시락)':'🧃 진열 알바 할게요 (700원)',()=>shopGame(h>=21||h<2)]);
+ ch.push(['🛒 물건 사기',()=>shopBuy()]);ch.push(['안녕히 계세요',null]);
+ say(n,[[...G,q.sua0?(h>=21||h<2?'…밤샘 근무는 지옥이야. 손 좀 빌려줄래요?':'어서 오세요~ (하품)'):'어서 오세… 어, 그 차림은 뭐예요? …알바생이 갑자기 그만둬서 죽겠는데, 혹시 일할래요?',ch]]);q.sua0=1;saveS()}
+function shopBuy(){const up=dayIdx()>=10?1.2:1,P=k=>Math.round({water:900,onigiri:1100,bread:1300}[k]*up/10)*10;say(NP.sa,[['🏪','점장 수아',up>1?'요즘 사재기 때문에 가격이 좀 올랐어요… 미안해요.':'뭐 드릴까요?',[...['water','onigiri','bread'].map(k=>[`${ITEMS[k].ic} ${ITEMS[k].n} ${P(k).toLocaleString()}원`,()=>{if(S.money<P(k)){B.tip('💰 돈이 모자라요',1400);return}if(addItem(k,1,true)){S.money-=P(k);drawBar();saveS()}}]),['그만두기',null]]]])}
+function shopGame(night){const CAT=[['🥤','음료'],['🍪','과자'],['🍱','도시락']],ITEMS_=[['🥤',0],['🧃',0],['🍶',0],['🍪',1],['🍫',1],['🥨',1],['🍱',2],['🍙',2],['🥪',2]];let n=0,ok=0,cur=null,t=18;
+ const el=document.createElement('div');el.className='p4mini';el.innerHTML=`<div class="bx"><h3>🧃 진열 정리 — 맞는 칸에 넣어요!</h3><div class="it" style="font-size:64px;margin:10px 0"></div><div class="tm"></div><div class="bt">${CAT.map((c,i)=>`<button data-i="${i}">${c[0]} ${c[1]}</button>`).join('')}</div></div>`;hud.appendChild(el);
+ const next=()=>{if(n>=10){end();return}cur=ITEMS_[Math.random()*ITEMS_.length|0];el.querySelector('.it').textContent=cur[0];n++};
+ const end=()=>{clearInterval(iv);el.remove();const win=ok>=7;S.pz.workDay=dayIdx();if(win){S.pz.workN=(S.pz.workN||0)+1;S.money+=night?500:700;S.sk.work+=10;if(night)addItem('lunch',1,true);setBase('income','편의점 알바 자리를 얻었어요');if(night)setBase('food','폐기 도시락을 챙겨 주는 사람이 생겼어요')}
+  saveS();say(NP.sa,[['🏪','점장 수아',win?(night?`${ok}/10! 살았다… 500원이랑 폐기 도시락이에요. 유통기한 1시간 남았어요, 쉿.`:`${ok}/10, 완벽해요! 700원이요. 내일도 부탁해요~`):`${ok}/10… 다 섞였잖아요! 오늘 일당은 없어요. 내일 다시 해 봐요.`]])};
+ el.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();if(+b.dataset.i===cur[1]){ok++;B.tone('triangle',880,1100,.06,.03)}else B.tone('square',200,150,.1,.04);next()});
+ const iv=setInterval(()=>{t-=.1;el.querySelector('.tm').textContent=`⏱️ ${t.toFixed(1)}초 · ${ok}개 정답`;if(t<=0)end()},100);next()}
+
+/* --- 할머니 --- */
+function talkGM(n){const G=['👵','비둘기 할머니'],f=has('crumb')?'crumb':has('bread')?'bread':has('onigiri')?'onigiri':null;
+ if(S.clue[5]){say(n,[[...G,['구구구… 비둘기들이 요즘 땅 밑으로 안 내려가.','차가운 심장… 아직 뛰고 있어. 서둘러, 젊은이.','김씨 그 양반, 무뚝뚝해도 속은 따뜻해.'][dayIdx()%3]]]);return}
+ const ch=f?[[`${ITEMS[f].ic} ${ITEMS[f].n} 나눠 드리기`,()=>{takeItem(f);S.sk.good+=10;say(n,[[...G,'어머, 비둘기 밥까지 챙겨 주고… 고마워라.'],[...G,'…들어 봐. 요즘 밤마다 땅 밑에서 차가운 심장이 뛰는 소리가 나. 쿵… 쿵… 비둘기들이 지하차도 근처엔 얼씬도 안 해.']]);setTimeout(()=>gotClue(5,'👵 할머니의 예언 — 「땅 밑에서 차가운 심장이 뛰고 있어…」 지하차도?'),400)}],['그냥 가기',null]]:[['그냥 가기',null]];
+ say(n,[[...G,'구구구… 젊은이, 비둘기 밥 좀 있수? 빵 부스러기라도.',ch]])}
+
+/* --- 고물상 · 박사장 --- */
+function talkPK(n){const G=['♻️','박사장'],c=cnt('can'),p=cnt('paper'),ch=[];
+ if(c+p>0)ch.push([`💰 팔기 (캔 ${c} · 폐지 ${p} → ${(c*30+p*20).toLocaleString()}원)`,()=>{const v=c*30+p*20;takeItem('can',c);takeItem('paper',p);S.money+=v;S.pz.sold=(S.pz.sold||0)+c+p;if(c+p>=5){S.pz.workN=(S.pz.workN||0)+1;setBase('income','고물 줍기로 꾸준히 벌 수 있어요')}saveS();say(n,[[...G,`옛다, ${v.toLocaleString()}원. 정확하지?`]])}]);
+ if((S.pz.sold||0)>=3&&!S.clue[2])ch.push(['🔵 이상한 고철 없어요?',()=>{say(n,[[...G,'이상한 거? …있지. 며칠 전 새벽에 누가 이걸 팔고 갔어. 파랗고 차가운 케이블인데, 30년 고물 인생에 처음 보는 금속이야.'],[...G,'손에 대 봐. 아직도 얼음장이지? 기분 나빠서 안 팔고 있다.']]);setTimeout(()=>gotClue(2,'🔵 파란 냉각 케이블 — 한여름에도 얼음장처럼 차가워요. 뭔가를 식히는 장치의 일부?'),500)}]);
+ ch.push(['안녕히 계세요',null]);say(n,[[...G,(S.pz.sold||0)?'또 왔냐. 캔은 30, 폐지는 20이다.':'캔 하나에 30원, 폐지 한 묶음에 20원. 광장 바닥에 굴러다니는 거 주워 와.',ch]])}
+function spawnCans(){if(!PZ)return;for(const m of pzCanMesh)PZ.remove(m);pzCanMesh=[];const d=dayIdx();if(S.pz.canDay!==d){S.pz.canDay=d;S.pz.cans=PZ.userData.canSpots.map((p,i)=>[p[0],p[1],(i+d)%2?'can':'paper']).filter(()=>Math.random()<.75)}
+ for(const c of S.pz.cans||[]){const m=c[2]==='can'?partMesh([[.14,.24,.14,0xc8323a,0,.12,0],[.15,.02,.15,0xdddddd,0,.25,0]]):partMesh([[.5,.18,.36,0xd8cfa8,0,.09,0],[.52,.02,.06,0x8a6a42,0,.12,0]]);m.position.set(X(c[0]),0,c[1]);m.userData.c=c;PZ.add(m);pzCanMesh.push(m)}}
+function pickCan(m){pickupAnim(m.position.x,m.position.z,()=>{const c=m.userData.c;if(pzCanMesh.indexOf(m)<0)return;S.pz.cans=S.pz.cans.filter(q=>q!==c);PZ.remove(m);pzCanMesh.splice(pzCanMesh.indexOf(m),1);addItem(c[2],1,true);B.tip(c[2]==='can'?'🥫 빈 캔을 주웠어요 (고물상 30원)':'📰 폐지를 주웠어요 (고물상 20원)',1200);saveS()})}
+
+/* --- 파출소 · 윤 순경 --- */
+function talkYun(n){const G=['👮','윤 순경'],ch=[];
+ if(!(S.base&&S.base.id)){ch.push(['🪪 임시 거주 확인증 받고 싶어요',()=>{if(!(S.base&&S.base.shelter)){say(n,[[...G,'주소지가 있어야 발급해 줄 수 있어요. 잘 곳은 있어요? 공원 텐트촌 김씨 아저씨가 보증해 주면 가능하긴 한데…']]);return}
+  addItem('resid',1,true);setBase('id','임시 거주 확인증을 받았어요 — 불심검문 걱정 끝!');say(n,[[...G,'김씨 아저씨가 보증을 섰다고요? 그 양반이 웬일로… 좋아요, 여기 임시 거주 확인증. 이걸로 검문에서 곤란할 일은 없을 거예요.']])}])}
+ if(S.q.idGiven&&!S.clue[8])ch.push(['📓 김정기 씨 유실물 있나요?',()=>{say(n,[[...G,'김정기…? 아, 그 실종된 역무원. 유실물 상자에 수첩이 하나 있긴 한데… 가족도 안 찾아가서요. 아는 분이에요?'],[...ME,'꼬질 할배의 옛 동료예요. 신분증도 제가 전해 드렸어요.'],[...G,'…그럼 할배한테 전해 줘요. 원래는 안 되지만.']]);setTimeout(()=>{addItem('memo',1,true);gotClue(8,'📓 김정기의 수첩: 「제어기는 셋으로 나뉘어 있다. 첫 번째는 중앙역 아래, 통제된 길 끝에…」')},500)}]);
+ if(S.q.jMap&&!S.q.pass2&&S.base&&S.base.id)ch.push(['🪖 지하차도 공사 일 좀 할 수 없을까요?',()=>{if((S.sk.good||0)>=60){S.q.pass2=1;addItem('pass2',1,true);saveS();say(n,[[...G,'지하차도 보수 공사 인부가 모자라긴 하던데… 성실하다는 소문은 들었어요. 여기 출입증. 사고 치면 나도 같이 혼나요!']])}else say(n,[[...G,'공사장은 아무나 못 들어가요. 동네에서 좀 더 믿을 만한 사람이 되면 생각해 볼게요. (선행 부족)']])}]);
+ ch.push(['안녕히 계세요',null]);say(n,[[...G,S.base&&S.base.id?'요즘 별일 없죠? 밤에 공원 조심하고요.':'못 보던 분이네요. 이 동네 사세요?',ch]])}
+function talkPO(){const po=NP.po;say(po,[['🚓','순찰 경찰',S.base&&S.base.id?'수고하세요~':'…신분증 좀 볼 수 있을까요?']])}
+function checkID(){const po=NP.po;if(has('resid'))return;say(po,[['🚓','순찰 경찰','잠깐만요! 불심검문입니다. 신분증 좀 보여 주시죠. …런닝 바람에 신분증도 없어요?',[['🏃 도망치기',()=>{poChase={t:12};busted(null,'🚨 거기 서!','경찰이 쫓아와요!');sfx('whistle')}],['순순히 따라가기',()=>detain('파출소로 연행됐어요')]]]])}
+function detain(why){if(fading)return;fading=1;eyeFx('close',()=>{fading=0;fadeDo('🚓 '+why+'…','',()=>{passTime(3*60);const lost=[];for(const k in S.stl){const c=Math.min(S.stl[k],cnt(k));if(c>0){takeItem(k,c);lost.push(ITEMS[k].ic+ITEMS[k].n)}}S.stl={};pl.x=X(-28.6);pl.z=28;pl.y=0;pl.ry=Math.PI/2;saveS();
+  setTimeout(()=>say(NP.yn,[['👮','윤 순경','3시간 동안 조서 쓰느라 고생했어요. '+(lost.length?'압수: '+lost.join(' · ')+'. ':'')+'주소지 없이 다니면 계속 이래요. 텐트촌 김씨 아저씨를 찾아가 봐요 — 보증 받으면 임시 거주 확인증 내줄게요.']]),400)},1400);setTimeout(()=>eyeFx('open'),2100)})}
+
+/* --- 제이 --- */
+function talkJay(n){const G=['🧢','제이'],h=hourNow(),q=S.pz;
+ if(!q.jay0){q.jay0=1;addItem('meter',1,true);saveS();say(n,[[...G,'…형(누나?)도 봤어요? 저 전광판. 다들 장난이라는데, 해킹 신호가 진짜예요. 매일 자정에 3초씩 「Z」랑 숫자가 떠요.'],[...G,'난 제이. 해커 지망생. 닥터 제로가 「제어기」를 도시 어딘가로 옮기고 있다는 소문을 쫓는 중이에요.'],[...G,'이거 빌려줄게요 — 방사능 측정기. 광장에서 수상한 거 보이면 단서 모아 와요. 5개 넘으면 내가 지도 맞춰 볼게요!']]);return}
+ const N=clueN();if(N>=5&&!S.q.jMap){S.q.jMap=1;saveS();say(n,[[...G,`단서 ${N}개! …잠깐만요. (타닥타닥) 냉각 케이블, 출입 토큰, 새벽 트럭, 할머니 말…`],[...G,'다 한 곳을 가리켜요. 통제된 지하차도 너머! 거기에 「제어기 부품」 하나가 있어요. 1/3!'],[...G,'근데 들어가려면… 윤 순경 출입증을 받든지, 배전함 차단기를 풀든지(자정 방송 숫자가 비번 같아요), 새벽 3시 트럭에 몰래 타든지. 그리고 형도 이 도시에서 버틸 준비는 해 둬야죠 — 생존 기반 4개!']]);return}
+ const hint=[!S.clue[1]&&'📺 자정(00:00~00:12)에 전광판 앞에 있어 봐요',!S.clue[2]&&'♻️ 고물상 박사장이 이상한 고철을 샀대요 — 물건 좀 팔아 줘요',!S.clue[3]&&'⛲ 분수대 바닥을 며칠 뒤져 봐요',!S.clue[4]&&'📰 편의점 신문 구석 기사!',!S.clue[5]&&'👵 비둘기 할머니한테 먹을 걸 드려 봐요',!S.clue[6]&&'🏗️ 공사장 파란 방수포에 측정기를 대 봐요',!S.clue[7]&&'🚚 새벽 3시쯤 지하차도 쪽을 지켜봐요',!S.clue[8]&&'👮 파출소 유실물 상자… 실종자 물건이 있을지도'].filter(Boolean);
+ say(n,[[...G,S.q.jMap?'지하차도 너머예요! 준비되면 바리케이드로 가요.':`단서 ${N}/8. 힌트 하나 줄게요 → ${hint[dayIdx()%Math.max(1,hint.length)]||'다 모았네요!'}`]])}
+
+/* --- 관문 --- */
+function gateReady(){return baseN()>=4&&S.q.jMap}
+function gateMenu(){if(S.q.z1done){B.tip('🚧 지하차도는 다시 통제 중이에요',1500);return}
+ if(!gateReady()){ask('🚧 통제된 지하차도','경찰 통제선이 쳐져 있어요.<br><br>'+pzStatus()+'<br><br><small>'+(S.q.jMap?'생존 기반을 모두 갖추고 다시 와요':'제이에게 단서를 5개 이상 가져가 봐요')+'</small>',[['닫기',null]]);return}
+ const ch=[];if(has('pass2'))ch.push(['🪖 공사 인부 출입증 보여 주기',()=>zone1End('legit')]);ch.push(['⚡ 배전함 차단기 풀기 (옆)',()=>switchBox()]);ch.push(['🚚 새벽 3시 트럭을 노린다',()=>B.tip('🚚 새벽 3시 10분~25분, 트럭이 바리케이드 앞에 잠깐 멈춰요. 그때 짐칸에!',3000)]);ch.push(['그만두기',null]);
+ say(null,[['🚧','통제된 지하차도','어떻게 들어갈까?',ch]])}
+function switchBox(){if(!gateReady()){B.tip('⚡ 배전함이에요. 「비밀번호 4자리」… 지금은 건드릴 이유가 없어요',2000);return}if(S.q.z1done)return;
+ const el=document.createElement('div');el.className='p4mini';let inp='',tries=S.pz.swTry||0;el.innerHTML=`<div class="bx"><h3>⚡ 배전함 차단기</h3><p>순서대로 눌러요 (자정 방송 숫자?)</p><div class="dsp" style="font:900 30px monospace;color:#5de38a;background:#111;padding:6px;border-radius:8px">_ _ _ _</div><div class="bt">${[1,2,3,4].map(i=>`<button data-i="${i}">${i}</button>`).join('')}</div><button class="cx" style="margin-top:8px;background:#4a4f5a">그만두기</button></div>`;hud.appendChild(el);
+ el.querySelector('.cx').onclick=e=>{e.stopPropagation();el.remove()};
+ el.querySelectorAll('.bt button').forEach(b=>b.onclick=e=>{e.stopPropagation();inp+=b.dataset.i;B.tone('square',600+inp.length*120,600,.05,.03);el.querySelector('.dsp').textContent=(inp+'____').slice(0,4).split('').join(' ');
+  if(inp.length===4){if(inp===pzCode()){el.remove();sfx('door');zone1End('tech')}else{tries++;S.pz.swTry=tries;saveS();inp='';el.querySelector('.dsp').textContent='✖ 틀렸어요';sfx('alarm');if(tries>=3){el.remove();S.pz.swTry=0;busted(null,'🚨 경보!','차단기 오작동으로 경보가 울렸어요!');setTimeout(()=>detain('배전함을 만지다 붙잡혔어요'),1500)}}}})}
+function truckStop(){const m=S.t%1440;return truck&&truck.visible&&m>=194&&m<205}
+function truckHide(){if(!truckStop())return;if(!gateReady()){B.tip('🚚 …지금 올라타 봤자 갈 곳도 모르잖아. (단서 · 생존 기반을 먼저)',2400);return}if(Math.random()<.7)zone1End('sneak');else{busted(null,'‼️ 들켰다!','운전수가 백미러로 봤어요!');setTimeout(()=>detain('트럭에 숨다 붙잡혔어요'),1400)}}
+const Z1T={legit:'🪖 정식 인부',tech:'⚡ 차단기 해커',sneak:'🚚 그림자 승객'};
+function zone1End(by){if(S.q.z1done)return;S.q.z1done=1;S.q.z1by=by;S.stage=3;saveS();
+ eyeFx('close',()=>fadeDo(by==='sneak'?'🚚 덜컹덜컹… 차가운 짐칸 속으로':'🚧 통제선을 지나 어두운 지하차도 속으로…','',()=>{
+  setTimeout(()=>{eyeFx('open');say(null,[['🧊','지하차도 끝','하얀 서리가 낀 금속 상자… 뚜껑에 「Z」 로고. 손을 대자 얼음장 같은 냉기가 훅.'],['🙂','나','이게… 제어기?'],['🧊','제어기 부품 1/3을 얻었어요!','차갑게 맥박치는 부품. 나머지 둘은 도시 어딘가에…'],['📺','전광판 (지직…)','흥미롭군. 런닝셔츠 차림의 쥐 한 마리가 내 장난감을 건드리다니. — Dr. ZERO']]);addItem('ctrl',1,true);
+   setTimeout(()=>ask('🎉 1구역 클리어!',`「중앙역 앞 광장」 — 칭호 <b>${Z1T[by]}</b><br>🧊 제어기 부품 1/3 · 남은 날 D-${Math.max(0,100-dayIdx())}<br><br>2구역 「시장 골목」은 다음 업데이트에서 열려요.`,[['광장에서 더 지내기',()=>{pl.x=X(-30);pl.z=-26;pl.y=0}],['원래 세계로',()=>B.exit()]]),9000)},600)},1400))}
+
+P4.PZF={fountainMenu,tankUse,talkBully,mealUse,shopGame,talkYun,talkJay,talkKim,talkPK,talkGM,watchScreen,readNews,radiation,coinSearch,gateMenu,switchBox,pzCode,spawnCans,clueN,baseN,tentUse,detain,checkID,pzMap};
 let PV=null;
 P4.refresh=()=>{try{if(av)refreshAv()}catch(e){}};
 P4.prevRender=function(dt,x,y,w,h){try{if(!S)S=loadS();const R=B.renderer;
@@ -1246,12 +1516,12 @@ P4.prevRender=function(dt,x,y,w,h){try{if(!S)S=loadS();const R=B.renderer;
  if(key!==PV.key){PV.key=key;if(PV.av)PV.sc.remove(PV.av);PV.av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,headS:.93}));PV.av.rotation.order='YXZ';PV.sc.add(PV.av)}
  PV.t+=dt;PV.av.rotation.y=Math.sin(PV.t*.6)*.6;setPose(PV.av.userData,walkPose(0,false,false,PV.t),1);
  PV.cm.aspect=w/h;PV.cm.updateProjectionMatrix();R.setScissorTest(true);R.setScissor(x,innerHeight-y-h,w,h);R.setViewport(x,innerHeight-y-h,w,h);R.clearDepth();R.render(PV.sc,PV.cm);R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight)}catch(e){console.error(e)}};
-P4.dbg=()=>pl;P4.S=()=>S;P4.NP=NP;P4.EXT=EXT;P4.T={fridgeUse:()=>fridgeUse(),litterDrop:()=>litterDrop(),releaseJail:()=>releaseJail(),bell:()=>bell(),spawnTrash:()=>spawnTrash(),giveID:n=>giveID(n),talkLF:n=>talkLF(n),stealShop:()=>stealShop(),vaultTry:()=>vaultTry(),pickFail:()=>pickFail(),setPick:(e)=>{pick={e,t:0,gw:.2,c:.5,sp:1}},tapDrink,setTDoor,trashCanF:trashCan,ticketPuzzle,settle,lostGame,askBoxST,takeMop,lostWin,giveGP,startClean,finishClean,startBox,boxPick,deliverBox,gate,stageClear,vaultTry,caught,addItem,has,talkLF,talkGP,talkMN,talkST,startChase,pickStart,pickRelease,trashCan,doorUse,drawer,say,dlgNext,get near(){return near},get dlg(){return dlg},get trash(){return trashMesh}};
+P4.dbg=()=>pl;P4.S=()=>S;P4.NP=NP;P4.EXT=EXT;P4.T={enterPlaza:(s)=>enterPlaza(s),gotClue:(i,m)=>gotClue(i,m),setBase:(k,m)=>setBase(k,m),zone1End:b=>zone1End(b),fridgeUse:()=>fridgeUse(),litterDrop:()=>litterDrop(),releaseJail:()=>releaseJail(),bell:()=>bell(),spawnTrash:()=>spawnTrash(),giveID:n=>giveID(n),talkLF:n=>talkLF(n),stealShop:()=>stealShop(),vaultTry:()=>vaultTry(),pickFail:()=>pickFail(),setPick:(e)=>{pick={e,t:0,gw:.2,c:.5,sp:1}},tapDrink,setTDoor,trashCanF:trashCan,ticketPuzzle,settle,lostGame,askBoxST,takeMop,lostWin,giveGP,startClean,finishClean,startBox,boxPick,deliverBox,gate,stageClear,vaultTry,caught,addItem,has,talkLF,talkGP,talkMN,talkST,startChase,pickStart,pickRelease,trashCan,doorUse,drawer,say,dlgNext,get near(){return near},get dlg(){return dlg},get trash(){return trashMesh}};
 P4.busy=()=>bagOpen||(askEl&&!askEl.hidden)||(dlg&&!dlg.hidden)||($('p4mg')&&!$('p4mg').hidden)||fading;
 
 /* ================= 진입 · 프레임 ================= */
 let built=false,saveT=0,lastLbl='';
-P4.enter=function(){S=loadS();setTimeout(()=>{try{fridgeSync()}catch(_){}},0);try{if(S.q.lf1&&S.wear.top==='hood'&&S.wear.bottom==='pants')S.wear.bottom='jeans';if(has('pass')){takeItem('pass',cnt('pass'));if(!S.q.idGiven&&!has('idcard'))addItem('idcard',1,true);S.q.idGot=1}S.litter=(S.litter||[]).filter(inGateOK);if(S.job&&S.job.k==='clean')S.job.spots=S.job.spots.map(p=>inGateOK(p)?p:Math.floor(Math.random()*TSPOT.length))}catch(_){}if(!built){build();mkUI();av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,real:false,headS:.93}));scene.add(av);spawnCore();train=mkTrain();built=true}
+P4.enter=function(){S=loadS();setTimeout(()=>{try{if(S.zone==='plaza')enterPlaza(true)}catch(e){console.error(e)}},50);setTimeout(()=>{try{fridgeSync()}catch(_){}},0);try{if(S.q.lf1&&S.wear.top==='hood'&&S.wear.bottom==='pants')S.wear.bottom='jeans';if(has('pass')){takeItem('pass',cnt('pass'));if(!S.q.idGiven&&!has('idcard'))addItem('idcard',1,true);S.q.idGot=1}S.litter=(S.litter||[]).filter(inGateOK);if(S.job&&S.job.k==='clean')S.job.spots=S.job.spots.map(p=>inGateOK(p)?p:Math.floor(Math.random()*TSPOT.length))}catch(_){}if(!built){build();mkUI();av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,real:false,headS:.93}));scene.add(av);spawnCore();train=mkTrain();built=true}
  S.in=1;pl.x=S.x;pl.y=S.y;pl.z=S.z;pl.ry=S.ry;pl.vy=0;pl.run=false;B.P.yaw=pl.ry+Math.PI;B.P.pitch=-.12;refreshAv();
  if(!S.job)spawnTrash();if(S.job){if(S.job.k==='clean')spawnTrash();if(S.job.k==='box'){freight.visible=true;freight.children.forEach((b,i)=>b.visible=i<S.job.left);if(S.job.carry)holdBox();dropped.forEach(m=>root.remove(m));dropped=[];(S.job.drop||[]).forEach(d=>boxMesh(d[0],d[1],d[2],d[3]||0))}}
  hud.hidden=false;setLabels(true);drawBar();drawHud();P4.on=true;saveS();
@@ -1312,6 +1582,7 @@ function update(dt){
  near=null;let bd=9;const fx=Math.sin(pl.ry),fz=Math.cos(pl.ry);
  const cand=INT.filter(o=>(!o.inOffice||inOffice(pl.x,pl.z))&&(!o.cond||o.cond())).map(o=>{const L=o.dynLabel?o.dynLabel():null;return L?Object.assign({},o,{label:L}):o});
  if(S.job&&S.job.k==='clean')for(const m of trashMesh)cand.push({x:m.position.x,y:m.position.y,z:m.position.z,r:1.8,pri:3,trash:1,label:'🧹 쓰레기 줍기',pickup:1,fn:()=>pickTrash(m)});
+ if(S.zone==='plaza')for(const m of pzCanMesh)cand.push({x:m.position.x,y:0,z:m.position.z,r:1.6,pri:3,trash:1,label:m.userData.c[2]==='can'?'🥫 빈 캔 줍기':'📰 폐지 줍기',pickup:1,fn:()=>pickCan(m)});
  for(const m of dropped)cand.push({x:m.position.x,y:m.position.y-.28,z:m.position.z,r:1.4,label:'📦 박스 들기',pickup:1,fn:()=>{if(S.job.carry)return;pickupAnim(m.position.x,m.position.z,()=>{if(dropped.indexOf(m)<0||S.job.carry)return;root.remove(m);dropped.splice(dropped.indexOf(m),1);syncDrop();S.job.carry=true;holdBox();pl.run=false;runLbl();B.tip('📦 다시 들었어요 — 조심조심 (X로 내려놓기)',1600);saveS()})}});
  if(breadBag)cand.push({x:breadBag.x,y:0,z:breadBag.z,r:1.4,label:'🥐 빵 봉지 살펴보기',pickup:1,fn:breadBagAct});
  const mn=NP.mn;if(mn&&mn.here&&mn.turned&&!(S.job&&S.job.carry))cand.push({x:-19.2,y:6,z:-20.6,r:1.9,label:'🤏 진열대 빵 슬쩍하기',fn:stealShop,pri:1});
@@ -1353,7 +1624,7 @@ P4.frame=function(dt){if(!P4.on)return;fpsN++;fpsT+=dt;if(fpsT>=1){const f=Math.
  for(const L of lids){if(L&&L.userData.spin>0){L.userData.spin-=dt;const k=Math.max(0,L.userData.spin);L.rotation.y+=dt*16*k;L.position.y=6.92+Math.sin((1-k)*Math.PI)*.18}else if(L){L.position.y=6.92}}
  for(const f of FAUC){if(f.t>0){f.t-=dt;f.st.visible=f.dr.visible=true;f.st.scale.y=.85+Math.random()*.3;f.dr.scale.setScalar(.8+Math.random()*.4)}else if(f.st.visible){f.st.visible=f.dr.visible=false}}
  if(tDoor&&tDoor.userData.open&&Math.hypot(pl.x-24.1,pl.z+21.4)>2.6){tDoorT+=dt;if(tDoorT>6)setTDoor(0)}
- litterTick(dt);
+ litterTick(dt);if(S&&S.zone==='plaza')pzTick(dt);else if(PZ&&PZ.visible){root.visible=true;PZ.visible=false;exitLight()}
  if(fDoor&&fDoor.userData.open&&Math.hypot(pl.x-8.8,pl.z+29.2)>3){fDoor.userData.open=0;fridgeSync()}
  if(gDoor&&gDoor.userData.open&&NP.gd&&NP.gd.mode!=='walkout'&&NP.gd.mode!=='scold'&&pl.x<23.4&&Math.hypot(pl.x-24.1,pl.z+27.4)>2.5){setGDoor(0)}
  for(const D of DOORS){const tg=D.m.userData.open?(D.m.userData.openAng||Math.PI/2):0;D.g.rotation.y+=(tg-D.g.rotation.y)*Math.min(1,dt*8)}
