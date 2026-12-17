@@ -544,7 +544,7 @@ function playerLook(){let C={};try{C=JSON.parse(localStorage.getItem('bw_cust')|
  const st=C.style|0,top=S.wear.top,bot=S.wear.bottom;
  return{skin:C.skin||'#ecb890',hair:C.hair||'#16120f',eye:C.eye||'#2a1a10',hs:st===1?'long':st===2?'pony':st===3?'messy':'short',beard:(C.beard|0)>0?(C.beard===3?'#eeeeee':C.hair||'#16120f'):null,
   top:top==='hood'?0x8a8f99:0xf4f4f0,topStyle:top==='hood'?'hood':'tank',botStyle:bot==='pants'?'briefs':'pants',brief:0xcfe0f4,bot:0x2a3a5a,slip:S.wear.feet==='slip',sd:7,cute:1,hair3d:1,hoodie:top==='hood'}}
-function refreshAv(){if(!av)return;const held=!!boxHeld;if(boxHeld){boxHeld.parent.remove(boxHeld);boxHeld=null}scene.remove(av);av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,real:localStorage.getItem('bw_p4real')!=='0'}));scene.add(av);if(held)holdBox()}
+function refreshAv(){if(!av)return;const held=!!boxHeld;if(boxHeld){boxHeld.parent.remove(boxHeld);boxHeld=null}scene.remove(av);av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,real:false}));scene.add(av);if(held)holdBox()}
 function boxHit(x,z,feet,top,st){for(const b of SOL){if(b.off||x+PR<=b.x0||x-PR>=b.x1||z+PR<=b.z0||z-PR>=b.z1)continue;if(b.y1>feet+st&&b.y0<top)return true}return false}
 function groundAt(x,z,feet){let g=-60;for(const b of SOL){if(b.off||x+PR<=b.x0||x-PR>=b.x1||z+PR<=b.z0||z-PR>=b.z1)continue;if(b.y1<=feet+.55&&b.y1>g)g=b.y1}return g}
 function ceilAt(x,z,feet){let c=1e9;for(const b of SOL){if(b.off||x+PR<=b.x0||x-PR>=b.x1||z+PR<=b.z0||z-PR>=b.z1)continue;if(b.y0>=feet+.55&&b.y0<c)c=b.y0}return c}
@@ -716,7 +716,7 @@ let chaseLost=0;
 function startChase(msg){const n=NP.gd;if(!n||n.mode==='chase')return;if(n.mode==='sleep'){n.mode='chase';B.tip('💂 강 경비: “흐억?! 뭐, 뭐야!” — 경비원이 깨어났어요!',2400)}else B.tip('💂 강 경비: “'+(msg||'거기 서!')+'”',2600);n.mode='chase';n.chase=1;chaseLost=0;sfx('whistle')}
 function chaseStep(n,dt){let tx=pl.x,tz=pl.z;const lvP=pl.y<3?0:pl.y<9?1:2,lvG=n.y<3?0:n.y<9?1:2;
  if(lvP!==lvG){if(lvG===1&&lvP===0){tx=0;tz=n.z>-17.4?-4:-17.6}else if(lvG===0&&lvP===1){tx=0;tz=n.z<-4.4?-18:-4.6}else if(lvG===1&&lvP===2){tx=0;tz=n.z<-40?-44:-40.6}else if(lvG===2){tx=0;tz=n.z>-40?-36:-40.4}}
- const dx=tx-n.x,dz=tz-n.z,d=Math.hypot(dx,dz);if(d>.05){const sp=6.97;n.x+=dx/d*sp*dt;n.z+=dz/d*sp*dt;n.ry=Math.atan2(dx,dz);n.walk=1}
+ const dx=tx-n.x,dz=tz-n.z,d=Math.hypot(dx,dz);if(d>.05){if(n.boost>0)n.boost-=dt;const sp=6.97*(n.boost>0?1.45:1);n.x+=dx/d*sp*dt;n.z+=dz/d*sp*dt;n.ry=Math.atan2(dx,dz);n.walk=1}
  const pd=Math.hypot(pl.x-n.x,pl.z-n.z);if(pd<1.05&&Math.abs(pl.y-n.y)<1.3){caught('chase');return}
  if(pd>20||inOffice(pl.x,pl.z)&&pd>6){chaseLost+=dt;if(chaseLost>9){n.mode='return';n.chase=0;B.tip('😮‍💨 후… 따돌렸다! — 💂 “헉헉… 놓쳤군. 다음엔 꼭 잡는다!”',3000)}}else chaseLost=0}
 function nearNPC(){let best=null,bd=2.3;for(const n of NPCS){if(n.here===false)continue;const d=Math.hypot(n.x-pl.x,n.z-pl.z);if(d<bd&&Math.abs(n.y-pl.y)<1.8){bd=d;best=n}}return best}
@@ -849,7 +849,9 @@ function finishClean(n){const G=['👮','박 역무원'];const late=S.t>S.job.un
 function settle(n){const G=['👮','박 역무원'];if(S.money<3000){say(n,[[...G,`정산 금액은 3,000원이에요. 지금 ${S.money.toLocaleString()}원이시네요… 모자라요.`]]);return}
  S.money-=3000;S.exitBy=S.q.cleaned?'clean':'pay';saveS();laneT[3]=6;B.tone('sine',1320,1320,.08,.04);B.tone('sine',1760,1760,.1,.04,.1);
  say(n,[[...G,'네, 3,000원 정산됐습니다. 오른쪽 끝 개찰구 열어 드릴게요. 다음부턴 꼭 표 사서 타세요!']]);setTimeout(()=>B.tip('💳 정산 완료! 오른쪽 끝 개찰구가 6초 동안 열려요 — 어서 지나가요',2600),300)}
-function askBoxST(n){const G=['👮','박 역무원'],d=dayIdx();S.q.askDay=d;const lv=(S.sk.talk||0),ok=lv>=80||Math.random()<.3+lv/300+((S.q.cleaned||0)*.1);saveS();
+function askBoxST(n){const G=['👮','박 역무원'],d=dayIdx();const cl=S.q.cleaned||0;
+ if(!cl){say(n,[[...G,'회수함 표를요? 처음 보는 분한테 그냥 드릴 순 없죠… 규정이 있어서요.'],[...G,'역 청소라도 한번 도와주시면 그때 생각해 볼게요. 성실한 분이면 저도 믿을 수 있으니까요.']]);return}
+ S.q.askDay=d;const lv=(S.sk.talk||0),ok=lv>=80||Math.random()<.3+lv/300+cl*.1;saveS();
  if(!ok){say(n,[[...G,'회수함이요? 음… 규정상 그건 곤란해요. 정산하시든가… 내일 다시 얘기해 봐요.']]);return}
  say(n,[[...G,'…흠, 청소도 성실히 해 주셨고. 좋아요. 대신 제대로 된 표 하나만이에요. 오늘 날짜, 개표 안 된 어른용, 멀쩡한 거.'],[...G,'역무실 들어가서 직접 골라 봐요. 잘못 고르면 끝이에요!']]);S.q.legitBox=d;saveS()}
 function takeMop(){pickupAnim(9.65,-30.1,()=>{S.q.mop=dayIdx();saveS();B.tip('🧹 대걸레를 챙겼어요 — 박 역무원에게 가져다줘요',2200)})}
@@ -1003,8 +1005,12 @@ function vaultTry(){if(!pl.g||pl.vault)return false;if(Math.abs(pl.y-6)>.3)retur
  const fw=-Math.cos(pl.ry);if(fw<.5)return false;
  if(!(pl.run&&pl.moving)){pl.stun=1;B.tone('square',200,100,.2,.06);B.tip('💥 턱! 개찰구에 걸려 넘어졌어요!',2000);crimeGate(1);return true}
  pl.vault={t:0,x0:pl.x,z0:pl.z,x1:-4.8+lane*3.2,z1:-32.3};B.tone('triangle',300,600,.2,.05);return true}
-function crimeGate(st){alarm(6);B.tone('square',1000,1000,.15,.06);B.tone('square',1000,1000,.15,.06,.3);B.tone('square',1000,1000,.15,.06,.6);S.star=Math.min(5,S.star+st);if(stOnDuty())B.tip('👮 박 역무원: “거기 서요!! 무임승차예요!!”',2400);
- const g=NP.gd;if(g.mode==='sleep'&&Math.random()<.5){B.tip('💂 …드르렁 (경비원은 아직 자고 있어요!)',2000)}else setTimeout(()=>startChase('무임승차다! 거기 서!'),600);saveS()}
+function crimeGate(st,vault){alarm(6);B.tone('square',1000,1000,.15,.06);B.tone('square',1000,1000,.15,.06,.3);B.tone('square',1000,1000,.15,.06,.6);S.star=Math.min(5,S.star+st);if(stOnDuty())B.tip('👮 박 역무원: “거기 서요!! 무임승차예요!!”',2400);
+ const g=NP.gd;if(g.mode==='sleep'&&Math.random()<(vault?.3:.5)){B.tip('💂 …드르렁 (경비원은 아직 자고 있어요!)',2000);saveS();return}
+ if(vault){// 개찰구 넘기 → 경비가 출구 통로를 막고 전력 질주
+  if(g.mode==='sleep')g.mode='patrol';g.x=clamp(pl.x,-2.6,2.6);g.y=6;g.z=-35.2;g.here=1;g.ry=Math.atan2(pl.x-g.x,pl.z-g.z);g.boost=5;pl.stun=Math.max(pl.stun||0,.35);
+  busted(null,'🚨 무임승차!','경비원이 출구를 막아섰어요!');sfx('whistle');B.tip('💂 강 경비: “어딜 가! 출구는 막혔다!!”',2600);startChase('무임승차다! 꼼짝 마!')}
+ else setTimeout(()=>startChase('무임승차다! 거기 서!'),600);saveS()}
 
 /* --- 출구 · 스테이지 클리어 --- */
 const TITLE={hint:'🎫 할배의 단서',pay:'💳 정직한 승객',ticket:'🎫 운 좋은 승객',clean:'🧹 성실한 청소부',pass:'🪪 정기권의 주인',steal:'🌑 역무실의 그림자',jump:'🏃 전설의 개찰구 점퍼'};
@@ -1144,12 +1150,12 @@ P4.key=(code,down)=>{if(!P4.on)return false;if(code==='ShiftLeft'||code==='Shift
  if(code==='Escape'){if(dlg&&!dlg.hidden){dlgQ=[];dlgNext();return true}if(askEl&&!askEl.hidden){askEl.hidden=true;return true}if(bagOpen){closeBag();return true}return false}
  const m={KeyE:'bag',KeyI:'bag',KeyQ:'use',KeyZ:'zl',KeyC:'dodge',KeyV:'lq',KeyM:'map',KeyR:'dodge',KeyX:'sit'}[code];if(m){P4.btn(m,true);return true}
  if(/^Digit[1-6]$/.test(code)){const i=+code.slice(5)-1;if(i<hotN()){sel=i;drawBar()}return true}return false};
-P4.dbg=()=>pl;P4.S=()=>S;P4.NP=NP;P4.EXT=EXT;P4.T={pickFail:()=>pickFail(),setPick:(e)=>{pick={e,t:0,gw:.2,c:.5,sp:1}},tapDrink,setTDoor,trashCanF:trashCan,ticketPuzzle,settle,lostGame,askBoxST,takeMop,lostWin,giveGP,startClean,finishClean,startBox,boxPick,deliverBox,gate,stageClear,vaultTry,caught,addItem,has,talkLF,talkGP,talkMN,talkST,startChase,pickStart,pickRelease,trashCan,doorUse,drawer,say,dlgNext,get near(){return near},get dlg(){return dlg},get trash(){return trashMesh}};
+P4.dbg=()=>pl;P4.S=()=>S;P4.NP=NP;P4.EXT=EXT;P4.T={vaultTry:()=>vaultTry(),pickFail:()=>pickFail(),setPick:(e)=>{pick={e,t:0,gw:.2,c:.5,sp:1}},tapDrink,setTDoor,trashCanF:trashCan,ticketPuzzle,settle,lostGame,askBoxST,takeMop,lostWin,giveGP,startClean,finishClean,startBox,boxPick,deliverBox,gate,stageClear,vaultTry,caught,addItem,has,talkLF,talkGP,talkMN,talkST,startChase,pickStart,pickRelease,trashCan,doorUse,drawer,say,dlgNext,get near(){return near},get dlg(){return dlg},get trash(){return trashMesh}};
 P4.busy=()=>bagOpen||(askEl&&!askEl.hidden)||(dlg&&!dlg.hidden)||($('p4mg')&&!$('p4mg').hidden)||fading;
 
 /* ================= 진입 · 프레임 ================= */
 let built=false,saveT=0,lastLbl='';
-P4.enter=function(){S=loadS();if(!built){build();mkUI();av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,real:localStorage.getItem('bw_p4real')!=='0'}));scene.add(av);spawnCore();train=mkTrain();built=true}
+P4.enter=function(){S=loadS();if(!built){build();mkUI();av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,real:false}));scene.add(av);spawnCore();train=mkTrain();built=true}
  S.in=1;pl.x=S.x;pl.y=S.y;pl.z=S.z;pl.ry=S.ry;pl.vy=0;pl.run=false;B.P.yaw=pl.ry+Math.PI;B.P.pitch=-.12;refreshAv();
  if(!S.job)spawnTrash();if(S.job){if(S.job.k==='clean')spawnTrash();if(S.job.k==='box'){freight.visible=true;freight.children.forEach((b,i)=>b.visible=i<S.job.left);if(S.job.carry)holdBox()}}
  hud.hidden=false;setLabels(true);drawBar();drawHud();P4.on=true;saveS();
@@ -1180,7 +1186,7 @@ function update(dt){
  actTick(dt);
  if(pl.pose==='sit'){const jm=Math.hypot(B.joy.x,B.joy.y)+(B.keys.KeyW||B.keys.KeyS||B.keys.KeyA||B.keys.KeyD?1:0);if(jm>.35)standUp()}
  if(pl.act||pl.pose){pl.moving=0;pl.vy=0}
- else if(pl.vault){const v=pl.vault;v.t+=dt/.55;const k=Math.min(1,v.t);pl.x=v.x0+(v.x1-v.x0)*k;pl.z=v.z0+(v.z1-v.z0)*k;pl.y=6+Math.sin(k*Math.PI)*1.1;pl.moving=1;if(k>=1){pl.vault=null;pl.y=6;S.exitBy='jump';crimeGate(2)}}
+ else if(pl.vault){const v=pl.vault;v.t+=dt/.55;const k=Math.min(1,v.t);pl.x=v.x0+(v.x1-v.x0)*k;pl.z=v.z0+(v.z1-v.z0)*k;pl.y=6+Math.sin(k*Math.PI)*1.1;pl.moving=1;if(k>=1){pl.vault=null;pl.y=6;S.exitBy='jump';crimeGate(2,1)}}
  else if(pl.stun>0){pl.stun-=dt;pl.moving=0}
  else{
  let f=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)-j.y,s=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+j.x;const l=Math.hypot(f,s);if(l>1){f/=l;s/=l}
