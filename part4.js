@@ -322,7 +322,7 @@ function sign(txt,sub,x,y,z,ry,w,h,bg,fg){const H=Math.round(512*h/w);const t=cv
 function lightStrip(x0,x1,z,y){bx(x0,y-.06,z-.12,x1,y,z+.12,M.light,{solid:false})}
 function interact(x,y,z,r,label,fn,o){const it=Object.assign({x,y,z,r,label,fn},o||{});INT.push(it);return it}
 function stairs(x0,x1,zStart,dir,y0,n){for(let i=0;i<n;i++){const za=zStart+dir*i*.5,zb=za+dir*.5;bx(x0,y0-1,Math.min(za,zb),x1,y0+.25*(i+1),Math.max(za,zb),i%2?M.floor:M.steel)}}
-let tDoor=null,tDoorT=0;const lids=[],FAUC=[];
+let tDoor=null,tDoorT=0,gDoor=null;const lids=[],FAUC=[];
 let swirl=null,door=null,FLAPS=[],alarmM=[],freight=null,shutter=null;
 const OFFICE={x0:8.2,x1:13.3,z0:-30.2,z1:-27.2,dx:10.75,dz:-26.9};
 function build(){
@@ -388,7 +388,7 @@ function build(){
  for(let k=0;k<3;k++)for(let i=0;i<9;i++)bx(-22.1+i*.65,6.66+k*.7,-24.45,-21.7+i*.65,6.66+k*.7+.3,-24.1,[M.blue,M.red,M.green,M.box,M.white][(i+k)%5],{solid:false});
  bx(-18.05,7.2,-21.35,-17.85,7.32,-21.15,M.steel,{solid:false});
  shutter=bx(-22.5,7.2,-21.05,-16,9.2,-20.95,M.steel,{solid:false,dyn:1});shutter.visible=false;
- interact(-17.95,6,-20.6,2,'🔔 호출벨 · 매점',()=>bell(),{dynLabel:()=>S.job&&S.job.k==='box'&&S.job.carry?'📦 매점에 배달하기':null});
+ interact(-17.95,6,-20.6,2,'🔔 호출벨 · 매점',()=>bell(),{deliver:1,dynLabel:()=>S.job&&S.job.k==='box'&&S.job.carry?'📦 매점에 배달하기':null});
  // 발권기
  for(const x of[-14,-11.8]){bx(x,6,-33.6,x+1.6,8,-32.9,M.blue);sign('🎫 승차권','1,400원',x+.8,7.5,-33.62,Math.PI,1.3,.6,'#0d3a73','#fff');sign('발매기 뒷면',null,x+.8,7.6,-32.88,0,1.2,.3,'#0d3a73','#cfe4ff')}
  sign('🎫 승차권 발매기는 개찰구 밖에 있어요','표 없이 타셨다면 역무원에게 정산하세요',-12.2,8.9,-30.83,0,5.2,.8,'#0d3a73','#fff');
@@ -421,7 +421,7 @@ function build(){
  interact(29.9,6,-23.6,1.4,'🚽 빈 칸에 숨기',()=>{if(S.star>0){S.hideT=(S.hideT||0)+4;B.tip('🚽 칸에 숨어 숨죽이는 중… (수배가 빠르게 가라앉아요)',2400)}else B.tip('🚽 깨끗한 칸이에요. 볼일은 금방 끝!',1600)});
  cyl(30.4,6,-19.2,.22,.6,M.steel);
  sign('🛡️ 경비실','관계자 외 출입금지',23.88,9,-27.4,-Math.PI/2,2.4,.8,'#333','#ffd23a');
- { const gdr=bx(24.02,6,-28.2,24.18,8.4,-26.6,M.steel,{dyn:1});gdr.material=new THREE.MeshBasicMaterial({visible:false});
+ { const gdr=bx(24.02,6,-28.2,24.18,8.4,-26.6,M.steel,{dyn:1});gDoor=gdr;gdr.userData.open=0;gdr.material=new THREE.MeshBasicMaterial({visible:false});
    const lo=new THREE.Mesh(new THREE.BoxGeometry(.16,1.25,1.6),M.steel);lo.position.y=-1.2+.625;gdr.add(lo);
    const fr=partMesh([[.17,.1,1.6,0x6a7480,0,1.15,0],[.17,1.05,.1,0x6a7480,0,.58,-.75],[.17,1.05,.1,0x6a7480,0,.58,.75],[.17,.06,1.6,0x6a7480,0,.08,0],[.03,.24,.5,0xffd23a,-.09,-.7,0]]);gdr.add(fr);
    const gls=new THREE.Mesh(new THREE.BoxGeometry(.05,1,1.4),new THREE.MeshLambertMaterial({color:0xbfe3ff,transparent:true,opacity:.28,depthWrite:false}));gls.position.y=.6;gdr.add(gls);
@@ -436,6 +436,7 @@ function build(){
    const cap=partMesh([[.32,.12,.3,0x1f2633,0,0,0],[.36,.03,.2,0x111111,0,-.05,.2],[.1,.06,.02,0xffd23a,0,.02,.16]]);cap.position.set(27.9,6.92,-29.9);cap.userData.dyn=1;root.add(cap);
    const mug=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.13,8),new THREE.MeshLambertMaterial({color:0xf2f2f2}));mug.position.set(27.8,6.92,-26.7);mug.userData.dyn=1;root.add(mug); }
  sign('근무 수칙','CCTV 상시 감시',24.6,7.9,-25.61,Math.PI,.9,.5,'#f7f2e0','#333');
+ interact(25.0,6,-27.4,1.2,'경비실 문',()=>{if(gDoor.userData.open)return;if(NP.gd.mode==='scold'&&!dlgN){releaseJail();return}B.tip('🔒 문이 잠겨 있어요 — 경비원 얘기가 아직 안 끝났어요',1800)},{dynLabel:()=>gDoor&&gDoor.userData.open?null:'🔒 경비실 문 (잠김)'});
  interact(23.2,6,-27.4,1.8,'경비실',()=>B.tip(NP.gd.mode==='sleep'?'🛡️ 유리창 너머로 꺼진 모니터… 문은 잠겨 있어요 (경비원은 밖에서 졸고 있어요)':'🛡️ 유리창 너머로 CCTV 모니터 3대가 보여요 — 문은 잠겨 있어요 · 관계자 외 출입금지',2400));
  bx(-24,6,-28.6,-23.9,8,-26.2,M.wood,{solid:false});bx(-24,8,-28.6,-23.9,8.8,-26.2,M.glass,{solid:false});sign('📦 분실물 센터','09~18시',-23.88,9.3,-27.4,Math.PI/2,3,.8,'#fff4dc','#8a5a12');
  interact(-23.2,6,-27.4,1.6,'분실물 센터 창구',()=>{const n=NP.lf;if(n&&n.here)talkLF(n);else B.tip('📦 분실물 센터는 09~18시에 열어요',2000)});
@@ -617,7 +618,7 @@ body.p4 #bPlus{visibility:visible!important;pointer-events:auto!important;displa
 #p4eye.op i.t{animation:p4lt 1.6s ease-out reverse forwards}#p4eye.op i.b{animation:p4lb 1.6s ease-out reverse forwards}
 @keyframes p4lt{0%{transform:translateY(-110%)}22%{transform:translateY(-55%)}32%{transform:translateY(-82%)}55%{transform:translateY(-35%)}66%{transform:translateY(-52%)}100%{transform:translateY(0)}}
 @keyframes p4lb{0%{transform:translateY(110%)}22%{transform:translateY(55%)}32%{transform:translateY(82%)}55%{transform:translateY(35%)}66%{transform:translateY(52%)}100%{transform:translateY(0)}}
-body.p4blur canvas{filter:blur(4px) saturate(.6) brightness(.8);transition:filter 1.4s}body canvas{transition:filter 1.2s}
+#p4eye.cl{background:rgba(10,0,0,.28);transition:background 1s}
 #p4fps{position:fixed;right:calc(8px + env(safe-area-inset-right));bottom:calc(4px + env(safe-area-inset-bottom));z-index:6;font:800 11px monospace;color:#7dff9a;background:#0008;padding:2px 6px;border-radius:6px;pointer-events:auto}#p4fps.lo{color:#ffd23a}#p4fps.bad{color:#ff6060}
 #p4vig{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(160,0,0,.55) 78%,rgba(90,0,0,.9) 100%)}
 #p4bust{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:41;pointer-events:none;opacity:0;font:900 44px sans-serif;color:#fff;text-shadow:0 0 0 #000,3px 3px 0 #b00000,-2px -2px 0 #000,0 0 18px #ff2020;white-space:nowrap;text-align:center}
@@ -732,9 +733,11 @@ function npcUpd(dt){const h=hourNow();
   n.tag.visible=Math.hypot(pl.x-n.x,pl.z-n.z)<14}}
 function gdUpd(n,dt,h){const sleepT=h>=0&&h<5;
  if(n.mode==='chase'){chaseStep(n,dt);return}
- if(sleepT&&n.mode!=='sleep'){n.mode='sleep';n.x=22.6;n.z=-25.2;n.ry=-Math.PI/2}else if(!sleepT&&n.mode==='sleep')n.mode='patrol';
+ if(sleepT&&n.mode!=='sleep'&&n.mode!=='scold'&&n.mode!=='walkout'){n.mode='sleep';n.x=22.6;n.z=-25.2;n.ry=-Math.PI/2}else if(!sleepT&&n.mode==='sleep')n.mode='patrol';
  if(n.mode==='patrol'&&!n.talking){const[tx,tz]=n.route[n.ri],dx=tx-n.x,dz=tz-n.z,d=Math.hypot(dx,dz);if(d<.3){n.ri=(n.ri+1)%n.route.length;n.wait=1.2+Math.random()*2}if(n.wait>0)n.wait-=dt;else{n.x+=dx/d*1.888*dt;n.z+=dz/d*1.888*dt;n.ry=lerpAng(n.ry,Math.atan2(dx,dz),Math.min(1,dt*6));n.walk=1}
   if(S.star>0&&guardSees(pl.x,pl.z,pl.y,11))startChase('거기 서!! 수배 중인 놈이 여기 있었군!');}
+ if(n.mode==='scold'){n.walk=0;n.ry=lerpAng(n.ry,Math.atan2(pl.x-n.x,pl.z-n.z),Math.min(1,dt*5))}
+ if(n.mode==='walkout'){const p=n.path&&n.path[0];if(!p){n.mode='return'}else{const dx=p[0]-n.x,dz=p[1]-n.z,d=Math.hypot(dx,dz);if(d<.15)n.path.shift();else{n.x+=dx/d*1.8*dt;n.z+=dz/d*1.8*dt;n.ry=Math.atan2(dx,dz);n.walk=1}}}
  if(n.mode==='return'){const[tx,tz]=n.route[n.ri],dx=tx-n.x,dz=tz-n.z,d=Math.hypot(dx,dz);if(d<.5)n.mode='patrol';else{n.x+=dx/d*2.904*dt;n.z+=dz/d*2.904*dt;n.ry=Math.atan2(dx,dz);n.walk=1}}}
 let chaseLost=0;
 function startChase(msg){const n=NP.gd;if(!n||n.mode==='chase')return;if(n.mode==='sleep'){n.mode='chase';B.tip('💂 강 경비: “흐억?! 뭐, 뭐야!” — 경비원이 깨어났어요!',2400)}else B.tip('💂 강 경비: “'+(msg||'거기 서!')+'”',2600);n.mode='chase';n.chase=1;chaseLost=0;sfx('whistle')}
@@ -753,8 +756,22 @@ function caught(kind){const n=NP.gd;if(fading)return;n.mode='return';n.chase=0;n
   const lost=[];for(const k in S.stl){const c=Math.min(S.stl[k],cnt(k));if(c>0){takeItem(k,c);lost.push(ITEMS[k].ic+ITEMS[k].n)}}S.stl={};
   if(S.hotMoney>0){const m=Math.min(S.money,S.hotMoney);S.money-=m;if(m)lost.push(`💰${m.toLocaleString()}원`);S.hotMoney=0}
   if(kind==='office'&&!lost.length&&!(S.q.offWarn>0)){S.q.offWarn=1;S.star=0;pl.x=10.75;pl.z=-25.2;pl.y=6;pl.vy=0;saveS();setTimeout(()=>B.tip('💂 강 경비: “한 번만 봐준다. 또 들어가면 그땐 경비실행이야!”',3400),300);return}
-  const hrs=Math.min(18,6*stars);passTime(hrs*60);S.star=0;S.job=null;clearJobs();pl.x=22.4;pl.z=-27.4;pl.y=6;pl.vy=0;pl.ry=Math.PI/2;saveS();
-  setTimeout(()=>B.tip(`🛡️ 경비실에서 ${hrs}시간을 보내고 풀려났어요… ${lost.length?'압수: '+lost.join(' · '):''} — 남은 날 D-${Math.max(0,100-dayIdx())}`,4200),300)},1400);setTimeout(()=>eyeFx('open'),2100)})}
+  const hrs=Math.min(18,6*stars);passTime(hrs*60);S.star=0;S.job=null;clearJobs();S.q.jailN=(S.q.jailN||0)+1;
+  pl.x=25.3;pl.z=-27.4;pl.y=6;pl.vy=0;pl.ry=Math.PI/2;pl.pose=null;setGDoor(0);
+  n.mode='scold';n.here=1;n.x=27.0;n.z=-26.5;n.y=6;n.ry=Math.atan2(pl.x-n.x,pl.z-n.z);if(n.g)n.g.position.set(n.x,n.y,n.z);saveS();
+  jailInfo={hrs,lost,kind};
+  setTimeout(()=>scoldJail(),2300)},1400);setTimeout(()=>eyeFx('open'),2100)})}
+let jailInfo=null;
+function setGDoor(o){if(!gDoor)return;gDoor.userData.open=o;gDoor.userData.sol.off=!!o;sfx(o?'door':'doorC')}
+function scoldJail(){const n=NP.gd,G=['💂','강 경비'],J=jailInfo||{hrs:6,lost:[]},c=S.q.jailN||1;
+ const why={chase:'도망은 왜 쳐!',pick:'남의 지갑에 손을 대?!',office:'관계자 구역에 들어가?!'}[J.kind]||'사고를 쳐?!';
+ const L=[[...G,c>1?`또 너냐?! 벌써 ${c}번째야! `+why:'정신이 드나? 젊은 친구가 '+why],
+  [...G,`${J.hrs}시간 동안 여기서 반성했으면 됐다. `+(J.lost.length?'훔친 건 전부 돌려줬다. ('+J.lost.join(' · ')+')':'이번엔 압수할 것도 없군.')],
+  [...G,c>2?'다음엔 진짜 경찰에 넘긴다. 이 도시가 어떤 꼴인지 알잖아… 똑바로 살아.':'다시는 나쁜 짓 하지 마라. 배고프면 일을 해. 역무원이나 매점에 물어보면 일거리는 있다.',[['…네, 다시는 안 그럴게요',()=>releaseJail()]]]];
+ say(n,L)}
+function releaseJail(){const n=NP.gd;if(!n||n.mode!=='scold')return;S.sk.good+=5;setGDoor(1);B.tip('🚪 철컥 — 경비원이 경비실 문을 열어 줬어요',2200);
+ setTimeout(()=>B.tip(`🛡️ 풀려났어요 — 남은 날 D-${Math.max(0,100-dayIdx())}`,2600),2300);
+ n.mode='walkout';n.path=[[25.2,-27.4],[22.6,-27.4]];saveS()}
 function faint(){if(fading)return;fading=1;eyeFx('close',()=>{fading=0;fadeDo('😵 눈앞이 캄캄해져요… 털썩','',()=>{passTime(6*60);S.wt=Math.max(S.wt,30);S.fd=Math.max(S.fd,25);S.sl=Math.max(S.sl,50);S.zeroT=0;pl.x=-29.6;pl.z=-1.6;pl.y=0;pl.vy=0;saveS();
   setTimeout(()=>{const n=NP.gp;if(n)say(n,[['🧔','꼬질 할배','정신이 드나? 승강장에 쓰러져 있길래 끌고 왔지. 물이랑 빵 부스러기 좀 먹였어. 몸 좀 챙기라고, 젊은이.']])},500)},1600);setTimeout(()=>eyeFx('open'),2300)})}
 function sleepAt(where){if(S.star>0){B.tip('⭐ 수배 중엔 마음 놓고 잘 수 없어요!',2000);return}if(S.sl>85){B.tip('😴 아직 졸리지 않아요',1500);return}
@@ -924,7 +941,7 @@ let dropped=[];
 function startBox(n){const G=['🏪','매점 미나'];S.job={k:'box',left:5,carry:false,drop:[]};freight.visible=true;freight.children.forEach((b,i)=>b.visible=i<5);saveS();
  say(n,[[...G,'정말요? 살았다~! 승강장 끝 「화물 엘리베이터」 앞에 납품 박스 5개가 있어요.'],[...G,'하나씩 들고 와서 이 호출벨 앞에 내려놔 주세요. 박스 들고는 뛰거나 점프하면 안 돼요! 사람이랑 부딪혀도 떨어뜨리고요.'],[...G,'다 나르면 600원이랑… 유통기한 임박한 빵 하나 드릴게요!']])}
 function boxPick(){const J=S.job;if(!J||J.k!=='box'){B.tip('📦 납품 박스예요 — 매점 미나가 나를 사람을 찾고 있대요',2200);return}if(J.carry){B.tip('📦 이미 박스를 들고 있어요',1400);return}if(J.left<=0){B.tip('📦 남은 박스가 없어요 — 떨어뜨린 박스를 찾아봐요',1800);return}
- pickupAnim(30,-4.4,()=>{if(J.carry||J.left<=0)return;J.left--;J.carry=true;freight.children.forEach((b,i)=>b.visible=i<J.left);holdBox();pl.run=false;runLbl();B.tone('triangle',200,160,.15,.05);B.tip('📦 영차! 박스를 들었어요 — 계단 위 매점까지 천천히 · A로 아무 데나 내려놓기',2600);saveS()})}
+ pickupAnim(30,-4.4,()=>{if(J.carry||J.left<=0)return;J.left--;J.carry=true;freight.children.forEach((b,i)=>b.visible=i<J.left);holdBox();pl.run=false;runLbl();B.tone('triangle',200,160,.15,.05);B.tip('📦 영차! 박스를 들었어요 — 계단 위 매점까지 천천히 · X로 아무 데나 내려놓기',2600);saveS()})}
 function holdBox(){if(boxHeld)return;boxHeld=new THREE.Mesh(gbox(.7,.55,.6),M.box);boxHeld.position.set(0,.12,.46);av.userData.rig.chest.add(boxHeld)}
 function boxMesh(x,y,z,ry){const m=new THREE.Mesh(gbox(.7,.55,.6),M.box);m.position.set(x,y,z);m.rotation.y=ry;root.add(m);dropped.push(m);return m}
 function syncDrop(){if(S.job&&S.job.k==='box')S.job.drop=dropped.map(m=>[+m.position.x.toFixed(2),+m.position.y.toFixed(2),+m.position.z.toFixed(2),+m.rotation.y.toFixed(2)])}
@@ -1172,13 +1189,13 @@ function soon(m){B.tip(m,2800);B.tone('sine',440,520,.08,.03)}
 function useHot(){const k=S.hot[sel];if(!k){B.tip('✋ 손에 든 게 없어요 — 가방에서 물건을 골라 하단 칸에 등록해요',2200);return}const it=ITEMS[k];if(it&&it.use)it.use();else if(it)B.tip(`${it.ic} ${it.n} — ${it.d}`,2200)}
 function useLQ(){if(!S.lq||!ITEMS[S.lq]){B.tip('🎮 L은 비어 있어요 — 가방에서 먹을 것을 고르고 「L 단축키 설정」을 눌러요',2600);return}const it=ITEMS[S.lq];if(it.use)it.use()}
 function useZL(){if(!S.zl||!ITEMS[S.zl]){B.tip('🎮 ZL은 비어 있어요 — 가방에서 먹을 것을 고르고 「ZL 단축키 설정」을 눌러요',2600);return}const it=ITEMS[S.zl];if(it.use)it.use()}
-function act(){if(pl.act)return;if(pl.pose==='lie')return;if(near){if(!near.pickup)sfx('ui');if(!near.npc&&!near.pickup&&!near.pick)reachAnim();near.fn();return}B.tip('✋ 주변에 할 수 있는 게 없어요',1200)}
+function act(){if(pl.act)return;if(pl.pose==='lie')return;if(S.job&&S.job.carry&&!(near&&near.deliver)){placeBox();return}if(near){if(!near.pickup)sfx('ui');if(!near.npc&&!near.pickup&&!near.pick)reachAnim();near.fn();return}B.tip('✋ 주변에 할 수 있는 게 없어요',1200)}
 function dodge(){if(pl.dcd>0||!pl.g||(S.job&&S.job.carry))return;pl.dash=.28;pl.dcd=1.1;B.tone('triangle',260,140,.12,.04)}
 const P4=window.P4={on:false};
 P4.btn=(k,down)=>{if(!P4.on)return;if(askEl&&!askEl.hidden)return;if($('p4mg')&&!$('p4mg').hidden)return;if(fading)return;
  if(dlg&&!dlg.hidden){if(down&&k==='act'&&!dlg.querySelector('button[data-i]'))dlgNext();return}
  if(k==='act'&&pick){if(!down)pickRelease();else pickTurnAct();return}
- if(k==='act'&&down&&near&&near.pick){pickStart(near.pick);return}
+ if(k==='act'&&down&&near&&near.pick&&!(S.job&&S.job.carry)){pickStart(near.pick);return}
  if(k==='run'){if(down){if(S.job&&S.job.carry){B.tip('📦 박스를 들고는 달릴 수 없어요',1400);return}pl.run=!pl.run;runLbl()}return}
  if(!down)return;
  if(bagOpen&&k!=='bag')return;
@@ -1202,7 +1219,7 @@ P4.prevRender=function(dt,x,y,w,h){try{if(!S)S=loadS();const R=B.renderer;
  if(key!==PV.key){PV.key=key;if(PV.av)PV.sc.remove(PV.av);PV.av=mkPerson(Object.assign(playerLook(),{rig:1,fingers:1,headS:.93}));PV.av.rotation.order='YXZ';PV.sc.add(PV.av)}
  PV.t+=dt;PV.av.rotation.y=Math.sin(PV.t*.6)*.6;setPose(PV.av.userData,walkPose(0,false,false,PV.t),1);
  PV.cm.aspect=w/h;PV.cm.updateProjectionMatrix();R.setScissorTest(true);R.setScissor(x,innerHeight-y-h,w,h);R.setViewport(x,innerHeight-y-h,w,h);R.clearDepth();R.render(PV.sc,PV.cm);R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight)}catch(e){console.error(e)}};
-P4.dbg=()=>pl;P4.S=()=>S;P4.NP=NP;P4.EXT=EXT;P4.T={bell:()=>bell(),spawnTrash:()=>spawnTrash(),giveID:n=>giveID(n),talkLF:n=>talkLF(n),stealShop:()=>stealShop(),vaultTry:()=>vaultTry(),pickFail:()=>pickFail(),setPick:(e)=>{pick={e,t:0,gw:.2,c:.5,sp:1}},tapDrink,setTDoor,trashCanF:trashCan,ticketPuzzle,settle,lostGame,askBoxST,takeMop,lostWin,giveGP,startClean,finishClean,startBox,boxPick,deliverBox,gate,stageClear,vaultTry,caught,addItem,has,talkLF,talkGP,talkMN,talkST,startChase,pickStart,pickRelease,trashCan,doorUse,drawer,say,dlgNext,get near(){return near},get dlg(){return dlg},get trash(){return trashMesh}};
+P4.dbg=()=>pl;P4.S=()=>S;P4.NP=NP;P4.EXT=EXT;P4.T={releaseJail:()=>releaseJail(),bell:()=>bell(),spawnTrash:()=>spawnTrash(),giveID:n=>giveID(n),talkLF:n=>talkLF(n),stealShop:()=>stealShop(),vaultTry:()=>vaultTry(),pickFail:()=>pickFail(),setPick:(e)=>{pick={e,t:0,gw:.2,c:.5,sp:1}},tapDrink,setTDoor,trashCanF:trashCan,ticketPuzzle,settle,lostGame,askBoxST,takeMop,lostWin,giveGP,startClean,finishClean,startBox,boxPick,deliverBox,gate,stageClear,vaultTry,caught,addItem,has,talkLF,talkGP,talkMN,talkST,startChase,pickStart,pickRelease,trashCan,doorUse,drawer,say,dlgNext,get near(){return near},get dlg(){return dlg},get trash(){return trashMesh}};
 P4.busy=()=>bagOpen||(askEl&&!askEl.hidden)||(dlg&&!dlg.hidden)||($('p4mg')&&!$('p4mg').hidden)||fading;
 
 /* ================= 진입 · 프레임 ================= */
@@ -1268,13 +1285,13 @@ function update(dt){
  near=null;let bd=9;const fx=Math.sin(pl.ry),fz=Math.cos(pl.ry);
  const cand=INT.filter(o=>(!o.inOffice||inOffice(pl.x,pl.z))&&(!o.cond||o.cond())).map(o=>{const L=o.dynLabel?o.dynLabel():null;return L?Object.assign({},o,{label:L}):o});
  if(S.job&&S.job.k==='clean')for(const m of trashMesh)cand.push({x:m.position.x,y:m.position.y,z:m.position.z,r:1.8,pri:3,trash:1,label:'🧹 쓰레기 줍기',pickup:1,fn:()=>pickTrash(m)});
- for(const m of dropped)cand.push({x:m.position.x,y:m.position.y-.28,z:m.position.z,r:1.4,label:'📦 박스 들기',pickup:1,fn:()=>{if(S.job.carry)return;pickupAnim(m.position.x,m.position.z,()=>{if(dropped.indexOf(m)<0||S.job.carry)return;root.remove(m);dropped.splice(dropped.indexOf(m),1);syncDrop();S.job.carry=true;holdBox();pl.run=false;runLbl();B.tip('📦 다시 들었어요 — 조심조심 (A로 내려놓기)',1600);saveS()})}});
+ for(const m of dropped)cand.push({x:m.position.x,y:m.position.y-.28,z:m.position.z,r:1.4,label:'📦 박스 들기',pickup:1,fn:()=>{if(S.job.carry)return;pickupAnim(m.position.x,m.position.z,()=>{if(dropped.indexOf(m)<0||S.job.carry)return;root.remove(m);dropped.splice(dropped.indexOf(m),1);syncDrop();S.job.carry=true;holdBox();pl.run=false;runLbl();B.tip('📦 다시 들었어요 — 조심조심 (X로 내려놓기)',1600);saveS()})}});
  if(breadBag)cand.push({x:breadBag.x,y:0,z:breadBag.z,r:1.4,label:'🥐 빵 봉지 살펴보기',pickup:1,fn:breadBagAct});
  const mn=NP.mn;if(mn&&mn.here&&mn.turned&&!(S.job&&S.job.carry))cand.push({x:-19.2,y:6,z:-20.6,r:1.9,label:'🤏 진열대 빵 슬쩍하기',fn:stealShop,pri:1});
  for(const o of cand){const ddx=o.x-pl.x,ddz=o.z-pl.z,d=Math.hypot(ddx,ddz);if(d>o.r||Math.abs(o.y-pl.y)>1.6)continue;const sc=d-(d>.01?(ddx*fx+ddz*fz)/d:1)*.6-(o.pri||0)*.3;if(sc<bd){bd=sc;near=o}}
  {const nn=nearNPC();if(nn&&!(near&&near.trash&&Math.hypot(near.x-pl.x,near.z-pl.z)<1.2)&&(!near||Math.hypot(nn.x-pl.x,nn.z-pl.z)<Math.hypot(near.x-pl.x,near.z-pl.z)+(nn===NP.gp?1.6:.4)))near={x:nn.x,z:nn.z,npc:1,label:'대화 — '+nn.name.replace(/^\S+\s/,''),fn:()=>nn.talk(nn)}}
  if(!pick){const pt=pickTarget();if(pt&&(!near||bd>.6))near={x:pt.x,z:pt.z,label:'🤏 소매치기 (X 길게 누르기)',pick:pt,fn:()=>{}}}
- let lb=near?'✖ X · '+near.label:'';if(!pl.pose&&!near&&nearBench())lb='Ⓐ A · 벤치에 앉기  ·  ✖ X · 눕기';if(S.job&&S.job.carry&&!pl.pose)lb=(near?lb+'  ·  ':'')+'Ⓐ A · 박스 내려놓기';if(pl.pose==='sit')lb='Ⓐ A · 일어나기  ·  ✖ X · 누워서 자기';if(lb!==lastLbl){lastLbl=lb;prompt.textContent=lb;prompt.classList.toggle('on',!!lb)}
+ let lb=near?'✖ X · '+near.label:'';if(!pl.pose&&!near&&nearBench())lb='Ⓐ A · 벤치에 앉기  ·  ✖ X · 눕기';if(S.job&&S.job.carry&&!pl.pose)lb=near&&near.deliver?'✖ X · 📦 매점에 배달하기':'✖ X · 📦 박스 내려놓기';if(pl.pose==='sit')lb='Ⓐ A · 일어나기  ·  ✖ X · 누워서 자기';if(lb!==lastLbl){lastLbl=lb;prompt.textContent=lb;prompt.classList.toggle('on',!!lb)}
  if(S.job&&S.job.k==='clean'&&S.t>S.job.until+60&&!S.job.late){S.job.late=1;B.tip('⏰ 청소 시간이 지났어요 — 박 역무원에게 가면 절반은 받을 수 있어요',2800)}
  saveT+=dt;if(saveT>5){saveT=0;S.x=pl.x;S.y=pl.y;S.z=pl.z;S.ry=pl.ry;saveS()}
 }
@@ -1309,6 +1326,7 @@ P4.frame=function(dt){if(!P4.on)return;fpsN++;fpsT+=dt;if(fpsT>=1){const f=Math.
  for(const f of FAUC){if(f.t>0){f.t-=dt;f.st.visible=f.dr.visible=true;f.st.scale.y=.85+Math.random()*.3;f.dr.scale.setScalar(.8+Math.random()*.4)}else if(f.st.visible){f.st.visible=f.dr.visible=false}}
  if(tDoor&&tDoor.userData.open&&Math.hypot(pl.x-24.1,pl.z+21.4)>2.6){tDoorT+=dt;if(tDoorT>6)setTDoor(0)}
  litterTick(dt);
+ if(gDoor&&gDoor.userData.open&&NP.gd&&NP.gd.mode!=='walkout'&&NP.gd.mode!=='scold'&&pl.x<23.4&&Math.hypot(pl.x-24.1,pl.z+27.4)>2.5){setGDoor(0)}
  for(const D of DOORS){const tg=D.m.userData.open?Math.PI/2:0;D.g.rotation.y+=(tg-D.g.rotation.y)*Math.min(1,dt*8)}
  animAv(dt);camUpd();if(swirl)swirl.rotation.z+=dt*1.5;if(alarmT>0)alarmM.forEach(m=>m.material.color.setHex((performance.now()/250|0)%2?0xff3030:0x5de38a));else alarmM[0]&&alarmM[0].material.color.setHex(0x5de38a);
  hudT+=dt;if(hudT>.25){hudT=0;drawHud()}
