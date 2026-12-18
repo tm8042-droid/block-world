@@ -859,8 +859,8 @@ function sleepAt(where){if(S.zone==='plaza'&&where==='bench'){const h=hourNow(),
 /* --- 대화창 --- */
 let dlg=null,dlgQ=[],dlgN=null;
 function dlgUI(){if(dlg)return;const st=document.createElement('style');st.textContent=`#p4dlg{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94vw,660px);z-index:45;background:#14171ef0;border:3px solid #ffd27a;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}#p4dlg[hidden]{display:none}
-#p4dlg .pt{font-size:38px;line-height:1;width:52px;height:52px;display:grid;place-items:center;background:#ffffff14;border-radius:12px;flex:none}#p4dlg .bd{flex:1}#p4dlg b{display:block;font:900 15px sans-serif;margin-bottom:4px}#p4dlg p{margin:0;font:600 15px/1.5 sans-serif;color:#f2f2f2;min-height:44px}
-#p4dlg .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#p4dlg .ch button{font:800 13px sans-serif;color:#fff;background:#3b6fd6;border:2px solid #1c1c1c;border-radius:10px;padding:6px 10px}#p4dlg .ch button.nx{background:#4a4f5a}#p4dlg .ch button.off{opacity:.45}`;document.head.appendChild(st);
+#p4dlg .pt{font-size:38px;line-height:1;width:52px;height:52px;display:grid;place-items:center;background:#ffffff14;border-radius:12px;flex:none}#p4dlg .bd{flex:1}#p4dlg b{display:block;font:900 16px sans-serif;margin-bottom:4px}#p4dlg p{margin:0;font:600 17px/1.5 sans-serif;color:#f2f2f2;min-height:44px}
+#p4dlg .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#p4dlg .ch button{font:800 14px sans-serif;color:#fff;background:#3b6fd6;border:2px solid #1c1c1c;border-radius:10px;padding:6px 10px}#p4dlg .ch button.nx{background:#4a4f5a}#p4dlg .ch button.off{opacity:.45}`;document.head.appendChild(st);
  dlg=document.createElement('div');dlg.id='p4dlg';dlg.className='p4ui';dlg.hidden=true;document.body.appendChild(dlg)}
 function say(n,lines){dlgUI();if(dlgN&&dlgN!==n)dlgN.talking=0;dlgN=n;if(n)n.talking=1;dlgQ=lines.slice();dlgNext()}
 function dlgNext(){const L=dlgQ.shift();if(!L){dlg.hidden=true;if(dlgN)dlgN.talking=0;dlgN=null;return}
@@ -878,13 +878,13 @@ function talkGP(n){const G=['🧔','꼬질 할배'];const q=S.q;
   [...G,'잘 들어. 여기선 아무도 공짜로 안 줘. 목마르면 대합실 식수대, 졸리면 벤치… 벤치에서 자다간 털리지만.'],
   [...G,'그리고 그 꼴로는 아무것도 못 해. 분실물 센터부터 가 봐. 그 아가씨 마음씨가 좋거든. 아침 9시에 문 열어.'],
   [...G,'밖으로 나가려면 표가 있어야 해. 근데 표는 저 개찰구 밖 발매기에서 팔지. 우린 밖으로 못 나가는데 말이야. 허허, 웃기지?'],
-  [...G,'역무원한테 정산하는 방법도 있지만 3,000원이나 해. 그 돈 모으려면 한참 걸리지… 방법이 없진 않은데, 아이고 배고파서 말이 안 나오네. 빵 하나만 구해 오면 알려 주지. 흐흐.']]);return}
+  [...G,'정산하면 3,000원이나 들어. 다른 방법이 있긴 한데… 아이고, 배고파서 말이 안 나오네. 빵 하나만 구해 오면 알려 주지. 흐흐.']]);return}
  if(S.cleared){talkGP2(n);return}
  const f=foodForGP(),ch=[];
  if(has('idcard')&&!q.idGiven)ch.push(['🪪 김정기 씨 신분증 드리기',()=>giveID(n)]);
  if(f)ch.push([`${ITEMS[f].ic} ${ITEMS[f].n} 드리기`,()=>giveGP(n,f)]);
- ch.push(['빵은 어디서 구해요?',()=>say(n,[[...G,'매점에서 사면 1,200원이지만 아까운 돈이지. 돈이 없으면… 출근길 벤치에 바쁜 사람들이 빵 봉지를 두고 가기도 하고, 쓰레기통에 먹다 남은 것도 있지. 흐흐, 매점 아가씨가 진열대 정리할 땐 등을 돌리기도 하고… 아니, 못 들은 걸로 해.']])]);
- ch.push(['돈은 어떻게 벌어요?',()=>say(n,[[...G,'박 역무원한테 청소 일을 달라고 해 봐. 옷을 입었으면 매점 아가씨 박스 나르기도 있고. 둘 다 쥐꼬리만 하지만… 성실한 게 제일이야. 하루 한 번씩이니 꾸준히 해.']])]);
+ ch.push(['빵은 어디서 구해요?',()=>say(n,[[...G,'매점 빵은 1,200원. 돈 없으면… 출근길 벤치에 두고 간 빵 봉지나 쓰레기통을 뒤져 봐. 매점 아가씨가 진열대 정리할 땐… 흐흐, 못 들은 걸로 해.']])]);
+ ch.push(['돈은 어떻게 벌어요?',()=>say(n,[[...G,'박 역무원한테 청소 일을 달라고 해. 옷을 입었으면 매점 박스 나르기도 있고. 쥐꼬리만 해도 하루 한 번씩, 꾸준히 해.']])]);
  if(q.gpBread)ch.push(['회수함 얘기 다시 해 주세요',()=>say(n,[[...G,'역무원이 버려진 1회용 승차권을 모아서 역무실 「회수함」에 넣어 둬. 오늘 날짜에, 개표 구멍이 안 뚫린, 어른용, 멀쩡한 표를 골라야 해.'],[...G,'들어가는 법? 역무원 신임을 얻으면 심부름으로 들여보내 주기도 하고, 점심 12시엔 자리를 비우고, 밤엔… 소화기함 뒤 열쇠지. 흐흐.']])]);
  if(q.gpKey)ch.push(['열쇠 얘기 다시 해 주세요',()=>say(n,[[...G,'역무원 양반은 퇴근할 때 역무실 열쇠를 소화기함 뒤에 숨겨. 밤 11시 넘어서야 비지. …난 아무 말도 안 했다?']])]);
  ch.push(['안녕히 계세요',null]);
@@ -906,18 +906,18 @@ function talkGP2(n){const G=['🧔','꼬질 할배'],q=S.q,ch=[];
  const R2=['역 밖이 더 춥지? 허허, 이 늙은이는 여기가 집이야.','윤 순경, 겉으론 깐깐해도 속은 따뜻한 사람이야.','전광판에 그 박사 얼굴 또 나왔다며? 쯧쯧…','표 없이 들어오진 않았겠지? 발매기에서 사야 해, 허허.'];
  say(n,[[...G,has('memo')&&!q.gpMemo?'자네 손에 그건… 혹시 정기 거 아닌가?':R2[Math.floor(Math.random()*R2.length)],ch]])}
 function giveID(n){const G=['🧔','꼬질 할배'],q=S.q;takeItem('idcard');q.idGiven=1;q.gpKey=1;S.money+=1000;S.sk.good+=40;S.sk.talk+=30;saveS();
- say(n,[[...G,'……정기야. (신분증 사진을 한참 들여다봐요)'],[...G,'이 친구, 마지막 날 「제로 박사 연구소에 점검 다녀오겠다」 하고 나가서는 영영 안 돌아왔어. …고맙네, 젊은이. 이건 정기가 나한테 맡겨 둔 비상금이야. 자네가 쓰게.'],
+ say(n,[[...G,'……정기야. (신분증 사진을 한참 들여다봐요)'],[...G,'정기는 「제로 박사 연구소 점검 간다」 하고 나가서 영영 안 돌아왔어. …고맙네. 정기가 맡겨 둔 비상금이야. 자네가 쓰게.'],
   ['💰','1,000원을 받았어요','할배의 비상금'],
-  [...G,'약속한 비밀이네. 역무원 양반은 퇴근할 때 역무실 열쇠를 「소화기함 뒤」에 숨겨. 밤 11시가 넘어야 거기 있지. 경비 양반이 곯아떨어지는 새벽 0시~5시가 기회야.'],
+  [...G,'약속한 비밀이네. 역무실 열쇠는 밤 11시 넘으면 「소화기함 뒤」에 있어. 경비가 곯아떨어지는 새벽 0~5시가 기회야.'],
   [...G,'정기도 그 열쇠로 밤마다 역무실 회수함 표를 몰래 우리한테 나눠 주곤 했지… 들키지만 마.']]);drawHud()}
 function giveGP(n,f){const G=['🧔','꼬질 할배'];takeItem(f);const q=S.q;S.sk.good+=20;S.sk.talk+=20;
- if(f==='crumb'&&!q.gpCrumb){q.gpCrumb=1;saveS();say(n,[[...G,'이게 뭐야, 먹던 거잖아! …흠, 그래도 고맙구먼. 우물우물.'],[...G,'옛다, 반쪽짜리 정보다. 출근길 사람들이 다 안 쓴 1회용 승차권을 막 버리고 가. 그게 어디로 모이냐면… 아이고 기억이 가물가물하네. 제대로 된 빵을 가져오면 마저 알려 주지.']]);return}
+ if(f==='crumb'&&!q.gpCrumb){q.gpCrumb=1;saveS();say(n,[[...G,'이게 뭐야, 먹던 거잖아! …흠, 그래도 고맙구먼. 우물우물.'],[...G,'옛다, 반쪽짜리 정보. 사람들이 안 쓴 1회용 승차권을 막 버리고 가거든. 그게 어디로 모이냐면… 가물가물하네. 제대로 된 빵이면 마저 알려 주지.']]);return}
  q.gpBread=1;q.gpBox=1;q.note=1;const gotNote=!has('note')&&!has('idcard')&&!q.idGot&&!q.idGiven;saveS();
  say(n,[[...G,f==='lunch'?'오오, 도시락?! 이게 얼마 만이야… (허겁지겁)':'오오… 빵이다! 고맙네, 젊은이. (우걱우걱)'],
-  [...G,'약속대로 알려 주지. 출근길 사람들이 다 안 쓴 1회용 승차권을 버리고 가. 역무원이 그걸 모아서 역무실 「회수 승차권함」에 넣어 두지. 그중엔 아직 개찰구를 안 지난 표도 섞여 있어!'],
+  [...G,'약속대로 알려 주지. 사람들이 버린 1회용 승차권을 역무원이 역무실 「회수 승차권함」에 모아 둬. 그중엔 아직 안 쓴 표도 섞여 있다고!'],
   [...G,'오늘 날짜에, 개표 구멍이 안 뚫린, 어른용, 멀쩡한 표 — 이 넷을 다 갖춘 표를 골라야 해. 헷갈리면 끝장이야.'],
-  [...G,'역무실엔 어떻게 들어가냐고? 역무원 신임을 얻어. 청소를 여러 번 성실히 해 주면 심부름으로 들여보내 주기도 하지. 아니면 점심 12시엔 자리를 비워… 대신 경비 양반한테 걸리면 끝장이야.'],
-  [...G,'그리고… 부탁 하나 하세. 분실물 센터에 몇 달째 주인 없는 신분증이 있는데, 주인이 김정기 — 이 역 역무원이었던 내 옛 동료야. 어느 날 갑자기 사라졌지.'],[...G,(gotNote?'이 쪽지를 보여 주면 내줄 거야. 찾아다 주면… 나만 아는 비밀 하나 알려 주지.':'신분증 얘기는 이미 들었구먼. 찾으면 꼭 가져와.')],
+  [...G,'역무실? 청소를 성실히 해서 역무원 신임을 얻으면 심부름으로 들여보내 줘. 점심 12시엔 자리를 비우기도 하고… 경비한테 걸리면 끝장이야.'],
+  [...G,'부탁 하나 하세. 분실물 센터에 몇 달째 주인 없는 신분증이 있어. 김정기… 이 역 역무원이던 내 옛 동료야. 어느 날 갑자기 사라졌지.'],[...G,(gotNote?'이 쪽지를 보여 주면 내줄 거야. 찾아다 주면… 나만 아는 비밀 하나 알려 주지.':'신분증 얘기는 이미 들었구먼. 찾으면 꼭 가져와.')],
   [...G,'아, 그리고 이제 박스촌에서 자도 돼. 내 옆이면 아무도 못 털어 가.']]);
  if(gotNote)setTimeout(()=>addItem('note',1),400)}
 
@@ -1782,6 +1782,7 @@ function pzTick(dt){if(S.zone!=='plaza'||!PZ)return;const h=hourNow();
  if(rainP&&rainP.visible){const a=rainP.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-dt*14;if(y<0)y=14;a.setY(i,y)}a.needsUpdate=true;rainP.position.set(pl.x,0,pl.z);if(!underRoof()&&!pl.umbOn)S.sl=Math.max(0,S.sl-dt*.04)}
  // 보행자
  const want=h>=7&&h<22?9:2;if(PW.length<want&&Math.random()<dt*.8)addWalker();
+ if(!DRV&&!fading)for(const w of PW){const dx=pl.x-w.x,dz=pl.z-w.z,d=Math.hypot(dx,dz);if(d<.72&&d>.001&&Math.abs(pl.y-(w.y||0))<1.2){const k=(.72-d);if(!boxHit(pl.x+dx/d*k,pl.z+dz/d*k,pl.y,pl.y+1.6,.3)){pl.x+=dx/d*k;pl.z+=dz/d*k}w.bump=(w.bump||0)+dt}}
  for(const w of PW.slice()){if(w.thug&&thugTick(w,dt))continue;const t=w.path[w.i],dx=t[0]-w.x,dz=t[1]-w.z,d=Math.hypot(dx,dz);if(d<.4){w.i++;if(w.i>=w.path.length){PZ.remove(w.g);PW.splice(PW.indexOf(w),1);continue}}else{w.x+=dx/d*w.sp*dt;w.z+=dz/d*w.sp*dt;w.ry=Math.atan2(dx,dz)}
   w.ph+=dt*8;const u=w.g.userData;if(u.legL){const s=Math.sin(w.ph)*.6;u.legL.rotation.x=s;u.legR.rotation.x=-s;u.armL.rotation.x=-s*.7;u.armR.rotation.x=s*.7}w.g.position.set(w.x,(w.x-OX<-19&&w.z>44&&w.z<48)?-Math.min(3,(OX-19-w.x)*.5):(w.z>42&&w.z<50?.12:0),w.z);w.g.rotation.y=w.ry}
  truckTick(dt);agentsTick(dt);bsTick(dt);lawTick(dt);swatTick(dt);snapMorning();if(NP.po&&NP.po.koT&&S.t>NP.po.koT){NP.po.koT=0}
@@ -1884,7 +1885,7 @@ function whistleOn(){const s=S.pz&&S.pz.bs;return!!s&&(s.ch==='free'||s.boss==='
 function bullyKO(n){const G=['😣',n.name.replace(/^\S+\s/,'')],b=bst(),s=BS(),ch=[];b.ask=b.ask||{};
  if(S.pz.kim0&&!S.pz.bagBack&&!has('bag'))ch.push(['🛌 김씨 침낭 내놔',()=>{addItem('bag',1,true);say(n,[[...G,'여, 여기요… 김씨 아저씨 거 맞아요. 그냥 주워 둔 거라니까…']])}]);
  if((S.pz.robbed||0)>0)ch.push([`💰 뜯어 간 돈 돌려줘 (${S.pz.robbed.toLocaleString()}원)`,()=>{const v=S.pz.robbed;S.pz.robbed=0;S.money+=v;drawBar();floatTxt(pl.x,1.9,pl.z,'+'+v.toLocaleString()+'원','#ffd23a');say(n,[[...G,`으윽… 여기 ${v.toLocaleString()}원. 반은 벌써 썼는데… 내 돈으로 채웠어, 됐지?`]]);saveS()}]);
- if(!b.ask.info)ch.push(['🔍 요즘 이 동네 수상한 거 없어?',()=>{b.ask.info=1;say(n,[[...G,'수, 수상한 거? …밤마다 하얀 마스크에 검은 코트 입은 놈들이 돌아다녀. 눈에서 파란 불빛 나는 놈들. 우리도 피해 다녀.'],[...G,S.pz.zStolen?'네 메모? 그놈들이 뭘 빼앗으면 공사장 컨테이너에 처박아 둬. 근처에 아무도 없을 때 노려.':'그놈들 공사장 컨테이너를 들락거려. 새벽 3시쯤엔 냉동 트럭이 와서 뭘 싣고 가고.'],[...G,'그리고… 그놈들한테 붙잡히면 미친 듯이 버둥거려. 우리 막내가 그렇게 빠져나왔어. 손 뻗을 때 쳐내도 되고. 아, 파출소 안까진 안 쫓아오더라.']]);saveS()}]);
+ if(!b.ask.info)ch.push(['🔍 요즘 이 동네 수상한 거 없어?',()=>{b.ask.info=1;say(n,[[...G,'수, 수상한 거? 밤마다 하얀 마스크에 검은 코트… 눈에서 파란 불빛 나는 놈들이 돌아다녀. 우리도 피해 다녀.'],[...G,S.pz.zStolen?'네 메모? 그놈들이 뭘 빼앗으면 공사장 컨테이너에 처박아 둬. 근처에 아무도 없을 때 노려.':'그놈들 공사장 컨테이너를 들락거려. 새벽 3시쯤엔 냉동 트럭이 와서 뭘 싣고 가고.'],[...G,'붙잡히면 미친 듯이 버둥거려. 손 뻗을 때 쳐내도 되고. 아, 파출소 안까진 안 쫓아오더라.']]);saveS()}]);
  if(!s.ch){ch.push(['🚓 경찰에 넘긴다',()=>bullyPolice(n)]);ch.push(['🤝 이번만 봐준다',()=>bullyFree(n)])}
  ch.push(['…꺼져',null]);
  say(n,[[...G,s.ch==='free'?'혀, 형님… 또 붙어야 돼요? 우리 휘파람 불어 주기로 했잖아요…':s.boss==='win'?'혀, 형님! 왜 때려요… 우리 식구잖아요…':'끄응… 알았어, 알았다고… 형씨 세네. 원하는 게 뭐야?',ch]])}
@@ -1979,9 +1980,9 @@ function pickCan(m){pickupAnim(m.position.x,m.position.z,()=>{const c=m.userData
 function talkYun(n){const G=['👮','윤 순경'],ch=[];if(wanted()>=1){say(n,[[...G,'…잠깐. 당신 수배 중이죠? 자수하는 거예요?',[['🙇 자수할게요',()=>{addWanted(0,'');jail(false)}],['🏃 아뇨! (도망)',()=>{poChase={t:18};sfx('whistle')}]]]]);return}
  if(!(S.base&&S.base.id)){ch.push(['🪪 임시 거주 확인증 받고 싶어요',()=>{if(!(S.base&&S.base.shelter)){say(n,[[...G,'주소지가 있어야 발급해 줄 수 있어요. 잘 곳은 있어요? 공원 텐트촌 김씨 아저씨가 보증해 주면 가능하긴 한데…']]);return}
   addItem('resid',1,true);setBase('id','임시 거주 확인증을 받았어요 — 불심검문 걱정 끝!');say(n,[[...G,'김씨 아저씨가 보증을 섰다고요? 그 양반이 웬일로… 좋아요, 여기 임시 거주 확인증. 이걸로 검문에서 곤란할 일은 없을 거예요.']])}])}
- if(S.q.idGiven&&!S.clue[8])ch.push(['📓 김정기 씨 유실물 있나요?',()=>{say(n,[[...G,'김정기…? 아, 그 실종된 역무원. 유실물 상자에 수첩이 하나 있긴 한데… 가족도 안 찾아가서요. 아는 분이에요?'],[...ME,'꼬질 할배의 옛 동료예요. 신분증도 제가 전해 드렸어요.'],[...G,'…그럼 할배한테 전해 줘요. 원래는 안 되지만.']]);setTimeout(()=>{addItem('memo',1,true);gotClue(8,'📓 김정기의 수첩: 「제어기는 셋으로 나뉘어 있다. 첫 번째는 중앙역 아래, 통제된 길 끝에…」')},500)}]);
+ if(S.q.idGiven&&!S.clue[8]&&!S.q.gpMemo&&!S.q.memoGot&&!has('memo'))ch.push(['📓 김정기 씨 유실물 있나요?',()=>{say(n,[[...G,'김정기…? 아, 그 실종된 역무원. 유실물 상자에 수첩이 하나 있긴 한데… 가족도 안 찾아가서요. 아는 분이에요?'],[...ME,'꼬질 할배의 옛 동료예요. 신분증도 제가 전해 드렸어요.'],[...G,'…그럼 할배한테 전해 줘요. 원래는 안 되지만.']]);S.q.memoGot=1;setTimeout(()=>{addItem('memo',1,true);gotClue(8,'📓 김정기의 수첩: 「제어기는 셋으로 나뉘어 있다. 첫 번째는 중앙역 아래, 통제된 길 끝에…」')},500)}]);
  if(S.q.jMap&&!S.q.pass2&&S.base&&S.base.id)ch.push(['🪖 지하차도 공사 일 좀 할 수 없을까요?',()=>{if((S.sk.good||0)>=60){S.q.pass2=1;addItem('pass2',1,true);saveS();say(n,[[...G,'지하차도 보수 공사 인부가 모자라긴 하던데… 성실하다는 소문은 들었어요. 여기 출입증. 사고 치면 나도 같이 혼나요!']])}else say(n,[[...G,'공사장은 아무나 못 들어가요. 동네에서 좀 더 믿을 만한 사람이 되면 생각해 볼게요. (선행 부족)']])}]);
- ch.push(['안녕히 계세요',null]);say(n,[[...G,S.base&&S.base.id?'요즘 별일 없죠? 밤에 공원 조심하고요.':'못 보던 분이네요. 이 동네 사세요?',ch]])}
+ ch.push(['안녕히 계세요',null]);say(n,[[...G,S.q.gpMemo&&!S.q.yunMemo?(S.q.yunMemo=1,'수첩은 할배께 잘 전해 드렸죠? 정기 씨 사건… 저도 마음에 걸렸거든요. 고마워요.'):S.base&&S.base.id?'요즘 별일 없죠? 밤에 공원 조심하고요.':'못 보던 분이네요. 이 동네 사세요?',ch]])}
 function talkPO(){const po=NP.po;say(po,[['🚓','순찰 경찰',S.base&&S.base.id?'수고하세요~':'…신분증 좀 볼 수 있을까요?']])}
 function checkID(){const po=NP.po;if(has('resid'))return;say(po,[['🚓','순찰 경찰','잠깐만요! 불심검문입니다. 신분증 좀 보여 주시죠. …런닝 바람에 신분증도 없어요?',[['🏃 도망치기',()=>{poChase={t:12};busted(null,'🚨 거기 서!','경찰이 쫓아와요!');sfx('whistle')}],['순순히 따라가기',()=>detain('파출소로 연행됐어요')]]]])}
 function detain(why){if(fading)return;fading=1;if(DRV){DRV=null}eyeFx('close',()=>{fading=0;fadeDo('🚓 '+why+'…','',()=>{passTime(3*60);const lost=[];for(const k in S.stl){if(k!=='wallet')continue;const c=Math.min(S.stl[k],cnt(k));if(c>0){takeItem(k,c);lost.push(ITEMS[k].ic+ITEMS[k].n)}}S.stl={};pl.x=X(-35.2);pl.z=18;pl.y=0;pl.ry=-Math.PI/2;B.P&&(B.P.yaw=-Math.PI/2);saveS();
@@ -1990,7 +1991,7 @@ function detain(why){if(fading)return;fading=1;if(DRV){DRV=null}eyeFx('close',()
 /* --- 제이 --- */
 function talkJay(n){const G=['🧢','제이'],h=hourNow(),q=S.pz;
  if(!q.jay0){q.jay0=1;addItem('meter',1,true);saveS();say(n,[[...G,'…형(누나?)도 봤어요? 저 전광판. 다들 장난이라는데, 해킹 신호가 진짜예요. 매일 자정에 3초씩 「Z」랑 숫자가 떠요.'],[...G,'난 제이. 해커 지망생. 닥터 제로가 「제어기」를 도시 어딘가로 옮기고 있다는 소문을 쫓는 중이에요.'],[...G,'이거 빌려줄게요 — 방사능 측정기. 광장에서 수상한 거 보이면 단서 모아 와요. 5개 넘으면 내가 지도 맞춰 볼게요!']]);return}
- const N=clueN();if(N>=5&&!S.q.jMap){S.q.jMap=1;saveS();say(n,[[...G,`단서 ${N}개! …잠깐만요. (타닥타닥) 냉각 케이블, 출입 토큰, 새벽 트럭, 할머니 말…`],[...G,'다 한 곳을 가리켜요. 통제된 지하차도 너머! 거기에 「제어기 부품」 하나가 있어요. 1/3!'],[...G,'근데 들어가려면… 윤 순경 출입증을 받든지, 배전함 차단기를 풀든지(자정 방송 숫자가 비번 같아요), 새벽 3시 트럭에 몰래 타든지. 그리고 형도 이 도시에서 버틸 준비는 해 둬야죠 — 생존 기반 4개!']]);return}
+ const N=clueN();if(N>=5&&!S.q.jMap){S.q.jMap=1;saveS();say(n,[[...G,`단서 ${N}개! …잠깐만요. (타닥타닥) 냉각 케이블, 출입 토큰, 새벽 트럭, 할머니 말…`],[...G,'다 한 곳을 가리켜요. 통제된 지하차도 너머! 거기에 「제어기 부품」 하나가 있어요. 1/3!'],[...G,'들어갈 길은 셋! 윤 순경 출입증, 배전함 차단기(비번은 자정 방송 숫자), 새벽 3시 트럭 몰래 타기. 그 전에 생존 기반 4개는 꼭 갖춰요, 형!']]);return}
  const hint=[!S.clue[1]&&'📺 자정(00:00~00:12)에 전광판 앞에 있어 봐요',!S.clue[2]&&'♻️ 고물상 박사장이 이상한 고철을 샀대요 — 물건 좀 팔아 줘요',!S.clue[3]&&'⛲ 분수대 바닥을 며칠 뒤져 봐요',!S.clue[4]&&'📰 편의점 신문 구석 기사!',!S.clue[5]&&'👵 비둘기 할머니한테 먹을 걸 드려 봐요',!S.clue[6]&&'🏗️ 공사장 파란 방수포에 측정기를 대 봐요',!S.clue[7]&&'🚚 새벽 3시쯤 지하차도 쪽을 지켜봐요',!S.clue[8]&&'👮 파출소 유실물 상자… 실종자 물건이 있을지도'].filter(Boolean);
  say(n,[[...G,S.q.jMap?'지하차도 너머예요! 준비되면 바리케이드로 가요.':`단서 ${N}/8. 힌트 하나 줄게요 → ${hint[dayIdx()%Math.max(1,hint.length)]||'다 모았네요!'}`]])}
 
@@ -2192,7 +2193,7 @@ function struggle(){const h=pl.held;if(!h)return;h.g+=armedNow()?17:13;S.mp=Math
 function grabTick(dt){const h=pl.held;if(!h)return;const a=h.a,jp=!!(B.keys.Space||B.jump);if(jp&&!grabTick.j)struggle();grabTick.j=jp;if(!pl.held)return;h.t-=dt;h.g=Math.max(0,h.g-15*dt);pl.stun=Math.max(pl.stun||0,.12);pl.moving=0;pl.ry=Math.atan2(a.x-pl.x,a.z-pl.z);
  if(a.st==='ko'||a.st==='off'||S.zone!=='plaza'){pl.held=null;grabUI();return}grabUI();if(h.t<=0){pl.held=null;grabUI();agentGrab(a)}}
 function grabFree(){const h=pl.held;if(!h)return;const a=h.a;pl.held=null;grabUI();pl.stun=0;const dx=a.x-pl.x,dz=a.z-pl.z,d=Math.hypot(dx,dz)||1;a.x+=dx/d*1.7;a.z+=dz/d*1.7;a.flinch=1.7;a.rc=3;S.mp=Math.max(0,S.mp-6);drawOrbs();SHK=.18;sfx('thud');floatTxt(pl.x,1.95,pl.z,'💪 뿌리침!','#ffd23a',1);B.tip('💪 뿌리쳤다! 지금 반격하거나 — 편의점·가게·파출소로 도망쳐요',2400)}
-function agentGrab(a){const ks=Object.keys(S.clue||{}).map(Number).filter(k=>k!==1&&k!==7).sort((x,y)=>y-x);pl.stun=1.2;SHK=.25;sfx('busted');
+function agentGrab(a){const ks=Object.keys(S.clue||{}).map(Number).filter(k=>k!==1&&k!==7&&k!==8).sort((x,y)=>y-x);pl.stun=1.2;SHK=.25;sfx('busted');
  if(!ks.length){B.tip('🕶️ 요원에게 붙잡혔지만… 빼앗을 단서가 없자 밀쳐 내고 사라졌어요',2600)}else{const k=ks[0];delete S.clue[k];S.pz.zStolen=k;a.stolen=k;busted(null,'🕶️ 단서를 빼앗겼다!',`Z 요원이 「${CLUES[k]}」 메모를 낚아챘어요!`);setTimeout(()=>B.tip('🏃 요원이 공사장 쪽으로 달아나요 — 따라잡아 쓰러뜨리면 되찾아요! 놓치면 컨테이너를 노려요',3400),1700)}
  a.st='leave';for(const o of AGS)if(o!==a&&o.st==='chase')o.st='search';saveS()}
 function agentHit(a,dmg,fin){if(a.reach>0){a.reach=0;a.rc=1.5;a.w.visible=false;floatTxt(a.x,1.9,a.z,'끊었다!','#ffd23a')}if(pl.held&&pl.held.a===a){grabFree();return}a.hp-=dmg;a.flinch=fin?1:.35;if(a.st!=='chase'){a.st='chase';a.w.visible=false}
@@ -2203,7 +2204,7 @@ function agentBox(){const k=S.pz.zStolen;if(!k){B.tip('🕶️ 냉기가 새어 
  pickupAnim(X(40),-40.6,()=>{S.clue[k]=1;S.pz.zStolen=0;sfx('item');getPop('📄','빼앗긴 단서 회수!',CLUES[k]);saveS()})}
 /* --- 😠 길거리 깡패 (부딪히면 시비) --- */
 function thugTick(w,dt){const dx=pl.x-w.x,dz=pl.z-w.z,d=Math.hypot(dx,dz);if(wanted()>=3&&!w.beef){if(d<1.2&&!w.nod){w.nod=1;B.tip('😎 깡패: “어, 형님! 수고하십니다!”',1600)}return false}
- if(!w.beef&&!w.done&&d<1.05&&pl.moving&&!DRV){w.beef=1;w.bt=0;B.tone('square',260,200,.15,.05);B.tip(['😠 깡패: “어이! 어깨 쳤냐? 사과 안 해?”','😠 깡패: “뭘 꼴아봐? 눈 깔아라?”','😠 깡패: “야, 길 똑바로 보고 다녀라?”'][Math.random()*3|0]+' — 그냥 가거나, 붙어 보거나',2800);w.bub=iconTag('💢');w.bub.position.y=2.6;w.g.add(w.bub)}
+ if(!w.beef&&!w.done&&d<1.1&&!DRV&&!pl.pose&&!(pl.kneel>0)&&Math.abs(pl.y)<1.5){w.beef=1;w.bt=0;B.tone('square',260,200,.15,.05);B.tip(['😠 깡패: “어이! 어깨 쳤냐? 사과 안 해?”','😠 깡패: “뭘 꼴아봐? 눈 깔아라?”','😠 깡패: “야, 길 똑바로 보고 다녀라?”'][Math.random()*3|0]+' — 그냥 가거나, 붙어 보거나',2800);w.bub=iconTag('💢');w.bub.position.y=2.6;w.g.add(w.bub)}
  if(!w.beef)return false;w.ry=Math.atan2(dx,dz);w.g.rotation.y=w.ry;w.bt+=dt;const u=w.g.userData;if(u.legL){u.legL.rotation.x=u.legR.rotation.x=0;u.armL.rotation.x=u.armR.rotation.x=-.3}
  if(d>7){w.beef=0;w.done=1;if(w.bub)w.bub.visible=false;B.tip('😤 깡패: “쫄았냐? 크크… 꺼져라.”',1800);return false}
  if(d<3.2&&w.bt>3.5){thugFight(w,5);B.tip('😠 깡패: “안 가? 좋아, 한번 맞아 봐라!” — 싸움이 붙었어요!',2400);return true}
@@ -2267,7 +2268,7 @@ P4.prevRender=function(dt,x,y,w,h){try{if(!S)S=loadS();const R=B.renderer;
  PV.t+=dt;PV.av.rotation.y=Math.sin(PV.t*.6)*.6;setPose(PV.av.userData,walkPose(0,false,false,PV.t),1);
  PV.cm.aspect=w/h;PV.cm.updateProjectionMatrix();R.setScissorTest(true);R.setScissor(x,innerHeight-y-h,w,h);R.setViewport(x,innerHeight-y-h,w,h);R.clearDepth();R.render(PV.sc,PV.cm);R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight)}catch(e){console.error(e)}};
 P4.dbg=()=>pl;P4.S=()=>S;P4.NP=NP;P4.EXT=EXT;P4.dbg2=()=>({SW:SW.map(s=>[s.x|0,s.z|0,s.hp]),fading,TRK,AGS:AGS.map(a=>[a.st,a.x|0,a.z|0,a.hp]),DF:DF&&{hp:DF.hp,nm:DF.nm},CMB:CMB.n,guard:pl.guard,PW:PW.length,thug:PW.some(w=>w.thug)});P4.T2={spawnSwat,policeDuel,addWanted,gameOver,spawnAgents,thugFight,addWalker,startTruck:()=>{S.pz.trkDay=-9;S.t=Math.floor(S.t/1440)*1440+181}};P4.TW=TW;P4.drv=()=>DRV&&{sp:DRV.sp,x:DRV.x};P4.T={enterPlaza:(s)=>enterPlaza(s),addItem:(k,n,q)=>addItem(k,n,q),setZL:()=>setZL(),equipHand:(s,k)=>equipHand(s,k),openBag:()=>openBag(),pzSky:()=>pzSky(),gotClue:(i,m)=>gotClue(i,m),setBase:(k,m)=>setBase(k,m),zone1End:b=>zone1End(b),fridgeUse:()=>fridgeUse(),litterDrop:()=>litterDrop(),releaseJail:()=>releaseJail(),bell:()=>bell(),spawnTrash:()=>spawnTrash(),giveID:n=>giveID(n),talkLF:n=>talkLF(n),stealShop:()=>stealShop(),vaultTry:()=>vaultTry(),pickFail:()=>pickFail(),setPick:(e)=>{pick={e,t:0,gw:.2,c:.5,sp:1}},tapDrink,setTDoor,trashCanF:trashCan,ticketPuzzle,settle,lostGame,askBoxST,takeMop,lostWin,giveGP,startClean,finishClean,startBox,boxPick,deliverBox,gate,stageClear,vaultTry,caught,addItem,has,talkLF,talkGP,talkMN,talkST,startChase,pickStart,pickRelease,trashCan,doorUse,drawer,say,dlgNext,get near(){return near},get dlg(){return dlg},get trash(){return trashMesh}};
-P4.T3={AGS,agentHit,pl,bossStart,bullyKO,bullyPolice,bullyFree,grabStart,struggle,bsTick,GR,get DF(){return DF},get held(){return pl.held},poDoor:()=>poDoor,bossWin};
+P4.T3={PW,AGS,agentHit,pl,bossStart,bullyKO,bullyPolice,bullyFree,grabStart,struggle,bsTick,GR,get DF(){return DF},get held(){return pl.held},poDoor:()=>poDoor,bossWin};
 P4.busy=()=>!!document.querySelector('.p4mini')||bagOpen||(askEl&&!askEl.hidden)||(dlg&&!dlg.hidden)||($('p4mg')&&!$('p4mg').hidden)||fading;
 
 /* ================= 진입 · 프레임 ================= */
