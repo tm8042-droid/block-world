@@ -1733,7 +1733,7 @@ function buildPlaza(){if(pzBuilt)return;pzBuilt=true;S.pz=S.pz||{};PZ=new THREE.
   { const g=new THREE.Group(),c=partMesh([[.28,.22,.48,0xe8a040,0,.24,0],[.24,.22,.22,0xe8a040,0,.42,.3],[.07,.09,.05,0xe8a040,-.07,.56,.32],[.07,.09,.05,0xe8a040,.07,.56,.32],[.05,.05,.02,0x222222,-.06,.45,.42],[.05,.05,.02,0x222222,.06,.45,.42],[.06,.06,.36,0xe8a040,0,.4,-.36]]);g.add(c);const tg=nameTag('🐈 콘크리','#ffd9a0');tg.scale.multiplyScalar(.55);tg.position.y=.95;g.add(tg);g.position.set(X(21.2),2.76,-44.8);g.traverse(o=>o.userData.dyn=1);g.visible=false;PZ.add(g);PZ.userData.cat=g}
   PI_(30.5,-42.4,1.5,'🧱 시멘트 포대',()=>cjPick(),{pickup:1,dynLabel:()=>{const J=S.pz.cj;return J&&J.day===dayIdx()&&!J.carry&&J.left>0?`🧱 시멘트 포대 메기 (${J.left}포 남음)`:null},cond:()=>{const J=S.pz.cj;return!!(J&&J.day===dayIdx()&&!J.carry&&J.left>0)}});
   PI_(24,-47.4,1.9,'📦 하역장에 내려놓기',()=>cjDrop(),{cond:()=>!!(S.pz.cj&&S.pz.cj.carry)});
-  PI_(30.2,-55.6,1.8,'⛏️ 수상한 흙더미 파기',()=>digSpot(),{cond:()=>!!(PZ.userData.digM&&PZ.userData.digM.visible)});
+  PI_(30.2,-55.6,1.8,'⛏️ 수상한 흙더미 파기',()=>digSpot(),{pickup:1,cond:()=>!!(PZ.userData.digM&&PZ.userData.digM.visible)});
   PI_(21.2,-43.4,1.4,'🐈 콘크리 쓰다듬기',()=>{if(S.pz.catDay===dayIdx()){B.tip('🐈 골골골… 콘크리가 눈을 감아요',1400);return}S.pz.catDay=dayIdx();S.mp=Math.min(100,(S.mp||100)+25);drawOrbs();B.tone('sine',700,1100,.15,.04);B.tip('🐈 야옹~ 콘크리가 발에 몸을 비벼요 (기력 +25)',2000);saveS()},{cond:()=>!!(PZ.userData.cat&&PZ.userData.cat.visible)}) }
  // 🧺 피크닉 가족 · 🐕 강아지 산책 · 🚰 식수대
  { const m=partMesh([[2.6,.03,2,0xd84a4a,0,.1,0],[.66,.031,2,0xf4f4f4,-.66,.101,0],[.66,.031,2,0xf4f4f4,.66,.101,0],[2.6,.031,.5,0xf4f4f4,0,.102,0],[.5,.35,.36,0xb07a3a,.2,.27,-.2],[.56,.06,.42,0x8a5a2a,.2,.47,-.2],[.32,.05,.32,0xffffff,-.4,.13,.3],[.14,.18,.14,0xffb030,-.4,.22,.3],[.3,.05,.3,0xffffff,.5,.13,.45],[.1,.1,.1,0xd02020,.5,.2,.45],[.12,.28,.12,0x2fa84f,-.75,.26,-.35]]);m.position.set(X(-11.6),0,4.6);m.userData.dyn=1;PZ.add(m);PZ.userData.picnic=m}
@@ -2039,7 +2039,7 @@ function talkDS(n){const G=['👷','막내 동수'],q=S.pz;
  if(q.dsTold&&!q.digDone){say(n,[[...G,'밤에… 우리 다 퇴근하면 골조 1층 안쪽 흙더미요. 똑똑 소리 나는 데! 진짜 무서워요…']]);return}
  if(q.digDone){say(n,[[...G,'콘크리 녀석, 사무소 지붕이 지 집인 줄 알아요. 반장님도 몰래 소시지 줘요. 흐흐.'],[...G,'…공구함 주인 아저씨, 꼭 찾았으면 좋겠어요.']]);return}
  say(n,[[...G,['형도 일하러 왔어요? 반장님 무서워 보여도 착해요.','저 원래 가수 지망생이었어요. 지금은… 시멘트 가수.','점심시간에 짜장면 오면 제가 먼저 줄 서요!'][dayIdx()%3]]])}
-function digSpot(){const q=S.pz;if(csWork()){B.tip('👷 인부들이 보고 있어요 — 밤에 다시 와요',1600);return}q.dig=(q.dig||0)+1;pickupAnim(X(30.2),-56.4,()=>{sfx('crunch');SHK=.05;
+function digSpot(){const q=S.pz;if(csWork()){B.tip('👷 인부들이 보고 있어요 — 밤에 다시 와요',1600);return}if(pl.act&&pl.act.k==='reach')pl.act=null;if(pl.act)return;pickupAnim(X(30.2),-56.4,()=>{q.dig=(q.dig||0)+1;sfx('crunch');SHK=.05;
  if(q.dig===1)B.tip('⛏️ 흙을 파헤쳐요… 똑, 똑. 뭔가 안에서 소리가 나요! (1/3)',2200);
  else if(q.dig===2){B.tone('sine',900,1300,.12,.05);B.tip('⛏️ 더 파요… 똑똑똑! 소리가 점점 커져요… (2/3)',2200)}
  else{q.digDone=1;PZ.userData.digM.visible=false;PZ.userData.cat.visible=true;B.tone('sine',1100,1600,.15,.06);B.tone('sine',1400,900,.2,.05,.2);addItem('jphoto',1,true);S.money+=3000;drawBar();saveS();
