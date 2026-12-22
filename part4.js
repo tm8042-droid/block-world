@@ -41,6 +41,10 @@ const ITEMS={
  pipe:{n:'쇠파이프',ic:'🔧',tab:'tool',hand:1,cls:'main',wp:{dmg:2,r:2.1,mp:16,dur:.55},d:'주무기 · 오른손(R) — 묵직하게 내려치기 (공격 2 · 기력 16)'},
  lumber:{n:'공사장 각목',ic:'🪓',tab:'tool',hand:1,cls:'2h',wp:{dmg:4,r:2.6,mp:30,dur:1.05},d:'양손무기 · 오른손(R) — 두 손으로 크게 내려쳐요 (공격 4 · 느림 · 기력 30) · 들면 왼손은 못 써요'},
  chain:{n:'쇠사슬',ic:'⛓️',tab:'tool',hand:1,cls:'main',wp:{dmg:3,r:2.7,mp:20,dur:.6},d:'주무기 · 오른손(R) — 쇠사슬 대장의 무기. 넓게 휘감아 쳐요 (공격 3 · 사거리 김 · 기력 20)'},
+ bat:{n:'알루미늄 배트',ic:'🏏',tab:'tool',hand:1,cls:'main',ill:1,wp:{dmg:3,r:2.3,mp:18,dur:.6},d:'🕶️ 불법 유통 · 주무기 — 묵직한 풀스윙 (공격 3 · 기력 18) · 경찰 앞에서 들면 수배!'},
+ baton:{n:'삼단봉',ic:'🦯',tab:'tool',hand:1,cls:'main',ill:1,wp:{dmg:2,r:2,mp:9,dur:.38},d:'🕶️ 불법 유통 · 주무기 — 빠른 연타 (공격 2 · 빠름 · 기력 9)'},
+ knuckle:{n:'너클',ic:'🥊',tab:'tool',hand:1,cls:'main',ill:1,wp:{dmg:2,r:1.6,mp:7,dur:.36},d:'🕶️ 불법 유통 · 주먹 강화 — 아주 빠른 주먹 (공격 2 · 기력 7)'},
+ taser:{n:'전기충격기',ic:'⚡',tab:'tool',hand:1,cls:'main',ill:1,wp:{dmg:1,r:1.5,mp:14,dur:.45,stun:1.6},d:'🕶️ 불법 유통 · 맞은 상대가 1.6초 감전돼 꼼짝 못 해요 (공격 1 · 기력 14)'},
  lid:{n:'쓰레기통 뚜껑',ic:'🛡️',tab:'tool',hand:1,cls:'shield',d:'방패 · 왼손(L) — 누르면 1.2초 동안 막기 (기력 6) · 막으면 피해 75% 감소'},
  umb:{n:'우산',ic:'☂️',tab:'tool',hand:1,d:'손에 들고 L/R — 펴고 접기 · 펴면 비를 맞아도 덜 지쳐요'},
  sjcard:{n:'서지안 기자의 명함',ic:'📇',tab:'clue',d:'누리미디어 사회부 · 지하차도 심층 취재 중 · 「뭐든 찾으면 연락해요」'},
@@ -820,6 +824,7 @@ function pzNpc(n,dt,h){n.sleep=false;n.poseP=null;const id=n.id;
  else if(id==='pc1'||id==='pc2'){n.here=picOn();n.poseP=Object.assign({},FLOORSIT,{hx:Math.sin(n.ph*(id==='pc2'?1.3:.6))*.08,sR:-.5+Math.sin(n.ph*(id==='pc2'?3:1.5))*.25});n.y=.1}
  else if(id==='dw'){n.here=((h>=6&&h<9)||(h>=17&&h<21))&&!isRain();if(n.here&&!n.talking){const[tx,tz]=n.route[n.ri],dx=tx-n.x,dz=tz-n.z,d=Math.hypot(dx,dz);if(d<.4)n.ri=(n.ri+1)%n.route.length;else{n.x+=dx/d*1.3*dt;n.z+=dz/d*1.3*dt;n.ry=lerpAng(n.ry,Math.atan2(dx,dz),Math.min(1,dt*5));n.walk=1}}}
  else if(id==='rc'||id==='of'||id==='of2')n.here=h>=7&&h<22;
+ else if(id[0]==='h'&&id[1]==='r'&&id.length===3)hrNpc(n,dt,h);
  else if(id==='sj')n.here=h>=9&&h<22;
  else if(id[0]==='o'&&id[1]==='w')n.here=h>=8&&h<20&&!(dayIdx()%7===6&&+id[2]>4);
  else if(id==='jy')n.here=h>=10||h<2;
@@ -1314,6 +1319,17 @@ const SPARK=cvTex(32,32,(c)=>{c.fillStyle='#fff';c.fillRect(15,2,2,28);c.fillRec
 let glows=[];
 function glowAt(x,y,z,sz){const g=new THREE.Group();const a=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOWTEX,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.2}));a.scale.set(sz,sz,1);g.add(a);
  const b=new THREE.Sprite(new THREE.SpriteMaterial({map:SPARK,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));b.scale.set(.18,.18,1);g.add(b);g.position.set(x,y,z);root.add(g);return{g,a,b,ph:Math.random()*6}}
+// ✨ v374: 상호작용 하이라이트 — 가까운 대상에 얇은 밝은 테두리 + 은은한 빛
+let HL=null;const _hb=new THREE.Box3(),_hs=new THREE.Vector3(),_hc=new THREE.Vector3();
+function hlTick(dt){if(!HL){HL=new THREE.Group();const g=new THREE.BoxGeometry(1,1,1);HL.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0xfff4b8,transparent:true,opacity:.9,depthTest:false})));
+  HL.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xfff0a0,transparent:true,opacity:.12,depthWrite:false,blending:THREE.AdditiveBlending})));
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.42,.47,40),new THREE.MeshBasicMaterial({color:0xfff4b8,transparent:true,opacity:.85,depthWrite:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;HL.userData.ring=ring;
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(.42,40),new THREE.MeshBasicMaterial({color:0xfff0a0,transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending}));disc.rotation.x=-Math.PI/2;HL.userData.disc=disc;
+  scene.add(HL);scene.add(ring);scene.add(disc);HL.renderOrder=15;ring.renderOrder=15}
+ const t=performance.now()/1000,pul=.75+.25*Math.sin(t*4),R_=HL.userData.ring,D_=HL.userData.disc;
+ const show=near&&!near.npc&&!near.pick&&!near.nohl&&!DRV&&!pl.pose;HL.visible=false;R_.visible=false;D_.visible=false;if(!show)return;
+ if(near.mesh&&near.mesh.parent){_hb.setFromObject(near.mesh);if(!_hb.isEmpty()){_hb.getSize(_hs);_hb.getCenter(_hc);HL.position.copy(_hc);HL.scale.set(Math.max(.2,_hs.x+.06),Math.max(.12,_hs.y+.06),Math.max(.2,_hs.z+.06));HL.rotation.set(0,0,0);HL.visible=true;HL.children[0].material.opacity=.55+.35*pul;HL.children[1].material.opacity=.07+.07*pul;return}}
+ const y=(near.y||0)+.03;R_.position.set(near.x,y,near.z);D_.position.set(near.x,y-.005,near.z);const s=.95+.08*pul;R_.scale.setScalar(s);D_.scale.setScalar(s);R_.material.opacity=.5+.4*pul;D_.material.opacity=.08+.08*pul;R_.visible=true;D_.visible=true}
 function glowSync(){const want=[];
  if(S.job&&S.job.k==='clean')for(const m of trashMesh)want.push([m.position.x,m.position.y+.2,m.position.z,.75,m]);
  for(const m of dropped)want.push([m.position.x,m.position.y+.1,m.position.z,1.1,m]);
@@ -1397,7 +1413,7 @@ function hitWp(W,k){const fx=Math.sin(pl.ry),fz=Math.cos(pl.ry);let best=null,bd
  if(!best){carBash(W);return}
  const now=performance.now()/1000;if(CMB.tgt===best.o&&now-CMB.t<1.1)CMB.n++;else CMB.n=1;CMB.tgt=best.o;CMB.t=now;const fin=CMB.n>=4&&CMB.n%4===0,dmg=W.dmg*(fin?2:1)+(CMB.n>=3&&!fin?0:0);
  const lx=pl.x+fx*.45,lz=pl.z+fz*.45;if(!boxHit(lx,lz,pl.y,pl.y+1.6,.3)&&bd>.9){pl.x=lx;pl.z=lz}
- const kb=(o,m)=>{o.x+=fx*m;o.z+=fz*m;o.big=fin||!!(pl.act&&pl.act.st===3&&CMB.n>=3);o.fl0=o.big?1.1:.4;o.hs=-(o.hs||1);o.kbx=fx;o.kbz=fz};const ox=best.o.x,oz=best.o.z,oy=best.o.y||0;impact(ox,oy,oz,dmg,fin);if(CMB.n>=2)comboHud(CMB.n,fin);
+ const kb=(o,m)=>{o.x+=fx*m;o.z+=fz*m;o.big=fin||!!(pl.act&&pl.act.st===3&&CMB.n>=3);o.fl0=o.big?1.1:.4;o.hs=-(o.hs||1);o.kbx=fx;o.kbz=fz;if(W.stun){o.fl0=W.stun;o.big=false;floatTxt(o.x,1.9,o.z,'⚡ 찌릿!','#ffe060');B.tone('sawtooth',1800,600,.25,.04)}};const ox=best.o.x,oz=best.o.z,oy=best.o.y||0;impact(ox,oy,oz,dmg,fin);if(CMB.n>=2)comboHud(CMB.n,fin);
  if(best.sw){kb(best.sw,fin?1.5:.3);best.sw.flinch=best.sw.fl0;best.sw.wind=0;swatHit(best.sw,dmg);return}
  if(best.gr){kb(best.gr,fin?1.5:.4);best.gr.flinch=best.gr.fl0;best.gr.wind=0;gruntHit(best.gr,dmg);return}
  if(best.df){kb(DF,fin?2:.5);DF.flinch=DF.fl0;DF.wind=0;dfHit(dmg);return}
@@ -1451,12 +1467,16 @@ function toolMesh(k){const g=new THREE.Group();let L;
  else if(k==='chain')L=[[.08,.16,.08,0x2a2a32,0,.04,.04],[.06,.06,.12,0x9aa3ad,0,-.12,.04],[.06,.12,.06,0x8a96a4,0,-.24,.04],[.06,.06,.12,0x9aa3ad,0,-.36,.04],[.06,.12,.06,0x8a96a4,0,-.48,.04],[.06,.06,.12,0x9aa3ad,0,-.6,.04],[.06,.12,.06,0x8a96a4,0,-.72,.04],[.06,.06,.12,0x9aa3ad,0,-.84,.04],[.1,.1,.1,0x6a7480,0,-.96,.04]];
  else if(k==='pipe')L=[[.07,1.15,.07,0x8a96a4,0,-.45,.04],[.09,.06,.09,0x5a6470,0,-1.02,.04],[.09,.14,.09,0x2a2a32,0,.05,.04]];
  else if(k==='lumber')L=[[.12,1.7,.09,0xc8a060,0,-.7,.04],[.125,.06,.095,0x8a6a3a,0,-.2,.04],[.125,.06,.095,0x8a6a3a,0,-1.2,.04],[.02,.08,.02,0x777777,.07,-1.45,.04]];
+ else if(k==='bat')L=[[.08,1.02,.08,0xc8ccd2,0,-.52,.04],[.065,.26,.065,0x2a2a32,0,-.02,.04],[.09,.04,.09,0x8a8f99,0,-1.03,.04]];
+ else if(k==='baton')L=[[.045,.95,.045,0x1a1a1e,0,-.48,.04],[.07,.22,.07,0x3a3a42,0,-.02,.04],[.06,.05,.06,0x5a5a62,0,-.96,.04]];
+ else if(k==='knuckle')L=[[.17,.07,.11,0xc8a040,0,-.12,.08],[.04,.07,.04,0xe0c060,-.05,-.08,.12],[.04,.07,.04,0xe0c060,.05,-.08,.12]];
+ else if(k==='taser')L=[[.08,.24,.07,0x2a2a32,0,-.12,.06],[.06,.05,.05,0xffd23a,0,-.26,.06],[.02,.06,.02,0x9adfff,-.02,-.3,.06],[.02,.06,.02,0x9adfff,.02,-.3,.06]];
  else if(k==='lid')L=[[.05,.62,.62,0x6a7480,-.06,-.12,.06],[.03,.5,.5,0x8a96a4,-.09,-.12,.06],[.06,.14,.04,0x3a3a42,-.12,-.12,.06]];
  else if(k==='jug'||k==='jugF'){L=[[.03,.14,.03,0x777777,-.12,-.08,.05],[.03,.14,.03,0x777777,.12,-.08,.05],[.27,.03,.03,0x777777,0,-.01,.05],[.32,.34,.32,0x2d6fb7,0,-.32,.05],[.34,.04,.34,0x1d4e9a,0,-.15,.05]];if(k==='jugF')L.push([.28,.02,.28,0x7ad0ff,0,-.16,.05])}
  else if(k==='key')L=[[.1,.1,.02,0xd8b040,0,-.12,.06],[.03,.14,.02,0xd8b040,0,-.24,.06]];
  else L=[[.08,.08,.08,0xcccccc,0,-.12,.05]];
  g.add(partMesh(L));if(k==='lumber'){g.rotation.set(TW.mx,TW.my,TW.mz)}return g}
-function syncHands(){if(!av||!av.userData.rig)return;const H=hands(),r=av.userData.rig;for(const sd of['L','R']){if(HANDM[sd]&&HANDM[sd].parent)HANDM[sd].parent.remove(HANDM[sd]);HANDM[sd]=null;const k=H[sd];if(k&&has(k)){HANDM[sd]=toolMesh(k);(sd==='L'?r.LA:r.RA).wr.add(HANDM[sd])}}
+function syncHands(){if(!av||!av.userData.rig)return;const H=hands(),r=av.userData.rig;for(const sd of['L','R']){if(HANDM[sd]&&HANDM[sd].parent)HANDM[sd].parent.remove(HANDM[sd]);HANDM[sd]=null;const k=H[sd];if(k&&has(k)){if(k==='lid'){const pv=new THREE.Group(),o=sd==='L'?1:-1;pv.position.set(0,-2.1*PXS,0);pv.add(partMesh([[.05,.58,.58,0x6a7480,o*.13,0,0],[.035,.46,.46,0x8a96a4,o*.16,0,0],[.04,.08,.08,0x9aa3ad,o*.185,0,0],[.04,.5,.06,0x3a3a42,o*.095,0,0]]));pv.userData.o=o;HANDM[sd]=pv;(sd==='L'?r.LA:r.RA).el.add(pv)}else{HANDM[sd]=toolMesh(k);(sd==='L'?r.LA:r.RA).wr.add(HANDM[sd])}}}
  if(HANDM.bc&&HANDM.bc.parent)HANDM.bc.parent.remove(HANDM.bc);HANDM.bc=null;if(S.wear.bag==='brief'&&!(H.R&&H.L)){HANDM.bc=partMesh([[.09,.06,.09,0x2a1a10,0,-.08,.02],[.12,.34,.46,0x5a3420,0,-.32,.02],[.125,.03,.47,0x3a2010,0,-.15,.02],[.13,.04,.06,0xd8b040,0,-.2,.12]]);(H.R?r.LA:r.RA).wr.add(HANDM.bc)}
  av.userData.hk=H.L+'|'+H.R+'|'+!!pl.flashOn+'|'+!!pl.umbOn+'|'+S.wear.bag}
 function useLQ(){if(!S.lq||!ITEMS[S.lq]){B.tip('🎮 L은 비어 있어요 — 가방에서 먹을 것을 고르고 「L 단축키 설정」을 눌러요',2600);return}const it=ITEMS[S.lq];if(it.use)it.use()}
@@ -1720,6 +1740,15 @@ function buildHarlem(npc){
  const TL={skin:0xd8a27a,hair:0x111111,top:0x2a2a2a,topStyle:'hood',bot:0x2a2a3a,shoe:0x111111};
  npc('hl1','🕶️ 망보는 놈','#ff9a7a',Object.assign({},TL,{top:0x3a2a2a,cap:0x111111,sd:91}),60.6,-9.2,Math.PI/2,()=>harlemGate(true));
  npc('hl2','🕶️ 망보는 놈','#ff9a7a',Object.assign({},TL,{hair:0xd0a020,top:0x1a3a2a,sd:92}),60.6,5,Math.PI/2,()=>harlemGate(true));
+ // 😠 할렘 주민 · 불량배 (돌아다니며 시비)
+ const RL=(c,h,t)=>({skin:c,hair:h,top:t,topStyle:'hood',bot:0x2a2a32,shoe:0x111111});
+ for(const[id,nm,lk,x,z,route]of[['hr1','😠 할렘 양아치',RL(0xd8a27a,0xd0a020,0x2a2a2a),64,-1,[[64,-1],[97,-1]]],['hr2','😠 칼자국 사내',Object.assign(RL(0xc89070,0x111111,0x3a1a1a),{beard:0x2a2a2a}),70,1.5,[[70,1.6],[70,-5.6],[92,-5.6],[92,1.6]]],
+  ['hr3','😠 문신 형님',Object.assign(RL(0xe0b090,0x111111,0x1a1a1a),{topStyle:'tank',cap:0x111111}),84.6,-4.2,null],['hr4','🧓 폐지 줍는 할아버지',{skin:0xd8b090,hair:0xcccccc,top:0x6a5a4a,topStyle:'coat',bot:0x3a3a3a,shoe:0x3a2a1a,cap:0x4a4a3a},62,2.4,[[62,2.4],[78,2.4],[78,-4.6],[62,-4.6]]],
+  ['hr5','🧥 노숙인 최씨',{skin:0xc89878,hair:0x5a5a5a,top:0x4a4a3a,topStyle:'coat',bot:0x3a3a32,beard:0x6a6a6a,shoe:0x2a2a2a},112.6,2.2,null],['hr6','👩 포장마차 아줌마',{skin:0xf1c9a5,hair:0x3a2a1a,hs:'pony',top:0xe8e0d0,topStyle:'apron',apron:0xc8323a,bot:0x2a2a32,shoe:0x2a2a2a},74,-2,null]]){
+  const n=npc(id,nm,id<'hr4'?'#ff9a7a':'#e8d8c0',Object.assign({sd:100+id.charCodeAt(2)},lk),x,z,id==='hr5'?Math.PI:Math.PI/2,()=>talkHR(NP[id]));n.route=route?route.map(([a,b])=>[X(a),b]):null;n.ri=0}
+ { const C=lam({color:0x2a4a3a});F(100.6,0,5,103.8,3,13,C);F(100.4,3,4.8,104,3.3,13.2,lam({color:0x1a2a22}),{solid:false});F(101,0,4.94,103.4,2.6,5.02,lam({color:0x3a2a1a}),{solid:false});F(100.8,1,4.7,103.6,1.12,5,M.steel,{solid:false});
+  for(let i=0;i<4;i++)F(101.1+i*.6,1.3,4.92,101.3+i*.6,2.2,4.96,lam({color:[0xc8ccd2,0x1a1a1e,0xc8a040,0xffd23a][i]}),{solid:false});PS('⚔️ 톱니네 철물점',"뒷문 영업 · 신분증 필요 없음",102.2,3.7,4.85,Math.PI,3.4,.8,'#1a1a1e','#ff7a3a') }
+ npc('tn','⚔️ 무기상 톱니','#ff9a5a',{skin:0xc89070,hair:0x2a2a2a,top:0x3a3a32,topStyle:'guard',bot:0x2a2a2a,glasses:1,beard:0x2a2a2a,cap:0x5a3a20,shoe:0x2a1a10,sd:109},102.2,3.8,Math.PI,()=>armsDealer());
  npc('bm','💼 암시장 장씨','#f2d040',{skin:0xc89070,hair:0x3a3a3a,top:0x4a3a2a,topStyle:'coat',bot:0x2a2a2a,glasses:1,beard:0x3a3a3a,shoe:0x2a1a10,sd:93},66,10.6,Math.PI,()=>blackMarket());
  // 🦹 4대악인 (각자 건물 앞 · 대결은 다음 업데이트)
  const BP={hook:[68,-6.3,0,{'LA.x':-.35,'LA.z':.12,'RA.x':-.9,'RA.z':-.2,'head.y':.15,'head.x':-.08},'💰 후크','#f2d040'],press:[89,6.4,Math.PI,{'LA.z':.18,'RA.z':-.12,'RA.x':-.15,'head.x':.08,'LL.z':.05,'RL.z':-.05},'🔨 프레스','#f2a24a'],
@@ -1727,7 +1756,7 @@ function buildHarlem(npc){
  for(const k in BP){const[x,z,ry,pose,nm,col]=BP[k];const holder=new THREE.Group();holder.position.set(X(x),k==='crow'?.8:0,z);holder.rotation.y=ry;PZ.add(holder);holder.userData.dyn=1;blobSh(holder);
   const r=BOSSKIT[k](holder);for(const[n,v]of Object.entries(pose)){const[a,b]=n.split('.');r[a].rotation[b]=v}if(r.pipe)r.pipe.rotation.set(.35,0,.15);
   const tg=nameTag(nm,col);tg.position.y=k==='press'?2.75:2.45;holder.add(tg);HZ.bosses[k]={g:holder,r,x:X(x),z,ry0:ry,ph:Math.random()*6};
-  PI_(x,z+(ry?-1.2:1.2),2.2,nm.replace(/^\S+\s/,'')+'에게 말 걸기',()=>talkBoss(k))}
+  PI_(x,z+(ry?-1.2:1.2),2.2,nm.replace(/^\S+\s/,'')+'에게 말 걸기',()=>talkBoss(k),{nohl:1})}
  PI_(110,11,2.2,'🛏️ 은신처에서 자기',()=>hideSleep());
 }
 function harlemFar(F,BRK,GRF,HG){const WB=lam({color:0x6a4a2a}),rr=(i,k)=>{const h=Math.sin(i*127.1+k*311.7+91)*43758.5453;return h-Math.floor(h)},FM=[PMt.fac,PMt.fac2,BRK,PMt.fac],Y=lam({color:0xf2c230}),LH=new THREE.MeshBasicMaterial({color:0xfff6d8});
@@ -1754,6 +1783,21 @@ function harlemGate(talk){const h=hzS(),d=dayIdx(),bs=S.pz.bs||{},G=['🕶️','
  say(NP.hl1,[[...G,talk?'뭘 봐? 여긴 할렘이다. 경찰도 못 들어오는 곳이지. 들어가려면 통행세 500원.':'어이 어이, 거기 멈춰! 처음 보는 얼굴인데… 할렘에 들어오려면 통행세 500원이다.',ch]])}
 function hzThug(x,z,nm,hp){if(DF)return;const g=mkPerson({skin:0xd8a27a,hair:[0x111111,0xd0a020,0x8a2a2a][Math.random()*3|0],top:[0x2a2a2a,0x3a1a1a,0x1a2a3a][Math.random()*3|0],topStyle:'hood',bot:0x2a2a3a,shoe:0x111111});PZ.add(g);const ww=iconTag('❗');ww.position.y=2.5;ww.visible=false;g.add(ww);
  DF={g,c:null,x,z,ry:0,hp:hp||5,atk:.9,wind:0,ph:0,warn:ww,nm:nm||'할렘 양아치',kind:'thug',hz:1};sfx('busted');B.tip(`👊 ${nm||'할렘 양아치'}: “좋아, 맛 좀 봐라!”`,1800)}
+function hrNpc(n,dt,h){const d=dayIdx();n.here=n.koDay!==d&&(n.id==='hr4'?h>=6&&h<20:n.id==='hr6'?(h>=17||h<3):true);
+ if(n.id==='hr5'){n.poseP=FLOORSIT;return}if(!n.route||!n.here||n.talking)return;const[tx,tz]=n.route[n.ri],dx=tx-n.x,dz=tz-n.z,dd=Math.hypot(dx,dz);
+ if(dd<.4){n.ri=(n.ri+1)%n.route.length;n.wait=1+Math.random()*3}if(n.wait>0){n.wait-=dt;return}const sp=n.id==='hr4'?.8:1.25;n.x+=dx/dd*sp*dt;n.z+=dz/dd*sp*dt;n.ry=lerpAng(n.ry,Math.atan2(dx,dz),Math.min(1,dt*5));n.walk=1}
+const HR_L={hr1:['뭘 꼬나봐? 여긴 우리 구역이야.','요즘 크로우 형님이 배수로 쪽엔 얼씬도 하지 말래.'],hr2:['(칼자국을 쓰다듬으며) 주머니 사정은 괜찮나? 흐흐.','밤엔 다니지 마. 나 같은 놈들이 많거든.'],hr3:['스칼렛 누님 경기 봤어? 사람이 날아가더라.','THE PIT 앞에선 조용히 해라.'],
+ hr4:['폐지 한 수레에 이천 원… 그래도 여긴 쫓아내는 사람은 없어.','하얀 트럭이 새벽마다 폐차장으로 들어가더구먼. 기름 냄새가 아니라 찬 냄새가 나.'],hr5:['…(담요를 끌어올린다) 동전 있으면 좀…','경찰? 여긴 안 와. 그래서 다들 여기 사는 거야.'],hr6:['어묵 국물 한 그릇 해요. 할렘에서 제일 따뜻한 데가 여기야.','후크 그 인간이 자릿세를 두 배로 올렸어. 속 터져.']};
+function talkHR(n){const L=HR_L[n.id]||['…'],rep=hzS().rep||0,G=[n.name.split(' ')[0],n.name.replace(/^\S+\s/,'')],t=L[(n.tk=(n.tk||0)+1)%L.length];
+ if(n.id<'hr4'&&rep<40){say(n,[[...G,t,[['😤 한판 붙자',()=>{n.koDay=dayIdx();hzThug(n.x,n.z,n.name.replace(/^\S+\s/,''),6)}],['🙇 지나갈게요',null]]]]);return}
+ if(n.id<'hr4'){say(n,[[...G,'(꾸벅) 형님 오셨습니까. '+t]]);return}
+ if(n.id==='hr6'){say(n,[[...G,t,[['🍢 어묵 국물 (700원)',()=>{if(S.money<700){B.tip('💰 돈이 모자라요…',1400);return}S.money-=700;S.fd=Math.min(100,S.fd+25);S.wt=Math.min(100,S.wt+15);sfx('gulp');drawHud();saveS();B.tip('🍢 후후… 뜨끈해요! 배고픔 +25 · 수분 +15',2000)}],['그냥 갈게요',null]]]]);return}
+ if(n.id==='hr5'){say(n,[[...G,t,[['🪙 500원 건네기',()=>{if(S.money<500){B.tip('💰 돈이 모자라요…',1400);return}S.money-=500;S.sk.good=(S.sk.good||0)+15;hzRep(3,'노숙인에게 온정을');drawHud();saveS();say(n,[[...G,'…고맙네. 하나 알려 줄게. 호텔 뒤 배수로 철문, 밤마다 누가 드나들어.']])}],['그냥 갈게요',null]]]]);return}
+ say(n,[[...G,t]])}
+function armsDealer(){const G=['⚔️','무기상 톱니'],ch=[];if((hzS().rep||0)<10&&!hzS().wdOK){say(NP.tn,[[...G,'처음 보는 얼굴인데. 할렘에서 이름 좀 알려지면 다시 와. 아무한테나 안 팔아. (할렘 명성 10 필요)']]);return}hzS().wdOK=1;
+ const buy=(k,p)=>[`${ITEMS[k].ic} ${ITEMS[k].n} ${p.toLocaleString()}원`,()=>{if(S.money<p){B.tip('💰 돈이 모자라요…',1400);return}if(addItem(k,1,true)){S.money-=p;sfx('pay');drawHud();saveS();say(NP.tn,[[...G,`${ITEMS[k].n}? 좋은 선택이야. 경찰 앞에선 꺼내지 마. 압수당하고 수배 붙는다.`]])}}];
+ ch.push(buy('knuckle',3500),buy('baton',5000),buy('bat',6500),buy('taser',9000),['그냥 둘러볼게요',null]);
+ say(NP.tn,[[...G,'뒷문 장사야. 영수증은 없어. 뭘 찾지? (가진 돈 '+S.money.toLocaleString()+'원)',ch]])}
 function blackMarket(){const G=['💼','암시장 장씨'],ch=[];
  const buy=(k,p)=>[`${ITEMS[k].ic} ${ITEMS[k].n} ${p.toLocaleString()}원`,()=>{if(S.money<p){B.tip('💰 돈이 모자라요…',1400);return}if(addItem(k,1,true)){S.money-=p;sfx('pay');drawHud();saveS()}}];
  ch.push(buy('onigiri',800),buy('water',500),buy('pipe',4500),buy('lid',1500));
@@ -1763,10 +1807,10 @@ function hideSleep(){if(S.sl>=97){B.tip('😴 피로가 하나도 없어요',140
 function harlemTick(dt){if(S.zone!=='plaza'||!PZ)return;const tt=performance.now()/1000,inH=inHarlem(),h=hzS(),hr=hourNow(),night=hr>=19||hr<6;
  for(const fl of HZ.fires)fl.forEach((m,i)=>{m.scale.set(1+Math.sin(tt*9+i)*.15,1+Math.sin(tt*13+i*2)*.25,1+Math.cos(tt*8+i)*.15);m.rotation.y=tt*(1+i)});
  HZ.flick.forEach((m,i)=>{m.visible=night?(Math.sin(tt*7+i*3)>-.6||Math.random()<.3):false});if(HZ.lamp)HZ.lamp.intensity=night?1.2:0;
- for(const k in HZ.bosses){const b=HZ.bosses[k];b.ph+=dt;b.r.torso.position.y=10+Math.sin(b.ph*1.8)*.12;const d=Math.hypot(pl.x-b.x,pl.z-b.z);const want=d<7?Math.atan2(pl.x-b.x,pl.z-b.z):b.ry0;b.g.rotation.y=lerpAng(b.g.rotation.y,want,Math.min(1,dt*3))}
+ for(const k in HZ.bosses){const b=HZ.bosses[k];b.ph+=dt;b.r.torso.position.y=Math.sin(b.ph*1.8)*.12;const d=Math.hypot(pl.x-b.x,pl.z-b.z);const want=d<7?Math.atan2(pl.x-b.x,pl.z-b.z):b.ry0;b.g.rotation.y=lerpAng(b.g.rotation.y,want,Math.min(1,dt*3))}
  if(inH!==HZ.was){HZ.was=inH;if(inH){B.tip(`🏚️ 할렘가 — 법의 테두리 밖. 경찰도 함부로 못 들어와요 (할렘 명성 ${h.rep||0})`,3000);if(!DRV&&!fading&&h.toll!==dayIdx()&&(h.rep||0)<30&&!DF)setTimeout(()=>{if(inHarlem()&&!dlgN)harlemGate(false)},400);if(DRV){B.tip('🚗 패거리들이 휘파람을 불며 길을 비켜요!',1800)}}
   else if(wanted()>=5&&!SW.length)setTimeout(()=>{if(!inHarlem()&&S.zone==='plaza')spawnSwat()},4000)}
- if(!inH)return;
+ if(!inH){const H_=hands(),ill=[H_.L,H_.R].find(k=>k&&ITEMS[k]&&ITEMS[k].ill);const po=NP.po;if(ill&&po&&po.here&&!po.duel&&!plHidden()&&Math.hypot(pl.x-po.x,pl.z-po.z)<9&&h.illD!==dayIdx()){h.illD=dayIdx();addWanted(1,`불법 무기 소지 (${ITEMS[ill].n})`);B.tip(`🚓 순찰 경찰: “잠깐! 그 ${ITEMS[ill].n}… 불법 유통품이잖아!”`,2600)}return}
  // 🚓 경찰은 입구에서 멈춘다
  if(POL&&!POL.hz){POL.hz=1;POL.stopX=polCar.g.position.x;sfx('thud');B.tone('square',600,200,.4,.05);busted(null,'🚓 끼이익—!','순찰차가 할렘가 입구에서 급정거했어요… “젠장, 저긴 못 들어가!”');setTimeout(()=>{if(POL){polEnd();B.tip('😮‍💨 경찰차를 따돌렸어요! 할렘가 안까진 못 쫓아와요',2600)}},2600)}
  if(poChase){poChase=null;if(NP.po)NP.po.mode='';B.tip('👮 경찰이 할렘 철망 앞에서 멈춰 섰어요… “나중에 보자!”',2400)}
@@ -1790,7 +1834,7 @@ function buildPlaza(){if(pzBuilt)return;pzBuilt=true;S.pz=S.pz||{};PZ=new THREE.
  for(const[a,b,c,d]of[[-46,-26,-30,30],[42,-26,46,30]])PB(a,0,b,c,.07,d,PMt.conc);
  PB(-19.6,.12,-34,-19.4,.14,-30,M.white,{solid:false});for(let x=-25.4;x<-20;x+=1)PB(x,.12,-30,x+.5,.135,-26,PMt.line,{solid:false});
  for(let z=30.5;z<41.6;z+=1)PB(-3,.01,z,3,.025,z+.5,PMt.line,{solid:false});for(let x=-42;x<42;x+=4)if(Math.abs(x)>4)PB(x,.01,38.42,x+2,.02,38.58,lam({color:0xf2c230}),{solid:false});
- PB(30,0,-26,42,.06,22,PMt.grass);
+ PB(30,0,-26,42,.06,22,PMt.grass);roadLinks();
  // 외곽 빌딩 숲
  const BLD=[[-60,-60,-40,-40,28,PMt.fac],[-38,-60,-16,-46,22,PMt.fac2],[40,-60,44,-42,34,PMt.fac],[-60,50,-44,64,24,PMt.fac2],[44,50,60,64,22,PMt.fac],[-60,-38,-46,26,26,PMt.fac]];
  for(const[a,b,c,d,h,m]of BLD)building(a,b,c,d,h,m);
@@ -1826,7 +1870,7 @@ function buildPlaza(){if(pzBuilt)return;pzBuilt=true;S.pz=S.pz||{};PZ=new THREE.
   for(const[a,b,c,d]of[[-200,-200,200,39.5],[-200,52.5,200,200],[-200,39.5,-45.5,52.5],[-19,39.5,200,52.5]])F(a,-.6,b,c,-.55,d,PMt.asph)}
  // 🚗 주차된 차 (한 대는 키가 꽂혀 있음)
  { const T=['sedan','suv','sedan','taxi','suv','sedan','sedan'],C=[0xc8323a,0xf2f2f2,0x2a2a32,0xf2a23a,0x2d6fb7,0x9aa3ad,0x3a7a4a];let i=0;
-  for(const[x,z]of[[-20,31.4],[-14,31.4],[16,31.4],[22,31.4],[-34,31.4],[30,31.4],[36,31.4]]){const tp=T[i],v=mkVehicle(tp,C[i],0);v.g.position.set(X(x),0,z);v.g.rotation.y=Math.PI/2;PZ.add(v.g);
+  for(const[x,z]of[[-8,31.4],[-14,31.4],[16,31.4],[10,31.4],[-34,31.4],[30,31.4],[36,31.4]]){const tp=T[i],v=mkVehicle(tp,C[i],0);v.g.position.set(X(x),0,z);v.g.rotation.y=Math.PI/2;PZ.add(v.g);
    const pc={g:v.g,v,x:X(x),z,ry:Math.PI/2,key:i===2,i,home:[X(x),z]};pc.sol={x0:pc.x-v.len/2,x1:pc.x+v.len/2,y0:0,y1:1.5,z0:z-v.w/2,z1:z+v.w/2};SOL.push(pc.sol);pkCars.push(pc);i++}}
  // 🚕 달리는 차 — 세단 · SUV · 택시 · 탑차 · 버스 (운전자 탑승)
  { const T=['sedan','bus','taxi','suv','van','sedan','taxi','sedan','suv','bus','sedan','van','taxi','suv'],C=[0xd8d8de,0x2fa84f,0xf2a23a,0x2a2a32,0xffffff,0xc8323a,0xf2a23a,0x2d6fb7,0x9aa3ad,0x2d6fb7,0x3a3a42,0xe8e0c8,0xf2a23a,0x5a2a2a];
@@ -1983,7 +2027,7 @@ function buildPlaza(){if(pzBuilt)return;pzBuilt=true;S.pz=S.pz||{};PZ=new THREE.
  PB(-31,0,6,-29.5,1,7.5,M.steel);PS('📰',null,-30.25,1.15,5.95,Math.PI,.5,.4,'#fff','#222');
  PI_(-30.2,5,1.3,'📰 신문 가판대',()=>readNews());
  // 🌳 공원 + ⛺ 텐트촌 (동쪽)
- for(const[a,b,s]of[[34,-22,1],[40,-14,1.1],[33,18,1],[40,12,.9],[36,-2,.8]])tree(a,b,s);
+ for(const[a,b,s]of[[34,-16.5,1],[40,-14,1.1],[33,18,1],[40,12,.9],[36,-2,.8]])tree(a,b,s);
  pbench(36,6,0);pbench(36,-18,1);
  for(const[a,b]of[[38,-8],[40.5,-5],[38,-2.5]]){PB(a-1.1,0,b-1,a+1.1,1.4,b+1,PMt.tent);PB(a-.7,1.4,b-.6,a+.7,1.8,b+.6,PMt.tent,{solid:false});PB(a-.4,0,b+1,a+.4,.9,b+1.02,M.dark,{solid:false})}
  { const m=partMesh([[.9,.12,.9,0x555555,0,.06,0],[.14,.14,.8,0x5a3a20,0,.18,0],[.8,.14,.14,0x5a3a20,0,.2,0],[.9,.08,.12,0x5a3a20,0,.24,.2],[.12,.08,.9,0x5a3a20,.2,.26,0]]);m.position.set(X(33.4),0,-5.2);m.userData.dyn=1;PZ.add(m)}
@@ -2142,6 +2186,12 @@ function buildPlaza(){if(pzBuilt)return;pzBuilt=true;S.pz=S.pz||{};PZ=new THREE.
  // 캔·폐지 자리
  PZ.userData.canSpots=[[-14,12],[-15,-6],[12,-15],[15,4],[-6,15],[10,-28],[-28,-20],[28,-6],[3,12],[-28,14],[16,28],[-10,-12],[12,45.5],[-34,45],[30,44.8],[-8,29],[-18.2,9],[18.2,-10]];
  mergeStatic(PZ);PZ.visible=false}
+// 🛣️ v375: 구역 연결 도로 — 공원 순환로 ↔ 중앙로(남쪽 두 곳) · ↔ 동부 신도로(북동) · ↔ 지하차도 진입로(북서)
+function roadLinks(){const A=(a,b,c,d)=>PB(a,0,b,c,.135,d,PMt.asph,{solid:false}),Y=lam({color:0xf2c230}),W=PMt.line;
+ A(19.5,25.9,26,30.1);A(-26,25.9,-19.5,30.1);for(let z=26.4;z<30;z+=1.2){PB(22.67,.135,z,22.83,.145,z+.6,Y,{solid:false});PB(-22.83,.135,z,-22.67,.145,z+.6,Y,{solid:false})}
+ for(let x=20;x<25.6;x+=1)PB(x,.135,28.4,x+.5,.15,29.6,W,{solid:false});for(let x=-25.5;x<-19.9;x+=1)PB(x,.135,28.4,x+.5,.15,29.6,W,{solid:false});
+ A(25.9,-26,46.1,-19.5);for(let x=27;x<46;x+=3)PB(x,.135,-22.83,x+1.6,.145,-22.67,Y,{solid:false});for(let z=-25.5;z<-19.9;z+=1)PB(31,.135,z,32.2,.15,z+.5,W,{solid:false});for(let z=-25.5;z<-19.9;z+=1)PB(42.6,.135,z,43.8,.15,z+.5,W,{solid:false});
+ A(-30.1,-30.2,-19.5,-25.9);for(let z=-30;z<-26;z+=1.2)PB(-22.83,.135,z,-22.67,.145,z+.6,Y,{solid:false})}
 function cylP(x,y,z,r,h,m){const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,10),m);c.position.set(X(x),y+h/2,z);PZ.add(c);return c}
 
 /* --- 존 전환 --- */
@@ -2739,7 +2789,7 @@ function carTick(dt){
   if(Math.abs(DRV.sp)>4)for(const w of PW){if(Math.hypot(w.x-pl.x,w.z-pl.z)<1.9){w.x+=Math.sin(pl.ry)*2.2;w.z+=Math.cos(pl.ry)*2.2;w.sp=(w.sp||1.5)*2.5;sfx('thud');B.tip('😱 “으악! 사람 치겠어!!”',1500);if(!w.hitW){w.hitW=1;addWanted(1,'뺑소니')}if(!POL)startPol('🚨 난폭 운전 신고! 경찰차가 출동했어요')}}}}
 function carCands(cand){if(S.zone!=='plaza')return;
  if(DRV){cand.push({x:pl.x,y:pl.y,z:pl.z,r:9,pri:9,label:'🚪 차에서 내리기',pickup:1,fn:()=>exitCar()});return}
- for(const pc of pkCars){const dz=Math.cos(pc.ry),dx=Math.sin(pc.ry),sx=-dz,sz=dx;const px=pc.x+sx*1.35+dx*.3,pz=pc.z+sz*1.35+dz*.3;cand.push({x:px,y:0,z:pz,r:1.5,pri:2,pickup:1,label:pc.key?'🔑 차 문 열고 타기':'🚗 차 문 열어 보기',fn:()=>tryCar(pc)})}
+ for(const pc of pkCars){const dz=Math.cos(pc.ry),dx=Math.sin(pc.ry),sx=-dz,sz=dx;const px=pc.x+sx*1.35+dx*.3,pz=pc.z+sz*1.35+dz*.3;cand.push({x:px,y:0,z:pz,mesh:pc.g,r:1.5,pri:2,pickup:1,label:pc.key?'🔑 차 문 열고 타기':'🚗 차 문 열어 보기',fn:()=>tryCar(pc)})}
  for(const c of pCars){if(c.v>.6||!c.cursed)continue;const sd=c.dir>0?1:-1;cand.push({x:c.x+c.dir*(c.len>6?3.6:.2),y:0,z:c.z+sd*1.35,r:1.6,pri:4,pickup:1,label:'😤 운전자에게 따지기',fn:()=>argue(c)})}}
 function argue(c){c.arg++;c.bt=Math.max(c.bt,3);const L=[[`🙂 “차도에 선 건 미안한데, 말은 좀 곱게 하시죠!”`,'🤬 “뭐? 어디서 훈계야! 바쁘니까 비켜!”'],['🙂 “아저씨, 사과부터 하세요!”','🤬 “허, 이게 진짜… 내려서 한판 붙어 볼래?!”'],['🙂 “내리시든가요!”','🤬 “좋아, 내린다!!” (쾅! 차 문이 열려요)']][Math.min(2,c.arg-1)];
  B.tip(L[0],1400);setTimeout(()=>B.tip(L[1],2200),1300);if(c.arg>=3)setTimeout(()=>driverOut(c),2400)}
@@ -3008,16 +3058,17 @@ function update(dt){
  // 상호작용 찾기
  near=null;let bd=9;const fx=Math.sin(pl.ry),fz=Math.cos(pl.ry);
  const cand=INT.filter(o=>(!o.inOffice||inOffice(pl.x,pl.z))&&(!o.cond||o.cond())).map(o=>{const L=o.dynLabel?o.dynLabel():null;return L?Object.assign({},o,{label:L}):o});
- if(S.job&&S.job.k==='clean')for(const m of trashMesh)cand.push({x:m.position.x,y:m.position.y,z:m.position.z,r:1.8,pri:3,trash:1,label:'🧹 쓰레기 줍기',pickup:1,fn:()=>pickTrash(m)});
+ if(S.job&&S.job.k==='clean')for(const m of trashMesh)cand.push({x:m.position.x,y:m.position.y,z:m.position.z,mesh:m,r:1.8,pri:3,trash:1,label:'🧹 쓰레기 줍기',pickup:1,fn:()=>pickTrash(m)});
  carCands(cand);
- if(S.zone==='plaza')for(const m of pzCanMesh)cand.push({x:m.position.x,y:0,z:m.position.z,r:1.6,pri:3,trash:1,label:m.userData.c[2]==='can'?'🥫 빈 캔 줍기':'📰 폐지 줍기',pickup:1,fn:()=>pickCan(m)});
- for(const m of dropped)cand.push({x:m.position.x,y:m.position.y-.28,z:m.position.z,r:1.4,label:'📦 박스 들기',pickup:1,fn:()=>{if(S.job.carry)return;pickupAnim(m.position.x,m.position.z,()=>{if(dropped.indexOf(m)<0||S.job.carry)return;root.remove(m);dropped.splice(dropped.indexOf(m),1);syncDrop();S.job.carry=true;holdBox();pl.run=false;runLbl();B.tip('📦 다시 들었어요 — 조심조심 (X로 내려놓기)',1600);saveS()})}});
- if(breadBag)cand.push({x:breadBag.x,y:0,z:breadBag.z,r:1.4,label:'🥐 빵 봉지 살펴보기',pickup:1,fn:breadBagAct});
+ if(S.zone==='plaza')for(const m of pzCanMesh)cand.push({x:m.position.x,y:0,z:m.position.z,mesh:m,r:1.6,pri:3,trash:1,label:m.userData.c[2]==='can'?'🥫 빈 캔 줍기':'📰 폐지 줍기',pickup:1,fn:()=>pickCan(m)});
+ for(const m of dropped)cand.push({x:m.position.x,y:m.position.y-.28,z:m.position.z,mesh:m,r:1.4,label:'📦 박스 들기',pickup:1,fn:()=>{if(S.job.carry)return;pickupAnim(m.position.x,m.position.z,()=>{if(dropped.indexOf(m)<0||S.job.carry)return;root.remove(m);dropped.splice(dropped.indexOf(m),1);syncDrop();S.job.carry=true;holdBox();pl.run=false;runLbl();B.tip('📦 다시 들었어요 — 조심조심 (X로 내려놓기)',1600);saveS()})}});
+ if(breadBag)cand.push({x:breadBag.x,y:0,z:breadBag.z,mesh:breadBag.m,r:1.4,label:'🥐 빵 봉지 살펴보기',pickup:1,fn:breadBagAct});
  const mn=NP.mn;if(mn&&mn.here&&mn.turned&&!(S.job&&S.job.carry))cand.push({x:-19.2,y:6,z:-20.6,r:1.9,label:'🤏 진열대 빵 슬쩍하기',fn:stealShop,pri:1});
  for(const o of cand){const ddx=o.x-pl.x,ddz=o.z-pl.z,d=Math.hypot(ddx,ddz);if(d>o.r||Math.abs(o.y-pl.y)>1.6)continue;const sc=d-(d>.01?(ddx*fx+ddz*fz)/d:1)*.6-(o.pri||0)*.3;if(sc<bd){bd=sc;near=o}}
  const trashNear=(S.job&&S.job.k==='clean'&&trashMesh.some(m=>Math.hypot(m.position.x-pl.x,m.position.z-pl.z)<2.6&&Math.abs(m.position.y-pl.y)<1.6))||(S.zone==='plaza'&&pzCanMesh.some(m=>Math.hypot(m.position.x-pl.x,m.position.z-pl.z)<2.4));
  {const nn=nearNPC();if(nn&&!trashNear&&!(near&&near.trash)&&(!near||Math.hypot(nn.x-pl.x,nn.z-pl.z)<Math.hypot(near.x-pl.x,near.z-pl.z)+(nn===NP.gp?1.6:.4)))near={x:nn.x,z:nn.z,npc:1,label:'대화 — '+nn.name.replace(/^\S+\s/,''),fn:()=>nn.talk(nn)}}
  if(!pick&&!trashNear&&!(near&&near.trash)){const pt=pickTarget();if(pt&&(!near||bd>.6))near={x:pt.x,z:pt.z,label:'🤏 소매치기 (X 길게 누르기)',pick:pt,fn:()=>{}}}
+ hlTick(dt);
  let lb=near?'✖ X · '+near.label:'';if(pl.pose==='squat')lb='Ⓐ A · 일어나기'+(near?'  ·  ✖ X · '+near.label:'');if(!pl.pose&&!near&&nearBench())lb='Ⓐ A · 벤치에 앉기  ·  ✖ X · 눕기';if(S.job&&S.job.carry&&!pl.pose)lb=near&&near.deliver?'✖ X · 📦 매점에 배달하기':'✖ X · 📦 박스 내려놓기';if(pl.pose==='sit')lb='Ⓐ A · 일어나기  ·  ✖ X · 누워서 자기';if(lb!==lastLbl){lastLbl=lb;prompt.textContent=lb;prompt.classList.toggle('on',!!lb)}
  if(S.job&&S.job.k==='clean'&&S.t>S.job.until+60&&!S.job.late){S.job.late=1;B.tip('⏰ 청소 시간이 지났어요 — 박 역무원에게 가면 절반은 받을 수 있어요',2800)}
  saveT+=dt;if(saveT>5){saveT=0;S.x=pl.x;S.y=pl.y;S.z=pl.z;S.ry=pl.ry;saveS()}
@@ -3045,7 +3096,7 @@ function animAv(dt){const u=av.userData,t=performance.now()/1000;pl.ph+=dt*(pl.m
   else if(S.hand&&!boxHeld&&!cjHeld&&hcls(S.hand.R)==='2h'){const W=TW;P.sL=W.s+(P.sR||0)*.1;P.sR=W.s+(P.sR||0)*.1;P.eL=P.eR=W.e;P.sLz=W.lz;P.sRz=W.rz}
   else if(S.hand&&!boxHeld&&!cjHeld)for(const sd of['L','R']){const k=S.hand[sd];if(!k)continue;if(k==='lid'&&pl.block>0){P.sL=-1.25;P.eL=-1.75;P.sLz=-.55;P.crx=.14;P.hx=.08;P.hL=-.3;P.kL=.3;P.kR=.25;continue}if(k==='umb'&&pl.umbOn){P['s'+sd]=-2.75;P['e'+sd]=-.2}else if(k==='flash'&&pl.flashOn){P['s'+sd]=-1.3;P['e'+sd]=-.1}else{P['s'+sd]=(P['s'+sd]||0)*.5-.1;P['e'+sd]=Math.min(P['e'+sd]||0,-.45)}}}
  {const H_=hands(),hk=H_.L+'|'+H_.R+'|'+!!pl.flashOn+'|'+!!pl.umbOn+'|'+S.wear.bag;if(av.userData.hk!==hk)syncHands()}
- if(HANDM.L&&S.hand&&S.hand.L==='lid'){const up=(pl.block>0||pl.guard)&&!pl.act;HANDM.L.rotation.y+=((up?-Math.PI/2:0)-HANDM.L.rotation.y)*Math.min(1,dt*16);HANDM.L.position.z+=((up?.08:0)-HANDM.L.position.z)*Math.min(1,dt*16)}
+ if(HANDM.L&&S.hand&&S.hand.L==='lid'){const up=(pl.block>0||pl.guard)&&!pl.act;HANDM.L.rotation.y+=((up?Math.PI/2:0)-HANDM.L.rotation.y)*Math.min(1,dt*16)}
  if(pl.hitT>0&&!pl.kneel){pl.hitT-=dt;const h=Math.sin(Math.min(1,pl.hitT/.38)*Math.PI);P.crx=(P.crx||0)-.42*h;P.hx=(P.hx||0)-.5*h;P.hy=(pl.hitS||1)*.35*h;P.cry=(pl.hitS||1)*.25*h;P.sL=(P.sL||0)*.4-.5*h;P.sR=(P.sR||0)*.4-.5*h;P.eL=-1.2*h;P.eR=-1.2*h;P.kL=(P.kL||0)+.35*h;P.kR=(P.kR||0)+.35*h;P.py=(P.py||0)-.05*h;k=Math.max(k,Math.min(1,dt*22))}
  eatTick(dt,P);setPose(u,P,k);
  if(!pl.pose&&!pl.act&&pl.run&&pl.moving&&pl.g)py+=.11*Math.abs(Math.sin(pl.ph))-.02;
