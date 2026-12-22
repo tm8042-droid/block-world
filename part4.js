@@ -1667,14 +1667,16 @@ function buildHarlem(npc){
  const CHN=new THREE.MeshLambertMaterial({map:dot(p=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++)if((x+y)%4===0||(x-y+16)%4===0)p(x,y,1,1,'#9aa0a8')}),transparent:true,alphaTest:.5,side:THREE.DoubleSide});
  const F=(a,y0,b,c,y1,d,m,o)=>PB(Math.min(a,c),y0,Math.min(b,d),Math.max(a,c),y1,Math.max(b,d),m,o);
  // 🛣️ 동부 신도로 (텐트촌 뒤 — 할렘가로 이어지는 길)
- F(44,0,-42,46,.13,26,PMt.conc,{solid:false});F(56,0,-42,58,.13,26,PMt.conc,{solid:false});F(46,0,-42,56,.05,30,PMt.asph,{solid:false});
+ F(44,0,-42,46,.13,26,PMt.conc,{solid:false});F(56,0,-42,58,.13,26,PMt.conc,{solid:false});F(46,0,-42,56,.05,30,PMt.asph,{solid:false});F(44,0,26,46,.13,30,PMt.asph,{solid:false});F(56,0,26,58,.13,30,PMt.asph,{solid:false});F(45.9,0,29.8,56.1,.21,30.2,PMt.asph,{solid:false});F(46.2,.13,28.4,55.8,.15,28.8,PMt.line,{solid:false});
  F(45.9,0,-42,46.1,.2,26,M.white,{solid:false});F(55.9,0,-42,56.1,.2,26,M.white,{solid:false});
  for(let z=-40;z<26;z+=4)F(50.92,.05,z,51.08,.07,z+2,lam({color:0xf2c230}),{solid:false});
  for(let x=46.4;x<55.6;x+=1)F(x,.05,-3.6,x+.5,.075,-.4,PMt.line,{solid:false});
  for(let z=-36;z<26;z+=12){F(57.2,0,z-.1,57.4,6,z+.1,M.steel,{solid:false});F(55.8,5.9,z-.1,57.4,6.05,z+.1,M.steel,{solid:false});F(55.6,5.7,z-.3,56.2,5.9,z+.3,new THREE.MeshBasicMaterial({color:0xfff2d0}),{solid:false})}
  PS('동부 신도로',"→ 할렘가 (출입 주의)",45.2,3.2,-4,Math.PI/2,2.6,.7,'#2a6a3a','#ffffff');F(44.4,0,-4.1,44.6,3,-3.9,M.steel,{solid:false});
+ // 🌆 도로가 세계 밖으로 이어지는 원경 (북쪽 신도로 · 동쪽 할렘 거리)
+ harlemFar(F,BRK,GRF,HG);
  // 🏚️ 할렘 바닥 · 경계
- F(58,0,-44,121,.04,24.6,HG,{solid:false});
+ F(58,-.5,-44,121,.04,24.6,HG);
  F(120,0,-44,120.4,10,24.6,M.dark,{dyn:1}).visible=false;F(58,0,-44.4,120.4,10,-44,M.dark,{dyn:1}).visible=false;
  F(58,0,24.4,120.4,3.2,24.8,GRF);F(58,3.2,24.3,120.4,3.4,24.9,M.dark,{solid:false});
  // 철망 담장 (입구 z -7 ~ 3)
@@ -1728,6 +1730,17 @@ function buildHarlem(npc){
   PI_(x,z+(ry?-1.2:1.2),2.2,nm.replace(/^\S+\s/,'')+'에게 말 걸기',()=>talkBoss(k))}
  PI_(110,11,2.2,'🛏️ 은신처에서 자기',()=>hideSleep());
 }
+function harlemFar(F,BRK,GRF,HG){const WB=lam({color:0x6a4a2a}),rr=(i,k)=>{const h=Math.sin(i*127.1+k*311.7+91)*43758.5453;return h-Math.floor(h)},FM=[PMt.fac,PMt.fac2,BRK,PMt.fac],Y=lam({color:0xf2c230}),LH=new THREE.MeshBasicMaterial({color:0xfff6d8});
+ F(46,-.5,-300,56,.05,-42,PMt.asph,{solid:false});F(44,0,-300,46,.13,-42,PMt.conc,{solid:false});F(56,0,-300,58,.13,-42,PMt.conc,{solid:false});F(45.9,0,-300,46.1,.2,-42,M.white,{solid:false});F(55.9,0,-300,56.1,.2,-42,M.white,{solid:false});
+ for(let z=-44;z>-300;z-=4)F(50.92,.05,z-2,51.08,.07,z,Y,{solid:false});
+ for(let z=-48;z>-300;z-=12){F(57.2,0,z-.1,57.4,6,z+.1,M.steel,{solid:false});F(55.8,5.9,z-.1,57.4,6.05,z+.1,M.steel,{solid:false});F(55.6,5.7,z-.3,56.2,5.9,z+.3,LH,{solid:false})}
+ for(const[x0,x1,z0]of[[24,44,-62],[58,78,-46]]){let z=z0,i=x0;while(z>-300){const d=10+rr(i,1)*14,h=14+rr(i,2)*(z<-150?50:28),m=FM[(rr(i,3)*4)|0];F(x0,0,z-d,x1,h,z,m,{solid:false});F(x0+.6,h,z-d+.6,x1-.6,h+.6,z-.6,M.steel,{solid:false});z-=d+rr(i,4)*2;i++}}
+ F(44,0,-58.2,58,8,-58,M.dark,{dyn:1}).visible=false;
+ F(120,-.5,-7,300,.04,3,HG,{solid:false});F(120,0,-8.5,300,.1,-7,PMt.conc,{solid:false});F(120,0,3,300,.1,4.5,PMt.conc,{solid:false});
+ for(const side of[0,1]){let x=121,i=side*50;while(x<300){const w=8+rr(i,5)*12,dep=12+rr(i,6)*16,h=8+rr(i,7)*(x>190?40:16),m=[BRK,GRF,BRK,PMt.fac2][(rr(i,8)*4)|0],z0=side?4.5:-8.5-dep,z1=side?4.5+dep:-8.5;
+   F(x,0,z0,x+w,h,z1,m,{solid:false});F(x-.2,h,z0-.2,x+w+.2,h+.4,z1+.2,M.dark,{solid:false});const fz=side?z0:z1,o=side?-.06:.06;for(let y=3;y<h-1;y+=3)for(let wx=x+1;wx<x+w-1;wx+=2.6)F(wx,y,fz,wx+1.2,y+1.4,fz+o,rr(i*7+y,wx)<.5?WB:M.dark,{solid:false});x+=w+rr(i,9)*1.5;i++}}
+ for(let x=126;x<300;x+=18)F(x-.1,0,-7.9,x+.1,5,-7.7,M.steel,{solid:false});
+ PS('할렘 3번가 →',"출입 통제 (공사 중)",119.6,2.4,-2,-Math.PI/2,3,.8,'#1a1a1e','#f2d040');F(119.8,0,-7,120.2,1.2,3,lam({map:PZT.fence},.5))}
 const BOSS_TALK={hook:['💰','후크',['흐흐… 새 얼굴이군. 할렘에선 돈이 곧 법이야. 급하면 언제든 빌려주지. 이자는… 좀 세지만.','텐트촌 김씨? 아, 그 늙은이. 빚이 아직 산더미야. 갚을 때까진 내 손님이지.','쇠사슬 그 녀석을 이겼다고? 하, 그놈은 내 수금원일 뿐이야.']],
  press:['🔨','프레스',['(해머를 바닥에 쿵 내려놓는다) 여긴 내 고철장이다. 구경할 거면 꺼져.','훔친 차? 가져와 봐. 값은 쳐주지. 어디서 났는지는 안 물어.','새벽마다 오는 하얀 냉동 트럭… 그건 내 일이 아니야. 신경 꺼.']],
  scarlet:['🥊','스칼렛',['말로 하는 놈들은 지겨워. 링 위에서 증명해.','주먹 쥐는 법은 아네? …아직 멀었어. 할렘에서 이름 좀 날리고 와.','크로우? 그 사람 얘긴 함부로 꺼내지 마.']],
@@ -1779,7 +1792,7 @@ function buildPlaza(){if(pzBuilt)return;pzBuilt=true;S.pz=S.pz||{};PZ=new THREE.
  for(let z=30.5;z<41.6;z+=1)PB(-3,.01,z,3,.025,z+.5,PMt.line,{solid:false});for(let x=-42;x<42;x+=4)if(Math.abs(x)>4)PB(x,.01,38.42,x+2,.02,38.58,lam({color:0xf2c230}),{solid:false});
  PB(30,0,-26,42,.06,22,PMt.grass);
  // 외곽 빌딩 숲
- const BLD=[[-60,-60,-40,-40,28,PMt.fac],[-38,-60,-16,-46,22,PMt.fac2],[40,-60,60,-42,34,PMt.fac],[-60,50,-44,64,24,PMt.fac2],[44,50,60,64,22,PMt.fac],[-60,-38,-46,26,26,PMt.fac]];
+ const BLD=[[-60,-60,-40,-40,28,PMt.fac],[-38,-60,-16,-46,22,PMt.fac2],[40,-60,44,-42,34,PMt.fac],[-60,50,-44,64,24,PMt.fac2],[44,50,60,64,22,PMt.fac],[-60,-38,-46,26,26,PMt.fac]];
  for(const[a,b,c,d,h,m]of BLD)building(a,b,c,d,h,m);
  const SHOPS=[['☕ 카페 모닝','#6b4126'],['💊 온누리약국','#2fa84f'],['📦 택배 영업소','#1d4e9a'],['🍜 김밥천국','#e8703a'],['🌷 꽃집','#d0508a'],['🏠 부동산','#3a6a8a'],['👕 세탁소','#2d8ab7'],['🍗 치킨집','#e8a020'],['📱 휴대폰','#c8323a'],['✂️ 미용실','#8a4ab0']];let si=0;
  const front=(x0,z0,x1,z1,face)=>{const sh=SHOPS[si++%SHOPS.length],aw=lam({color:parseInt(sh[1].slice(1),16)}),hor=face==='s'||face==='n',L=hor?x1-x0:z1-z0,c=hor?(x0+x1)/2:(z0+z1)/2;
@@ -1799,7 +1812,7 @@ function buildPlaza(){if(pzBuilt)return;pzBuilt=true;S.pz=S.pz||{};PZ=new THREE.
   const AW=[0xc8323a,0x2d6fb7,0x3a7a4a,0xf2a23a,0x6a3a8a,0x2a2f3a],SG=['카페','약국','분식','PC방','부동산','꽃집','안경','치킨','은행','빵집','세탁소','미용실'];let si=0;
   for(const s of[-1,1]){const L=s*44,R0=s*300;
    F(s*60,-.5,30,R0,0,42,PMt.asph);F(L,0,26,R0,.12,30,PMt.conc);F(L,0,42,R0,.12,50,PMt.conc);F(s*60,0,50,R0,.12,52,PMt.conc);
-   F(L,.12,29.9,R0,.2,30.1,M.white);F(L,.12,41.9,R0,.2,42.1,M.white);for(let x=42;x<300;x+=4)F(s*x,.01,38.42,s*(x+2),.02,38.58,Y);
+   F(s>0?56:L,.12,29.9,R0,.2,30.1,M.white);F(L,.12,41.9,R0,.2,42.1,M.white);for(let x=42;x<300;x+=4)F(s*x,.01,38.42,s*(x+2),.02,38.58,Y);
    for(const cx of[110,190,262]){for(let z=30.5;z<41.6;z+=1)F(s*(cx-3),.01,z,s*(cx+3),.025,z+.5,PMt.line)}
    for(let x=52;x<300;x+=18)for(const[z0,z1]of[[27.2,27.4],[48.6,48.8]]){F(s*x-.08,0,z0,s*x+.08,6,z1,M.steel);const zz=z0<40?27.3:48.7,dz=z0<40?1.4:-1.4;F(s*x-.08,5.9,zz,s*x+.08,6.05,zz+dz,M.steel);F(s*x-.25,5.7,zz+dz-.3,s*x+.25,5.9,zz+dz+.3,LH)}
    for(let x=61;x<300;x+=24){for(const z of[28,47.2]){F(s*x-.25,0,z-.25,s*x+.25,2.2,z+.25,M.wood);F(s*x-1.1,2.2,z-1.1,s*x+1.1,4,z+1.1,PMt.leaf);F(s*x-.7,4,z-.7,s*x+.7,4.8,z+.7,PMt.leaf)}}
@@ -1809,7 +1822,7 @@ function buildPlaza(){if(pzBuilt)return;pzBuilt=true;S.pz=S.pz||{};PZ=new THREE.
      x+=w+rr(i,6)*2;i++}}
    PB(s*58.6-.2,0,26,s*58.6+.2,12,50,M.steel,{dyn:1}).visible=false}
   // 아득한 스카이라인 — 사방으로 이어지는 빌딩숲
-  let k=0;for(let gx=-176;gx<=176;gx+=22)for(let gz=-176;gz<=176;gz+=22){k++;if(Math.max(Math.abs(gx),Math.abs(gz))<96)continue;if(Math.abs(gx)>=58&&gz>12&&gz<64)continue;if(gx>50&&gx<132&&gz>-66&&gz<30)continue;const w=12+rr(k,7)*8,d=12+rr(k,8)*8,h=28+rr(k,9)*70,ox=(rr(k,10)-.5)*6,oz=(rr(k,11)-.5)*6;F(gx+ox-w/2,0,gz+oz-d/2,gx+ox+w/2,h,gz+oz+d/2,FM[k%4])}
+  let k=0;for(let gx=-176;gx<=176;gx+=22)for(let gz=-176;gz<=176;gz+=22){k++;if(Math.max(Math.abs(gx),Math.abs(gz))<96)continue;if(Math.abs(gx)>=58&&gz>12&&gz<64)continue;if(gx>50&&gz>-66&&gz<30)continue;if(gx>20&&gx<90&&gz<-40)continue;const w=12+rr(k,7)*8,d=12+rr(k,8)*8,h=28+rr(k,9)*70,ox=(rr(k,10)-.5)*6,oz=(rr(k,11)-.5)*6;F(gx+ox-w/2,0,gz+oz-d/2,gx+ox+w/2,h,gz+oz+d/2,FM[k%4])}
   for(const[a,b,c,d]of[[-200,-200,200,39.5],[-200,52.5,200,200],[-200,39.5,-45.5,52.5],[-19,39.5,200,52.5]])F(a,-.6,b,c,-.55,d,PMt.asph)}
  // 🚗 주차된 차 (한 대는 키가 꽂혀 있음)
  { const T=['sedan','suv','sedan','taxi','suv','sedan','sedan'],C=[0xc8323a,0xf2f2f2,0x2a2a32,0xf2a23a,0x2d6fb7,0x9aa3ad,0x3a7a4a];let i=0;
@@ -2980,7 +2993,7 @@ function update(dt){
  pl.vy-=16*dt;let ny=pl.y+pl.vy*dt;const c=ceilAt(pl.x,pl.z,pl.y);if(pl.vy>0&&ny+PH>c){ny=c-PH;pl.vy=0}
  const g=groundAt(pl.x,pl.z,Math.max(ny,pl.y));
  if(ny<=g){pl.y=g;pl.vy=0;pl.g=true}else if(pl.g&&pl.vy<=0&&pl.y-g<.6){pl.y=g;pl.vy=0}else{pl.y=ny;pl.g=false}
- if(pl.y<-20){pl.x=26;pl.y=0;pl.z=0;pl.vy=0}}
+ if(pl.y<-20){if(S.zone==='plaza'){pl.x=X(-17.4);pl.y=.3;pl.z=46;B.tip('😵 발을 헛디뎠어요… 중앙역 출구 앞으로 돌아왔어요',2400)}else{pl.x=26;pl.y=0;pl.z=0}pl.vy=0}}
  if(S.zone!=='plaza'&&!pl.vault){const gz=-30.05;if(pl.gz!=null&&pl.y>5.6&&pl.y<9.5&&pl.x>-6.6&&pl.x<6.6&&((pl.gz>gz)!==(pl.z>gz))){let lane=0,bd=99;for(let i=0;i<4;i++){const d=Math.abs(pl.x-(-4.8+i*3.2));if(d<bd){bd=d;lane=i}}
   if(!(laneT[lane]>0)){const inward=pl.z>gz;if(inward||!S.cleared){B.tip(inward?'🚨 개찰구를 뛰어넘어 들어왔어요 — 무임승차!':'🚨 개찰구를 뛰어넘었어요!',2200);if(!S.cleared)S.exitBy='jump';crimeGate(2,inward?0:1)}}}pl.gz=pl.z}
  // 셔터 · 출구
