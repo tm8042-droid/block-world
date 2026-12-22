@@ -515,7 +515,7 @@ body.p4m #menu{background:linear-gradient(#0000 0%,#0002 55%,#000a 100%),var(--p
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v379</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v381</div></div></div>
  <div id="pickBox"><button class="pkb" id="pk13"><b>📖 1부 ~ 3부 정주행</b><small>블록 세계의 모험 · 처음부터</small></button><button class="pkb" id="pk4"><b>🏙️ 4부부터</b><small>어나더 월드 · 도시 생존 D-100</small></button></div>
  <button class="homeb" id="mHome">🏠 처음 화면</button>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
@@ -1744,7 +1744,7 @@ function schedBoss(){const b=60/140,t=nextBar,prog=[45,46,45,43],r=prog[barN%4];
  if(barN%2===0)for(const n of[r,r+3,r+7])note(MF(n),t,b*1.4,.035,'sawtooth',true);
  if(barN%4===3)for(let i=0;i<4;i++)note(MF(r+19-i),t+b*2+i*b/2,b*.45,.03,'square',true);
  nextBar+=b*4;barN++}
-setInterval(()=>{if(!AC||AC.state!=='running')return;OUT();const ar=typeof inArena==='function'&&inArena(P.x,P.z),boss=!ar&&!pDead&&mobs.some(e=>MT[e.type].boss&&Math.hypot(e.x-P.x,e.z-P.z)<48);if(boss!==musBoss||ar!==musArena){musBoss=boss;musArena=ar;barN=0;nextBar=AC.currentTime+.08}try{crowdBed(ar,ARN.on?.075:.035)}catch(_){}MUSG.gain.setTargetAtTime(musicOn&&!PN&&!(typeof ARC!=='undefined'&&ARC&&ARC.k==='sky')?(paused?.55:boss?.9:.75):0,AC.currentTime,PN?.08:.4);if(!musicOn||PN)return;if(nextBar<AC.currentTime)nextBar=AC.currentTime+.1;while(nextBar<AC.currentTime+.6)(ar?schedArena:boss?schedBoss:schedBar)()},200);
+setInterval(()=>{if(!AC||AC.state!=='running')return;OUT();const ar=typeof inArena==='function'&&inArena(P.x,P.z),boss=!ar&&!pDead&&mobs.some(e=>MT[e.type].boss&&Math.hypot(e.x-P.x,e.z-P.z)<48);if(boss!==musBoss||ar!==musArena){musBoss=boss;musArena=ar;barN=0;nextBar=AC.currentTime+.08}try{crowdBed(ar,ARN.on?.075:.035)}catch(_){}MUSG.gain.setTargetAtTime(musicOn&&!PN&&!window.P4MUTE&&!(typeof ARC!=='undefined'&&ARC&&ARC.k==='sky')?(paused?.55:boss?.9:.75):0,AC.currentTime,PN?.08:.4);if(!musicOn||PN)return;if(nextBar<AC.currentTime)nextBar=AC.currentTime+.1;while(nextBar<AC.currentTime+.6)(ar?schedArena:boss?schedBoss:schedBar)()},200);
 /* ================= UI ================= */
 let tipT;function tip(s,ms){try{bshTip(s)}catch(_){}const el=$('tip');el.textContent=s;el.style.opacity=1;clearTimeout(tipT);tipT=setTimeout(()=>el.style.opacity=0,ms||2600)}
 let nameT;
