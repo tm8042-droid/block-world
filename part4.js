@@ -653,6 +653,7 @@ body.p4 #bPlus{visibility:visible!important;pointer-events:auto!important;displa
 #p4hud .gs{position:absolute;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:5px;background:#0008;border-radius:12px;padding:8px 10px}
 #p4hud .g{display:flex;align-items:center;gap:6px;font:700 12px sans-serif;color:#fff}#p4hud .g i{font-style:normal;width:18px;text-align:center;font:900 16px sans-serif}#p4hud .g em{font:800 11px sans-serif;font-style:normal;width:38px;color:#ddd}#p4hud .g u{text-decoration:none;font:800 11px sans-serif;width:26px;text-align:right;color:#eee}
 #p4hud .g b{display:block;width:96px;height:9px;border-radius:6px;background:#ffffff26;overflow:hidden}#p4hud .g s{display:block;height:100%;border-radius:6px;text-decoration:none;transition:width .4s}
+@media (orientation:landscape) and (max-height:600px){#p4hud .gs{top:calc(4px + env(safe-area-inset-top));gap:1px;padding:4px 8px;border-radius:9px}#p4hud .g{gap:4px;font-size:10px;line-height:13px}#p4hud .g i{width:13px;font-size:12px}#p4hud .g em{width:32px;font-size:9.5px}#p4hud .g u{width:20px;font-size:10px}#p4hud .g b{width:70px;height:6px}#p4hud .mo{font-size:11px;margin-top:0;line-height:14px}#p4hud .job{font-size:10px;line-height:13px;max-width:170px}#p4hud .job img,#p4hud .job canvas{max-height:13px}}
 #p4hud .g.low b{animation:p4b .8s infinite}@keyframes p4b{50%{box-shadow:0 0 0 2px #ff4040}}
 #p4hud .mo{font:800 13px sans-serif;color:#ffe27a;margin-top:2px}#p4hud .job{font:800 12px sans-serif;color:#9fe8ff;max-width:190px;white-space:pre-line}
 #p4hud .dd{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));background:#000a;border:2px solid #ff4a4a;border-radius:12px;padding:6px 12px;text-align:center}
@@ -1687,11 +1688,12 @@ function buildHarlem(npc){
  const CHN=new THREE.MeshLambertMaterial({map:dot(p=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++)if((x+y)%4===0||(x-y+16)%4===0)p(x,y,1,1,'#9aa0a8')}),transparent:true,alphaTest:.5,side:THREE.DoubleSide});
  const F=(a,y0,b,c,y1,d,m,o)=>PB(Math.min(a,c),y0,Math.min(b,d),Math.max(a,c),y1,Math.max(b,d),m,o);
  // 🛣️ 동부 신도로 (텐트촌 뒤 — 할렘가로 이어지는 길)
- F(44,0,-42,46,.13,26,PMt.conc,{solid:false});F(56,0,-42,58,.13,26,PMt.conc,{solid:false});F(46,0,-42,56,.05,30,PMt.asph,{solid:false});F(44,0,26,46,.13,30,PMt.asph,{solid:false});F(56,0,26,58,.13,30,PMt.asph,{solid:false});F(45.9,0,29.8,56.1,.21,30.2,PMt.asph,{solid:false});F(46.2,.13,28.4,55.8,.15,28.8,PMt.line,{solid:false});
+ F(44,0,-42,46,.13,26,PMt.conc,{solid:false});F(56,0,-42,58,.13,26,PMt.conc,{solid:false});F(46,0,-42,56,.05,30,PMt.asph,{solid:false});F(51.2,.05,25.4,55.8,.07,25.8,PMt.line,{solid:false});F(43.2,.02,30.4,43.6,.04,38.3,PMt.line,{solid:false});F(58.4,.02,38.7,58.8,.04,41.8,PMt.line,{solid:false});for(let x=46.6;x<55.6;x+=1.4)F(x,.02,38.42,x+.7,.035,38.58,lam({color:0xf2c230}),{solid:false});
+ trafficSignals();
  F(45.9,0,-42,46.1,.2,26,M.white,{solid:false});F(55.9,0,-42,56.1,.2,26,M.white,{solid:false});
  for(let z=-40;z<26;z+=4)F(50.92,.05,z,51.08,.07,z+2,lam({color:0xf2c230}),{solid:false});
  for(let x=46.4;x<55.6;x+=1)F(x,.05,-3.6,x+.5,.075,-.4,PMt.line,{solid:false});
- for(let z=-36;z<26;z+=12){F(57.2,0,z-.1,57.4,6,z+.1,M.steel,{solid:false});F(55.8,5.9,z-.1,57.4,6.05,z+.1,M.steel,{solid:false});F(55.6,5.7,z-.3,56.2,5.9,z+.3,new THREE.MeshBasicMaterial({color:0xfff2d0}),{solid:false})}
+ for(let z=-36;z<20;z+=12){F(57.2,0,z-.1,57.4,6,z+.1,M.steel,{solid:false});F(55.8,5.9,z-.1,57.4,6.05,z+.1,M.steel,{solid:false});F(55.6,5.7,z-.3,56.2,5.9,z+.3,new THREE.MeshBasicMaterial({color:0xfff2d0}),{solid:false})}
  PS('동부 신도로',"→ 할렘가 (출입 주의)",45.2,3.2,-4,Math.PI/2,2.6,.7,'#2a6a3a','#ffffff');F(44.4,0,-4.1,44.6,3,-3.9,M.steel,{solid:false});
  // 🌆 도로가 세계 밖으로 이어지는 원경 (북쪽 신도로 · 동쪽 할렘 거리)
  harlemFar(F,BRK,GRF,HG);
@@ -1783,6 +1785,29 @@ function harlemGate(talk){const h=hzS(),d=dayIdx(),bs=S.pz.bs||{},G=['🕶️','
  say(NP.hl1,[[...G,talk?'뭘 봐? 여긴 할렘이다. 경찰도 못 들어오는 곳이지. 들어가려면 통행세 500원.':'어이 어이, 거기 멈춰! 처음 보는 얼굴인데… 할렘에 들어오려면 통행세 500원이다.',ch]])}
 function hzThug(x,z,nm,hp){if(DF)return;const g=mkPerson({skin:0xd8a27a,hair:[0x111111,0xd0a020,0x8a2a2a][Math.random()*3|0],top:[0x2a2a2a,0x3a1a1a,0x1a2a3a][Math.random()*3|0],topStyle:'hood',bot:0x2a2a3a,shoe:0x111111});PZ.add(g);const ww=iconTag('❗');ww.position.y=2.5;ww.visible=false;g.add(ww);
  DF={g,c:null,x,z,ry:0,hp:hp||5,atk:.9,wind:0,ph:0,warn:ww,nm:nm||'할렘 양아치',kind:'thug',hz:1};sfx('busted');B.tip(`👊 ${nm||'할렘 양아치'}: “좋아, 맛 좀 봐라!”`,1800)}
+// 🚦 v376: 동부 신도로 교차로 신호등 — A: 중앙로 직진·좌회전(←) 14초 · 황 2초 · B: 신도로 8초 · 황 2초
+const SIG={t:0,L:[]};
+function sigPh(){const t=SIG.t%26;return t<14?'A':t<16?'Ay':t<24?'B':'By'}
+function trafficSignals(){const on={r:0xff3a2a,y:0xffc020,a:0x3aff6a,g:0x3aff6a},arT=cvTex(32,32,(c,W,H)=>{c.fillStyle='#000';c.fillRect(0,0,W,H);c.fillStyle='#fff';c.beginPath();c.moveTo(5,16);c.lineTo(15,7);c.lineTo(15,12);c.lineTo(27,12);c.lineTo(27,20);c.lineTo(15,20);c.lineTo(15,25);c.closePath();c.fill()});
+ const head=(x,y,z,ry,grp,arrow)=>{const g=new THREE.Group();g.position.set(X(x),y,z);g.rotation.y=ry;g.userData.dyn=1;const ks=arrow?['r','y','a','g']:['r','y','g'],w=ks.length*.42+.14;
+  const hb=new THREE.Mesh(new THREE.BoxGeometry(w,.5,.32),lam({color:0x1e1e22}));g.add(hb);const vis=new THREE.Mesh(new THREE.BoxGeometry(w,.08,.3),lam({color:0x1e1e22}));vis.position.set(0,.29,.12);g.add(vis);const L={grp};
+  ks.forEach((k,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.32,.32,.04),new THREE.MeshBasicMaterial({color:0x2a2a2a,map:k==='a'?arT:null}));m.position.set(-w/2+.28+i*.42,0,.17);g.add(m);L[k]=m});PZ.add(g);SIG.L.push(L)};
+ const pole=(x,z,ax,az,len)=>{PB(x-.13,0,z-.13,x+.13,6.2,z+.13,M.steel);const x1=x+ax*len,z1=z+az*len;PB(Math.min(x,x1)-.08,5.9,Math.min(z,z1)-.08,Math.max(x,x1)+.08,6.06,Math.max(z,z1)+.08,M.steel,{solid:false})};
+ pole(58.4,43,0,-1,7.6);head(58.4,5.6,36.6,-Math.PI/2,'A',1);head(58.4,5.6,39.4,-Math.PI/2,'A',1);   // 동쪽으로 가는 차 (← 좌회전 = 신도로)
+ pole(44.6,29.4,0,1,11.4);head(44.6,5.6,40.2,Math.PI/2,'A',0);                                       // 서쪽으로 가는 차
+ pole(55.8,43.4,-1,0,4.6);head(53.6,5.6,43.4,Math.PI,'B',1);                                         // 신도로에서 내려오는 차
+}
+function sigTick(dt){SIG.t+=dt;const ph=sigPh();for(const L of SIG.L){const A=L.grp==='A',st=A?(ph==='A'?'g':ph==='Ay'?'y':'r'):(ph==='B'?'g':ph==='By'?'y':'r');
+  const set=(k,v)=>{if(L[k])L[k].material.color.setHex(v?({r:0xff3a2a,y:0xffc020,a:0xffffff,g:0x3aff6a})[k]:(k==='a'?0x333333:0x2a2a2a))};set('r',st==='r');set('y',st==='y');set('g',st==='g');set('a',st==='g')}}
+// 🚗 교차로 회전 차량: 동쪽행 차가 ←좌회전해 신도로(북쪽)로, 신도로에서 내려온 차는 좌회전해 동쪽행으로 합류
+const bz=(a,b,c,t)=>(1-t)*(1-t)*a+2*(1-t)*t*b+t*t*c;
+function turnTick(c,dt){const ph=sigPh();
+ if(c.mode==='L'){c.tt+=dt*Math.max(c.v,4)/(X(48.6)-c.x0+6);const t=Math.min(1,c.tt),x=bz(c.x0,X(48.6),X(48.6),t),z=bz(36.8,36.8,31.5,t),x2=bz(c.x0,X(48.6),X(48.6),Math.min(1,t+.02)),z2=bz(36.8,36.8,31.5,Math.min(1,t+.02));c.x=x;c.z=z;c.ry=Math.atan2(x2-x,z2-z)||c.ry;if(t>=1){c.mode='N';c.ry=Math.PI}}
+ else if(c.mode==='N'){c.v+=(c.sp-c.v)*Math.min(1,dt);c.z-=c.v*dt;if(c.z<-62){c.mode='S';c.x=X(53.6);c.z=-62-Math.random()*40;c.ry=0;c.v=c.sp}}
+ else if(c.mode==='S'){const fr=c.z+c.len/2;let stop=ph!=='B'&&fr>22.6&&fr<25.6;for(const o of pCars)if(o!==c&&o.mode==='S'){const a=o.z-c.z;if(a>0&&a<(o.len+c.len)/2+2.2)stop=true}if(Math.abs(pl.x-c.x)<1.6&&pl.z-c.z>0&&pl.z-c.z<c.len/2+4&&pl.y<1.5)stop=true;
+  c.v+=((stop?0:c.sp*.8)-c.v)*Math.min(1,dt*(stop?4:1.2));c.z+=c.v*dt;if(c.z>=26.6){c.mode='R';c.tt=0}}
+ else if(c.mode==='R'){c.tt+=dt*Math.max(c.v,4)/10;const t=Math.min(1,c.tt),P=t2=>[bz(X(53.6),X(53.6),X(60),t2),bz(26.6,36.8,36.8,t2)],[x,z]=P(t),[x2,z2]=P(Math.min(1,t+.02));c.x=x;c.z=z;c.ry=Math.atan2(x2-x,z2-z)||c.ry;if(t>=1){c.mode=null;c.z=36.8;c.dir=1;c.turn=0}}
+ c.m.position.set(c.x,0,c.z);c.m.rotation.y=c.ry;c.m.visible=true}
 function hrNpc(n,dt,h){const d=dayIdx();n.here=n.koDay!==d&&(n.id==='hr4'?h>=6&&h<20:n.id==='hr6'?(h>=17||h<3):true);
  if(n.id==='hr5'){n.poseP=FLOORSIT;return}if(!n.route||!n.here||n.talking)return;const[tx,tz]=n.route[n.ri],dx=tx-n.x,dz=tz-n.z,dd=Math.hypot(dx,dz);
  if(dd<.4){n.ri=(n.ri+1)%n.route.length;n.wait=1+Math.random()*3}if(n.wait>0){n.wait-=dt;return}const sp=n.id==='hr4'?.8:1.25;n.x+=dx/dd*sp*dt;n.z+=dz/dd*sp*dt;n.ry=lerpAng(n.ry,Math.atan2(dx,dz),Math.min(1,dt*5));n.walk=1}
@@ -1855,10 +1880,10 @@ function buildPlaza(){if(pzBuilt)return;pzBuilt=true;S.pz=S.pz||{};PZ=new THREE.
  { const F=(a,y0,b,c,y1,d,m)=>PB(Math.min(a,c),y0,Math.min(b,d),Math.max(a,c),y1,Math.max(b,d),m,{solid:false}),Y=lam({color:0xf2c230}),LH=new THREE.MeshBasicMaterial({color:0xfff6d8}),FM=[PMt.fac,PMt.fac2,PMt.fac,PMt.fac2],rr=(i,k)=>{const h=Math.sin(i*127.1+k*311.7+57)*43758.5453;return h-Math.floor(h)};
   const AW=[0xc8323a,0x2d6fb7,0x3a7a4a,0xf2a23a,0x6a3a8a,0x2a2f3a],SG=['카페','약국','분식','PC방','부동산','꽃집','안경','치킨','은행','빵집','세탁소','미용실'];let si=0;
   for(const s of[-1,1]){const L=s*44,R0=s*300;
-   F(s*60,-.5,30,R0,0,42,PMt.asph);F(L,0,26,R0,.12,30,PMt.conc);F(L,0,42,R0,.12,50,PMt.conc);F(s*60,0,50,R0,.12,52,PMt.conc);
+   F(s*60,-.5,30,R0,0,42,PMt.asph);if(s>0){F(44,0,26,46,.12,30,PMt.conc);F(56,0,26,R0,.12,30,PMt.conc);F(44,-.5,26,58,.02,30,PMt.asph)}else F(L,0,26,R0,.12,30,PMt.conc);F(L,0,42,R0,.12,50,PMt.conc);F(s*60,0,50,R0,.12,52,PMt.conc);
    F(s>0?56:L,.12,29.9,R0,.2,30.1,M.white);F(L,.12,41.9,R0,.2,42.1,M.white);for(let x=42;x<300;x+=4)F(s*x,.01,38.42,s*(x+2),.02,38.58,Y);
    for(const cx of[110,190,262]){for(let z=30.5;z<41.6;z+=1)F(s*(cx-3),.01,z,s*(cx+3),.025,z+.5,PMt.line)}
-   for(let x=52;x<300;x+=18)for(const[z0,z1]of[[27.2,27.4],[48.6,48.8]]){F(s*x-.08,0,z0,s*x+.08,6,z1,M.steel);const zz=z0<40?27.3:48.7,dz=z0<40?1.4:-1.4;F(s*x-.08,5.9,zz,s*x+.08,6.05,zz+dz,M.steel);F(s*x-.25,5.7,zz+dz-.3,s*x+.25,5.9,zz+dz+.3,LH)}
+   for(let x=52;x<300;x+=18)for(const[z0,z1]of[[27.2,27.4],[48.6,48.8]]){if(s>0&&x<58&&z0<40)continue;F(s*x-.08,0,z0,s*x+.08,6,z1,M.steel);const zz=z0<40?27.3:48.7,dz=z0<40?1.4:-1.4;F(s*x-.08,5.9,zz,s*x+.08,6.05,zz+dz,M.steel);F(s*x-.25,5.7,zz+dz-.3,s*x+.25,5.9,zz+dz+.3,LH)}
    for(let x=61;x<300;x+=24){for(const z of[28,47.2]){F(s*x-.25,0,z-.25,s*x+.25,2.2,z+.25,M.wood);F(s*x-1.1,2.2,z-1.1,s*x+1.1,4,z+1.1,PMt.leaf);F(s*x-.7,4,z-.7,s*x+.7,4.8,z+.7,PMt.leaf)}}
    for(const side of[0,1]){let x=46,i=side*100+(s>0?0:500);while(x<300){const w=10+rr(i,1)*14,dep=14+rr(i,2)*16,h=(x<80?16:12)+rr(i,3)*(x>150?50:32),m=FM[(rr(i,4)*4)|0],z0=side?50:26-dep,z1=side?50+dep:26,xa=s*x,xb=s*(x+w);
      if(!(s>0&&x<122&&side===0)&&!(s<0&&x<60&&side===0)){F(xa,0,z0,xb,h,z1,m);F(xa+s*.6,h,z0+.6,xb-s*.6,h+.6,z1-.6,M.steel);
@@ -2773,9 +2798,12 @@ function shopTick(){for(const sp of SHOP2){const o=shopOpen(sp);if(sp.kg)sp.kg.v
 function shopDoors(dt){for(const sp of SHOP2){if(!sp.doors)continue;const o=shopOpen(sp),nd=Math.hypot(pl.x-X(sp.door),pl.z-50)<3.2&&!DRV,tg=(o||pl.z>50.1)&&nd?.82:0;
   for(const d of sp.doors){const c=(d.userData.o||0)+(tg-(d.userData.o||0))*Math.min(1,dt*7);d.userData.o=c;d.position.x=d.userData.x0+d.userData.dir*c;if(d.userData.sol)d.userData.sol.off=c>.6}
   if(nd&&!o&&pl.z<50&&!sp.tp){sp.tp=1;B.tip(`🔒 ${sp.n} — 문이 잠겨 있어요 · 영업시간 ${sp.hr}`,1800)}if(!nd)sp.tp=0;if(nd&&o&&!sp.snd){sp.snd=1;nz(.3,700,500,1,.03)}if(!nd)sp.snd=0}}
-function carTick(dt){
- for(const c of pCars){const ahead=(pl.x-c.x)*c.dir,front=c.len/2+5,inLane=Math.abs(pl.z-c.z)<1.7&&ahead>0&&ahead<front+(DRV?3:0)&&pl.y<1.5;let blocked=inLane||c.hold;
-  for(const o of pCars)if(o!==c&&o.z===c.z){const a=(o.x-c.x)*c.dir;if(a>0&&a<(o.len+c.len)/2+2.2)blocked=true}
+function carTick(dt){sigTick(dt);const ph=sigPh();
+ for(const c of pCars){if(c.mode){turnTick(c,dt);continue}
+  if(c.dir>0&&!c.tdec&&c.x>X(10)&&c.x<X(30)){c.tdec=1;c.turn=c.len<6&&Math.random()<.45}if(c.x<X(0)||c.x>X(70))c.tdec=0;
+  const fr0=c.x+c.dir*c.len/2,red=ph!=='A'&&(c.dir>0?fr0>X(35)&&fr0<X(43.2):fr0<X(67)&&fr0>X(58.8));
+  if(c.dir>0&&c.turn&&!red&&fr0>=X(43.5)&&c.x<X(46)){c.mode='L';c.tt=0;c.x0=c.x;c.v=Math.max(c.v,4);turnTick(c,dt);continue}const ahead=(pl.x-c.x)*c.dir,front=c.len/2+5,inLane=Math.abs(pl.z-c.z)<1.7&&ahead>0&&ahead<front+(DRV?3:0)&&pl.y<1.5;let blocked=inLane||c.hold||red;
+  for(const o of pCars)if(o!==c&&!o.mode&&o.z===c.z){const a=(o.x-c.x)*c.dir;if(a>0&&a<(o.len+c.len)/2+2.2)blocked=true}
   if(POL&&polCar.g.visible&&Math.abs(polCar.g.position.z-c.z)<1.8){const a=(polCar.g.position.x-c.x)*c.dir;if(a>0&&a<c.len/2+5)blocked=true}
   c.v+=((blocked?0:c.sp)-c.v)*Math.min(1,dt*(blocked?4:1.2));c.x+=c.v*c.dir*dt;if(c.x>X(250))c.x=X(-250);if(c.x<X(-250))c.x=X(250);c.m.position.set(c.x,0,c.z);c.m.rotation.y=c.dir>0?Math.PI/2:-Math.PI/2;c.m.visible=Math.abs(c.x-OX)<249;
   if(inLane&&c.v<1){c.bt+=dt;if(c.bt>1&&!c.honk){c.honk=1;B.tone('square',420,420,.25,.04);B.tone('square',420,420,.25,.04,.35)}if(c.bt>2.6&&!c.cursed){c.cursed=1;c.angry=Math.max(c.angry||0,1);B.tone('square',380,380,.5,.05);B.tip(CURSE[Math.random()*CURSE.length|0]+(DRV?'':' — 비켜 주거나, 운전석으로 가서 X로 따질 수도 있어요'),3000);if(!c.bub){c.bub=iconTag('🤬');c.bub.scale.set(.9,.9,1);c.bub.position.set(0,c.len>6?3.9:2.4,0);c.m.add(c.bub)}c.bub.visible=true}}
@@ -2977,7 +3005,7 @@ P4.prevRender=function(dt,x,y,w,h){try{if(!S)S=loadS();const R=B.renderer;
  PV.t+=dt;PV.av.rotation.y=Math.sin(PV.t*.6)*.6;setPose(PV.av.userData,walkPose(0,false,false,PV.t),1);
  PV.cm.aspect=w/h;PV.cm.updateProjectionMatrix();R.setScissorTest(true);R.setScissor(x,innerHeight-y-h,w,h);R.setViewport(x,innerHeight-y-h,w,h);R.clearDepth();R.render(PV.sc,PV.cm);R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight)}catch(e){console.error(e)}};
 P4.dbg=()=>pl;P4.S=()=>S;P4.NP=NP;P4.EXT=EXT;P4.dbg2=()=>({SW:SW.map(s=>[s.x|0,s.z|0,s.hp]),fading,TRK,AGS:AGS.map(a=>[a.st,a.x|0,a.z|0,a.hp]),DF:DF&&{hp:DF.hp,nm:DF.nm},CMB:CMB.n,guard:pl.guard,PW:PW.length,thug:PW.some(w=>w.thug)});P4.T2={spawnSwat,policeDuel,addWanted,gameOver,spawnAgents,thugFight,addWalker,startTruck:()=>{S.pz.trkDay=-9;S.t=Math.floor(S.t/1440)*1440+181}};P4.TW=TW;P4.drv=()=>DRV&&{sp:DRV.sp,x:DRV.x};P4.T={enterPlaza:(s)=>enterPlaza(s),addItem:(k,n,q)=>addItem(k,n,q),setZL:()=>setZL(),equipHand:(s,k)=>equipHand(s,k),openBag:()=>openBag(),pzSky:()=>pzSky(),gotClue:(i,m)=>gotClue(i,m),setBase:(k,m)=>setBase(k,m),zone1End:b=>zone1End(b),fridgeUse:()=>fridgeUse(),litterDrop:()=>litterDrop(),releaseJail:()=>releaseJail(),bell:()=>bell(),spawnTrash:()=>spawnTrash(),giveID:n=>giveID(n),talkLF:n=>talkLF(n),stealShop:()=>stealShop(),vaultTry:()=>vaultTry(),pickFail:()=>pickFail(),setPick:(e)=>{pick={e,t:0,gw:.2,c:.5,sp:1}},tapDrink,setTDoor,trashCanF:trashCan,ticketPuzzle,settle,lostGame,askBoxST,takeMop,lostWin,giveGP,startClean,finishClean,startBox,boxPick,deliverBox,gate,stageClear,vaultTry,caught,addItem,has,talkLF,talkGP,talkMN,talkST,startChase,pickStart,pickRelease,trashCan,doorUse,drawer,say,dlgNext,get near(){return near},get dlg(){return dlg},get trash(){return trashMesh}};
-P4.sc=()=>scene;P4.dbgT=()=>({cl:S.cleared,fading,dlgN:dlgN?(dlgN.id||1):0,zone:S.zone,tr:typeof trBusy!=="undefined"?trBusy:null});P4.shopGame=n=>shopGame(n);P4.RG=()=>RG;P4.CS={cjPick,cjDrop,digSpot,talkCF,talkDS,talkGP,mealUse,sleepAt};P4.inSolid=(x,y,z)=>inSolid(x,y,z);P4.dbgF=()=>({inF:inFight(),act:pl.act&&pl.act.k,pose:pl.pose,fading,guard:pl.guard,ask:askEl&&!askEl.hidden});P4.near=()=>near&&near.label;P4.T4={inHarlem,harlemTick,hzS,startPol:m=>startPol(m),get POL(){return POL},get DF(){return DF},HZ,get av(){return av},paintSkin,get LB(){return LB},inLobby,wearToggle,clothShop,talkSJ,lobbyTick,suited,useHand,swingWp,jailSwat,defeat,hands,syncHands,spawnSwat,addItem,has,pursueSet,pursueTick,get SWS(){return SWS},gate,crimeGate,exitPlaza,enterPlaza,stStarTick};P4.T3={PW,AGS,agentHit,pl,bossStart,bullyKO,bullyPolice,bullyFree,grabStart,struggle,bsTick,GR,get DF(){return DF},get held(){return pl.held},poDoor:()=>poDoor,bossWin};
+P4.sc=()=>scene;P4.dbgT=()=>({cl:S.cleared,fading,dlgN:dlgN?(dlgN.id||1):0,zone:S.zone,tr:typeof trBusy!=="undefined"?trBusy:null});P4.shopGame=n=>shopGame(n);P4.RG=()=>RG;P4.CS={cjPick,cjDrop,digSpot,talkCF,talkDS,talkGP,mealUse,sleepAt};P4.inSolid=(x,y,z)=>inSolid(x,y,z);P4.dbgF=()=>({inF:inFight(),act:pl.act&&pl.act.k,pose:pl.pose,fading,guard:pl.guard,ask:askEl&&!askEl.hidden});P4.near=()=>near&&near.label;P4.T4={get PC(){return pCars},carTick,sigPh,SIG,inHarlem,harlemTick,hzS,startPol:m=>startPol(m),get POL(){return POL},get DF(){return DF},HZ,get av(){return av},paintSkin,get LB(){return LB},inLobby,wearToggle,clothShop,talkSJ,lobbyTick,suited,useHand,swingWp,jailSwat,defeat,hands,syncHands,spawnSwat,addItem,has,pursueSet,pursueTick,get SWS(){return SWS},gate,crimeGate,exitPlaza,enterPlaza,stStarTick};P4.T3={PW,AGS,agentHit,pl,bossStart,bullyKO,bullyPolice,bullyFree,grabStart,struggle,bsTick,GR,get DF(){return DF},get held(){return pl.held},poDoor:()=>poDoor,bossWin};
 P4.busy=()=>!!document.querySelector('.p4mini')||bagOpen||(askEl&&!askEl.hidden)||(dlg&&!dlg.hidden)||($('p4mg')&&!$('p4mg').hidden)||fading;
 
 /* ================= 진입 · 프레임 ================= */
