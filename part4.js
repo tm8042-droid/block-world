@@ -3148,8 +3148,15 @@ function mealUse(){const m=S.t%1440;if(m<690||m>=780){B.tip('🍲 무료 급식�
  if(!addItem('gukbap',1,true)){S.pz.mealDay=null;B.tip('🎒 가방이 꽉 찼어요 — 자리를 비우고 다시 받아요',1800);return}sfx('item');B.tip('🍲 따끈한 국밥 한 그릇을 받았어요! 가방(🍽️ 음식)에 넣었어요 — 배고플 때 꺼내 먹어요',2600);setBase('food','무료 급식소 이용법을 알았어요');saveS()}
 
 /* --- 편의점 · 수아 --- */
-function talkSua(n){const G=['🏪','점장 수아'],h=hourNow(),d=dayIdx(),q=S.pz,ch=[];
- if(q.workDay===d)ch.push(['🎵 진열 알바 할게요',()=>say(n,[[...G,'오늘 알바는 이미 했잖아요~ 진열대 아직 반짝반짝해요. 내일 다시 와 줘요! (자정이 지나면 다시 할 수 있어요)']])]);else ch.push([h>=21||h<2?'🌙 야간 진열 알바 할게요 (리듬게임 · 폐기 도시락)':'🎵 진열 알바 할게요 (리듬게임 · 하루 1회)',()=>shopGame(h>=21||h<2)]);
+// 🕘 v399: 진열 알바 하루 3교대 — 오전 06~12 · 오후 12~20 · 야간 20~02
+const RG_SHIFT={m:['☀️ 오전','06~12시'],a:['🌤️ 오후','12~20시'],n:['🌙 야간','20~02시']};
+function rgShift(){const h=hourNow();return h>=6&&h<12?'m':h>=12&&h<20?'a':(h>=20||h<2)?'n':null}
+function rgShiftDay(){return dayIdx()-(hourNow()<6?1:0)}
+let RG_CUR=null;function rgShiftDone(){const q=S.pz,d=RG_CUR?RG_CUR[1]:rgShiftDay(),k=RG_CUR?RG_CUR[0]:(rgShift()||'n');if(!q.workS||q.workS.d!==d)q.workS={d};q.workS[k]=1}
+function talkSua(n){const G=['🏪','점장 수아'],h=hourNow(),d=rgShiftDay(),q=S.pz,ch=[],k=rgShift(),W=q.workS&&q.workS.d===d?q.workS:{},left=['m','a','n'].filter(x=>!W[x]).map(x=>RG_SHIFT[x][0]).join(' · ')||'없음';
+ if(!k)ch.push(['🎵 진열 알바 할게요',()=>say(n,[[...G,'새벽엔 물건이 안 들어와요~ 오전 6시부터 오전 타임이에요. (오전 06~12 · 오후 12~20 · 야간 20~02)']])]);
+ else if(W[k])ch.push([`🎵 진열 알바 할게요 (${RG_SHIFT[k][0]} 완료)`,()=>say(n,[[...G,`${RG_SHIFT[k][0]} 타임은 이미 끝냈어요! 다음 타임에 와 줘요~ (오늘 남은 타임: ${left})`]])]);
+ else ch.push([`${RG_SHIFT[k][0]} 진열 알바 할게요 (${RG_SHIFT[k][1]} · 리듬게임${k==='n'?' · 폐기 도시락':''})`,()=>{RG_CUR=[k,d];shopGame(k==='n')}]);
  ch.push(['🛒 물건 사기',()=>shopBuy()]);ch.push(['안녕히 계세요',null]);
  say(n,[[...G,q.sua0?(h>=21||h<2?'…밤샘 근무는 지옥이야. 손 좀 빌려줄래요?':'어서 오세요~ (하품)'):'어서 오세… 어, 그 차림은 뭐예요? …알바생이 갑자기 그만둬서 죽겠는데, 혹시 일할래요?',ch]]);q.sua0=1;saveS()}
 function shopBuy(){if(wanted()>=2){say(NP.sa,[['🏪','점장 수아','…미안해요. 수배 중인 사람한테는 못 팔아요. 사장님한테 혼나요.']]);return}const up=dayIdx()>=10?1.2:1,P=k=>Math.round({water:900,onigiri:1100,bread:1300}[k]*up/10)*10;say(NP.sa,[['🏪','점장 수아',up>1?'요즘 사재기 때문에 가격이 좀 올랐어요… 미안해요.':'뭐 드릴까요?',[...['water','onigiri','bread'].map(k=>[`${ITEMS[k].ic} ${ITEMS[k].n} ${P(k).toLocaleString()}원`,()=>{if(S.money<P(k)){B.tip('💰 돈이 모자라요',1400);return}if(addItem(k,1,true)){S.money-=P(k);drawBar();saveS()}}]),...(has('umb')?[]:[['☂️ 우산 1,500원',()=>{if(S.money<1500){B.tip('💰 돈이 모자라요',1400);return}S.money-=1500;addItem('umb',1,true);getPop('☂️','우산','가방 🔧도구에서 손에 들어요');saveS()}]]),['그만두기',null]]]])}
@@ -3313,7 +3320,7 @@ function shopGame(night,retry){if(RG)return;const ac=B.ac,out=B.out&&B.out(),wN=
   const win=SES.clear>0,bonus=SES.clear>=5?Math.round(SES.pay*.2/10)*10:0,pay=SES.pay+bonus,N=SES.good+SES.ok+SES.miss,acc=N?Math.round((SES.good+SES.ok*.6)/N*100):0;
   $q('.rgw').innerHTML=`<div class="rgres"><h3>${win?`🎉 ${SES.clear}곡 클리어!`:'😵 진열대가 엉망…'}</h3><p>좋아 ${SES.good} · 괜찮아 ${SES.ok} · 놓침 ${SES.miss} · 최대 ${SES.maxC}콤보 · 정확도 ${acc}%</p><p class="big">${win?`💰 ${pay.toLocaleString()}원${bonus?` <small>(5곡 이상 보너스 +${bonus.toLocaleString()})</small>`:''}${night?' + 폐기 도시락':''}`:retry?'오늘 일당은 없어요':'수아: “한 번만 더 해 볼래요? 처음엔 다 그래요!”'}</p><p class="rghint">곡마다 게이지 70 이상으로 끝내면 다음 곡으로! 많이 넘길수록 일당 UP</p>${!win&&!retry?'<button class="rgre">🔁 한 번 더 도전</button> ':''}<button class="rgok">${!win&&!retry?'포기하기':'확인'}</button></div>`;
   const rb=$q('.rgre');if(rb)rb.onclick=e=>{e.stopPropagation();el.remove();shopGame(night,1)};
-  S.pz.workDay=dayIdx();if(win){S.pz.workN=(S.pz.workN||0)+1;S.money+=pay;S.sk.work+=8+SES.clear*3;if(night)addItem('lunch',1,true);setBase('income','편의점 알바 자리를 얻었어요');if(night)setBase('food','폐기 도시락을 챙겨 주는 사람이 생겼어요');drawBar()}saveS();
+  S.pz.workDay=dayIdx();rgShiftDone();if(win){S.pz.workN=(S.pz.workN||0)+1;S.money+=pay;S.sk.work+=8+SES.clear*3;if(night)addItem('lunch',1,true);setBase('income','편의점 알바 자리를 얻었어요');if(night)setBase('food','폐기 도시락을 챙겨 주는 사람이 생겼어요');drawBar()}saveS();
   $q('.rgok').onclick=e=>{e.stopPropagation();el.remove();say(NP.sa,[['🏪','점장 수아',win?(SES.clear>=5?`${SES.clear}곡?! 진열의 신이에요! ${pay.toLocaleString()}원 받아요~`:night?`살았다… ${pay.toLocaleString()}원이랑 폐기 도시락이에요. 유통기한 1시간 남았어요, 쉿.`:`${SES.clear}곡이나! ${pay.toLocaleString()}원이요. 내일도 부탁해요~`):`음료 칸에 과자가 섞였잖아요! 오늘 일당은 없어요. 내일 다시 해 봐요.`]])}}
  gaugeAdd(0);playSong(0)}
 
