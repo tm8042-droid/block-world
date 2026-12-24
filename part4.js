@@ -2548,7 +2548,7 @@ function htElevOK(E){return E.fl===1?(HT.stage===2||HT.stage===5):(HT.stage===4|
 function htElevGo(E){if(fading||E.busy)return;if(GR.length||HT.pend>0||!htElevOK(E)){B.tip('🔒 엘리베이터가 잠겨 있어요 — 이 층 똘마니를 다 정리해야 움직여요',1800);B.tone('square',180,140,.15,.05);return}
  E.busy=1;E.open=1;goFx(false);B.tone('sine',1320,1320,.18,.06);B.tone('sine',1050,1050,.3,.06,.2);setTimeout(()=>{nz(.6,300,120,2,.03);htFloor(E.fl);setTimeout(()=>{E.open=0;E.busy=0},700)},900)}
 // 🏗️ v402: 3스테이지 지하차도 공사장 — 지상(현장사무소) · B-1 자재 야적장 · B-2 터널 공사구간 · B-3 철문
-const CS={in:false,G:null,Y:300,rooms:[{k:'g',nm:'지상 · 현장사무소',x0:0,x1:32,z0:-104,z1:-80},{k:'b1',nm:'B-1 자재 야적장',x0:40,x1:72,z0:-104,z1:-80},{k:'b2',nm:'B-2 터널 공사구간',x0:80,x1:124,z0:-98,z1:-86}]};
+const CS={in:false,G:null,Y:300,rooms:[{k:'g',nm:'지하차도 노면 · 현장사무소',x0:0,x1:32,z0:-104,z1:-80},{k:'b1',nm:'B-1 자재 야적장',x0:40,x1:72,z0:-104,z1:-80},{k:'b2',nm:'B-2 터널 공사구간',x0:80,x1:124,z0:-98,z1:-86}]};
 function csRoomAt(x,z){const lx=x-OX;for(const r of CS.rooms)if(lx>r.x0-.5&&lx<r.x1+.5&&z>r.z0-.5&&z<r.z1+.5)return r;return null}
 function buildSite(){const Y=CS.Y,G=new THREE.Group();G.userData.dyn=1;G.visible=false;PZ.add(G);CS.G=G;const L=[],bx=(w,h,d,c,x,y,z)=>L.push([w,h,d,c,X(x),y,z]);const sol=(a,b,c,d,e,f)=>{PB(a,b,c,d,e,f,M.dark,{dyn:1}).visible=false};
  const room=(r,floor,wall,roof,h)=>{const cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2,w=r.x1-r.x0,d=r.z1-r.z0;bx(w,.4,d,floor,cx,Y-.2,cz);if(roof!=null)bx(w,.4,d,roof,cx,Y+h+.2,cz);
@@ -2562,23 +2562,58 @@ function buildSite(){const Y=CS.Y,G=new THREE.Group();G.userData.dyn=1;G.visible
  bx(3,1.8,.12,0xf2f2f2,15,Y+1.9,-103.7);bx(3.1,.1,.14,0x8a8f99,15,Y+.95,-103.7);for(let i=0;i<4;i++)bx(.9+(i%2)*.6,.06,.02,[0x2a4ab8,0xc8323a,0x2a8a4a,0x2a2a2a][i],14+i*.5,Y+1.5+i*.3,-103.62);
  for(let i=0;i<9;i++)bx(.9,.35,.6,0xd8d0b8,23+(i%3)*1,Y+.18+((i/3)|0)*.36,-100);sol(22.4,Y,-100.4,25.6,Y+1.1,-99.6);
  for(let i=0;i<6;i++)bx(4,.12,.12,0x7a4a2a,26,Y+.1+i*.13,-95+((i%2)*.14));
- bx(2.6,3,2.6,0xe8b62a,29,Y+1.5,-102);bx(2.2,2.6,.1,0x1a1a1e,29,Y+1.3,-100.68);bx(2.7,.2,2.7,0x2a2a2a,29,Y+3.1,-102);
  bx(1.2,2.4,1.2,0x2a8a4a,30.6,Y+1.2,-84);
- G.add(sign('⬇ B-1','작업 리프트',X(29),Y+3.6,-100.6,0,2.2,.6,'#1a1a1e','#ffd23a'));G.add(sign('현장사무소','제로 지하차도 보수공사',X(6),Y+3.6,-95.5,0,4,.8,'#f2f2f2','#1e4e86'));G.add(sign('안전제일','SAFETY FIRST',X(20),Y+2.6,-103.75,0,3,.8,'#2a8a4a','#ffffff'));G.add(sign('🚪 정문','나가기',X(16),Y+2.8,-80.3,Math.PI,2.4,.6,'#1a1a1e','#ffffff'));
+ G.add(sign('⬇ B-1 자재 야적장','공사용 호이스트',X(29),Y+3.9,-100.45,0,2.6,.6,'#1a1a1e','#ffd23a'));G.add(sign('현장사무소','제로 지하차도 보수공사',X(6),Y+3.6,-95.5,0,4,.8,'#f2f2f2','#1e4e86'));G.add(sign('안전제일','SAFETY FIRST',X(20),Y+2.6,-103.75,0,3,.8,'#2a8a4a','#ffffff'));G.add(sign('🚪 정문','나가기',X(16),Y+2.8,-80.3,Math.PI,2.4,.6,'#1a1a1e','#ffffff'));
  // ── B-1: 콘크리트 기둥 · 팔레트 · 지게차 ──
  room(R1,0x6a6a6a,0x5a5e62,0x3a3e42,5);for(const x of[48,56,64])for(const z of[-98,-88]){bx(1,5,1,0x8a8a8a,x,Y+2.5,z);sol(x-.5,Y,z-.5,x+.5,Y+5,z+.5)}
  for(const[x,z,n]of[[44,-100,3],[52,-101,2],[60,-100,4],[67,-92,3],[44,-90,2]]){for(let i=0;i<n;i++){bx(2,.2,2,0x9a6a3a,x,Y+.1+i*.7,z);bx(1.8,.5,1.8,i%2?0xd8d0b8:0x8a8f99,x,Y+.45+i*.7,z)}sol(x-1,Y,z-1,x+1,Y+n*.7,z+1)}
  bx(1.6,1.2,2.6,0xe8b62a,52,Y+.8,-86);bx(1.4,1,1.2,0x2a2a2a,52,Y+1.9,-86.4);bx(.1,2.6,.1,0x2a2a2a,51.5,Y+1.3,-84.6);bx(.1,2.6,.1,0x2a2a2a,52.5,Y+1.3,-84.6);bx(1,.08,1,0x8a8f99,52,Y+.2,-84.2);sol(51.2,Y,-87.3,52.8,Y+2.4,-84);
- bx(2.6,3,2.6,0xe8b62a,42,Y+1.5,-82);bx(2.6,3,2.6,0xe8b62a,70,Y+1.5,-102);
- G.add(sign('⬆ 지상','작업 리프트',X(42),Y+3.6,-83.3,Math.PI,2.2,.6,'#1a1a1e','#ffd23a'));G.add(sign('⬇ B-2','작업 리프트',X(70),Y+3.6,-100.7,0,2.2,.6,'#1a1a1e','#ffd23a'));G.add(sign('B-1','자재 야적장',X(56),Y+4,-103.75,0,3,.8,'#e8b62a','#1a1a1e'));
+ G.add(sign('⬆ 노면 · 현장사무소','공사용 호이스트',X(42),Y+4.4,-83.55,Math.PI,2.6,.6,'#1a1a1e','#ffd23a'));G.add(sign('⬇ B-2 터널','공사용 호이스트',X(70),Y+4.4,-100.45,0,2.6,.6,'#1a1a1e','#ffd23a'));G.add(sign('B-1','자재 야적장',X(56),Y+4,-103.75,0,3,.8,'#e8b62a','#1a1a1e'));
  // ── B-2: 터널 리브 · 레일 · 광차 · 용접대 · B-3 철문 ──
  room(R2,0x5a564e,0x4a4640,0x2e2c28,5);for(let x=82;x<124;x+=3){bx(.4,5,.6,0x7a7468,x,Y+2.5,-97.5);bx(.4,5,.6,0x7a7468,x,Y+2.5,-86.5);bx(.4,.6,12,0x7a7468,x,Y+4.8,-92)}
  for(const z of[-91.3,-92.7])bx(42,.1,.12,0x8a8f99,102,Y+.06,z);for(let x=81;x<123;x+=1.2)bx(.3,.05,2,0x5a3a22,x,Y+.03,-92);
  bx(2,1,1.4,0x6a6e74,96,Y+.7,-92);bx(2.1,.1,1.5,0x8a5a2a,96,Y+1.2,-92);sol(95,Y,-92.7,97,Y+1.2,-91.3);
  bx(1.6,.9,.8,0x3a3e42,108,Y+.45,-96.4);bx(.4,.6,.4,0xc8323a,107.4,Y+1.2,-96.4);bx(.06,.06,.6,0xffd23a,108.4,Y+1,-96.2);sol(107.2,Y,-96.9,108.8,Y+1,-95.9);
  bx(.2,4,6,0x8a96a4,123.7,Y+2,-92);bx(.22,.4,6.2,0xc8323a,123.6,Y+4.2,-92);bx(.24,.3,.3,0xff3030,123.5,Y+3,-90.6);for(let i=0;i<5;i++)bx(.06,.3,1.2,i%2?0xe8b62a:0x1a1a1e,123.5,Y+.5,-94.4+i*1.2);
- bx(2.6,3,2.6,0xe8b62a,81.5,Y+1.5,-88);
- G.add(sign('B-3 제한구역','제로냉동설비 외 출입 금지',X(123.4),Y+3.6,-92,-Math.PI/2,4,.9,'#c8323a','#ffffff'));G.add(sign('⬆ B-1','작업 리프트',X(81.5),Y+3.6,-89.3,Math.PI,2.2,.6,'#1a1a1e','#ffd23a'));G.add(sign('B-2','터널 공사구간',X(100),Y+4,-97.15,0,3,.8,'#e8b62a','#1a1a1e'));
+ G.add(sign('B-3 제한구역','제로냉동설비 외 출입 금지',X(123.4),Y+3.6,-92,-Math.PI/2,4,.9,'#c8323a','#ffffff'));G.add(sign('⬆ B-1 자재 야적장','공사용 호이스트',X(81.5),Y+4.4,-89.55,Math.PI,2.6,.6,'#1a1a1e','#ffd23a'));G.add(sign('B-2','터널 공사구간',X(100),Y+4,-97.15,0,3,.8,'#e8b62a','#1a1a1e'));
+ // ── v436: 실사형 공사장 — 지하차도 노면(지붕·차선·조명) · 공사용 호이스트 · 장비 ──
+ {const SM_=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{})),cy_=(r,h,c,x,y,z,rx,rz,seg)=>{const m_=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg||14),SM_(c));m_.position.set(X(x),y,z);m_.rotation.set(rx||0,0,rz||0);G.add(m_);return m_};
+  // 노면 층: 벽 높이 올리고 콘크리트 데크 지붕 · 터널 조명 · 차선
+  for(const[ww,dd,x,z]of[[32,.4,16,-104],[32,.4,16,-80],[.4,24,0,-92],[.4,24,32,-92]])bx(ww,3,dd,0x8a8c88,x,Y+4.7,z);bx(32,.5,24,0x6e706c,16,Y+6.45,-92);
+  for(const z of[-98,-92,-86])for(let x=2;x<31;x+=4)bx(2.6,.08,.3,0xfff6dc,x+1,Y+6.17,z);for(let x=1;x<31;x+=2.4)bx(1.2,.02,.14,0xf2c230,x,Y+.03,-92.1),bx(1.2,.02,.14,0xf2c230,x,Y+.03,-91.8);for(const z of[-86.5,-97.5])bx(31,.02,.12,0xf2f2f2,16,Y+.03,z);
+  for(let x=0.5;x<32;x+=1.6)bx(.8,.4,.06,x%3.2<1.6?0xe8b62a:0x1a1a1e,x,Y+3.4,-103.75);
+  const sky=new THREE.Mesh(new THREE.PlaneGeometry(6,3.4),new THREE.MeshBasicMaterial({map:cvTex(64,64,c=>{const g=c.createLinearGradient(0,0,0,64);g.addColorStop(0,'#dff2ff');g.addColorStop(.7,'#9fd0ff');g.addColorStop(1,'#f6f2e2');c.fillStyle=g;c.fillRect(0,0,64,64)})}));sky.position.set(X(16),Y+4.3,-80.22);sky.rotation.y=Math.PI;G.add(sky);
+  // 공사용 호이스트 (케이지 · 마스트 · 철망 · 게이트 · 조작반)
+  const mesh=new THREE.MeshLambertMaterial({map:cvTex(64,64,c=>{c.clearRect(0,0,64,64);c.strokeStyle='#9aa2aa';c.lineWidth=2;for(let k=0;k<=64;k+=8){c.beginPath();c.moveTo(k,0);c.lineTo(k,64);c.stroke();c.beginPath();c.moveTo(0,k);c.lineTo(64,k);c.stroke()}},1),transparent:true,alphaTest:.3,side:THREE.DoubleSide});mesh.map.repeat.set(3,3);
+  const hoist=(x,z,f,up,H)=>{const st=0x8a929a,yl=0xe8b62a,bz=z-f*1.55;
+   for(const[a,b]of[[-1.25,-1.25],[1.25,-1.25],[-1.25,1.25],[1.25,1.25]])bx(.1,2.9,.1,st,x+a,Y+1.45,z+b);bx(2.6,.12,2.6,0x5a6068,x,Y+.06,z);bx(2.6,.12,2.6,st,x,Y+2.95,z);for(const b of[-1.25,1.25])bx(2.6,.08,.08,yl,x,Y+1.1,z+b);
+   for(const[w,d,px,pz,ry]of[[2.5,0,x,z-f*1.25,0],[2.5,0,x-1.25,z,Math.PI/2],[2.5,0,x+1.25,z,Math.PI/2]]){const pm=new THREE.Mesh(new THREE.PlaneGeometry(w,2.7),mesh);pm.position.set(X(px),Y+1.45,pz);pm.rotation.y=ry;G.add(pm)}
+   const gz=z+f*1.25;for(const yy of[.3,.75,1.2,1.65])for(let k=0;k<5;k++)bx(.5,.07,.05,k%2?yl:0x1a1a1e,x-1+k*.5,Y+yy,gz);bx(.08,1.9,.08,yl,x-1.22,Y+.95,gz);bx(.08,1.9,.08,yl,x+1.22,Y+.95,gz);
+   bx(.4,.55,.25,0x2a2e36,x+1.55,Y+1.3,gz);bx(.1,.1,.04,0x3aff6a,x+1.5,Y+1.42,gz+f*.14);bx(.1,.1,.04,0xff3a3a,x+1.62,Y+1.42,gz+f*.14);bx(.08,1.05,.08,0x4a4e56,x+1.55,Y+.5,gz);
+   const top=up?Y+H+.4:Y+3.2,bot=up?Y:Y-1.2;for(const[a,b]of[[-.3,-.3],[.3,-.3],[-.3,.3],[.3,.3]])bx(.07,top-bot,.07,0xc8b030,x+a,(top+bot)/2,bz+b);for(let yy=bot+.3;yy<top;yy+=.55)bx(.66,.05,.66,0xc8b030,x,yy,bz);
+   bx(.5,.5,.5,0x3a3e44,x,Y+3.25,bz);for(const a of[-.4,.4])bx(.03,up?H-3:1,.03,0x111111,x+a,up?Y+3+(H-3)/2:Y+3.5,z);
+   if(up){bx(3.2,.06,3.4,0x050608,x,Y+H-.02,z-f*.3);bx(1.4,.06,1.4,0xffe8b0,x,Y+H-.05,bz)}
+   else{for(const[w,d,px,pz]of[[3.4,.06,x,z-f*1.75],[.06,3.2,x-1.7,z-f*.15],[.06,3.2,x+1.7,z-f*.15]])bx(w,.06,d,yl,px,Y+1.05,pz),bx(w,.06,d,yl,px,Y+.55,pz);for(const[px,pz]of[[x-1.7,z-f*1.75],[x+1.7,z-f*1.75],[x-1.7,z+f*1.4],[x+1.7,z+f*1.4]])bx(.07,1.1,.07,yl,px,Y+.55,pz);bx(2.8,.02,.25,0x050608,x,Y+.02,z+f*1.38)}
+   const lt=new THREE.PointLight(0xffe8b0,.7,7,1.5);lt.position.set(X(x),Y+2.7,z);G.add(lt)};
+  hoist(29,-102,1,false,6.2);hoist(42,-82,-1,true,5);hoist(70,-102,1,false,5);hoist(81.5,-88,-1,true,5);
+  // 노면: 미니 굴착기 · 믹서 · 철근 · 라바콘 · 물통 바리케이드 · 조명탑
+  {const x=20,z=-88;bx(2.6,.5,.5,0x2a2a2a,x,Y+.25,z-.8);bx(2.6,.5,.5,0x2a2a2a,x,Y+.25,z+.8);for(let k=0;k<6;k++)for(const zz of[z-.8,z+.8])bx(.08,.52,.52,0x111111,x-1.2+k*.48,Y+.25,zz);bx(2.2,.9,1.8,0xe8b62a,x,Y+.95,z);bx(1,1.2,1.1,0x2a2e34,x-.45,Y+2,z+.2);bx(.9,.9,.02,0x9fd0f0,x-.45,Y+2.1,z+.76);bx(.9,.7,1.4,0xd09a20,x+.75,Y+1.75,z);
+   bx(.3,.3,2.2,0xe8b62a,x+.4,Y+2.2,z-1.6);bx(.28,1.6,.3,0xe8b62a,x+.4,Y+2.2,z-2.7);bx(.7,.45,.6,0x3a3a3a,x+.4,Y+1.3,z-2.85);sol(x-1.4,Y,z-1.1,x+1.4,Y+2.6,z+1.1)}
+  {const m_=cy_(.75,1.4,0xe86a1a,11,Y+1.45,-85,0,.5,16);bx(1.6,.2,1,0x4a4e56,11,Y+.6,-85);bx(.1,.6,.1,0x4a4e56,10.4,Y+.3,-85.4);bx(.1,.6,.1,0x4a4e56,11.6,Y+.3,-84.6);for(const zz of[-85.5,-84.5])cy_(.25,.1,0x111111,11,Y+.25,zz,Math.PI/2,0,12);sol(10.1,Y,-85.8,11.9,Y+2.2,-84.2)}
+  for(let k=0;k<14;k++)bx(5,.06,.06,0x8a4a2a,26.2,Y+.08+((k/7)|0)*.08,-99.4+(k%7)*.08);
+  for(let k=0;k<6;k++){const x=3+k*1.8;bx(.4,.06,.4,0x1a1a1e,x,Y+.03,-88.6);bx(.3,.35,.3,0xe86a1a,x,Y+.24,-88.6);bx(.24,.1,.24,0xf2f2f2,x,Y+.38,-88.6);bx(.14,.18,.14,0xe86a1a,x,Y+.5,-88.6)}
+  for(let k=0;k<4;k++)bx(1.1,.85,.45,k%2?0xf2f2f2:0xe86a1a,14.2+k*1.15,Y+.43,-90.6),sol(13.6,Y,-90.85,18.8,Y+.9,-90.35);
+  bx(.14,4.2,.14,0x6a6e74,3,Y+2.1,-84);bx(1.4,.5,.3,0x2a2a2a,3,Y+4.3,-84);for(const a of[-.45,0,.45])bx(.35,.3,.04,0xfff6d0,3+a,Y+4.3,-83.84);bx(1.6,.5,1,0xe8b62a,3,Y+.25,-84);
+  // B-1: H빔 더미 · 케이블 릴 · 드럼통 · 비계
+  for(let k=0;k<5;k++){bx(6,.08,.3,0x8a3a2a,64,Y+.1+k*.32,-85.6);bx(6,.3,.06,0x8a3a2a,64,Y+.25+k*.32,-85.6);bx(6,.08,.3,0x8a3a2a,64,Y+.38+k*.32,-85.6)}sol(61,Y,-85.9,67,Y+1.7,-85.3);
+  for(const[x,z]of[[46,-95],[48.4,-95.4]]){const r_=cy_(.7,.6,0x9a6a3a,x,Y+.7,z,Math.PI/2,0,16);cy_(.4,.62,0x2a2a2a,x,Y+.7,z,Math.PI/2,0,12);sol(x-.7,Y,z-.3,x+.7,Y+1.4,z+.3)}
+  for(let k=0;k<5;k++)cy_(.3,.9,[0x2d6fb7,0x2d6fb7,0xc8323a,0x2d6fb7,0x3a8a4a][k],47.4+(k%3)*.65,Y+.45,-101.5+((k/3)|0)*.65,0,0,12);sol(47,Y,-101.9,49.4,Y+.9,-100.4);
+  for(let x=50;x<=58;x+=2){bx(.06,4.6,.06,0xd8d8d8,x,Y+2.3,-103.2);bx(.06,4.6,.06,0xd8d8d8,x,Y+2.3,-102.2)}for(const yy of[1.5,3,4.5]){bx(8,.06,.06,0xd8d8d8,54,Y+yy,-103.2);bx(8,.06,.06,0xd8d8d8,54,Y+yy,-102.2);bx(8,.05,.95,0x9a7a4a,54,Y+yy+.04,-102.7)}
+  // B-2: 환기 덕트 · 작업등 · 발전기
+  for(let x=83;x<122;x+=4){cy_(.45,3.6,0xe8c020,x+2,Y+4.25,-88.2,0,Math.PI/2,12);cy_(.47,.12,0x8a7a20,x,Y+4.25,-88.2,0,Math.PI/2,12)}
+  for(let x=85;x<122;x+=6){bx(.04,.5,.04,0x111111,x,Y+4.55,-95);bx(.5,.25,.3,0x2a2a2a,x,Y+4.2,-95);bx(.4,.06,.22,0xfff2c0,x,Y+4.06,-95)}
+  bx(2.2,1.2,1.1,0x2a6a3a,114,Y+.6,-88);bx(2.25,.08,1.15,0x1a1a1a,114,Y+1.22,-88);bx(.8,.4,.02,0xf2f2f2,113.6,Y+.8,-87.44);sol(112.9,Y,-88.55,115.1,Y+1.25,-87.45);
+  G.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshLambertMaterial)o.userData.noRecv=1})}
  const m=partMesh(L);G.add(m);G.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;o.userData.noRecv=1}});
  for(const[x,z,c,i,d]of[[16,-92,0xfff2d8,1.2,30],[56,-92,0xffe0a0,1.5,28],[90,-92,0xffd890,1.3,22],[110,-92,0xffd890,1.3,22],[121,-92,0xff6040,.8,10]]){const l=new THREE.PointLight(c,i,d,1.2);l.position.set(X(x),Y+(x<36?6:4.2),z);G.add(l)}
  // ── NPC ──
@@ -2590,16 +2625,16 @@ function buildSite(){const Y=CS.Y,G=new THREE.Group();G.userData.dyn=1;G.visible
  // ── 이동 · 문 ──
  interact(X(16),Y,-81.2,1.8,'🚪 공사장 밖으로 나가기',()=>siteExit(),{pz:1});
  interact(X(5.4),Y,-93.6,1.3,'🗄️ 봉 대리 책상 서랍 뒤지기',()=>csDrawer(),{pz:1,cond:()=>!has('b3key')});
- interact(X(29),Y,-100.4,1.8,'🛗 작업 리프트 — B-1로',()=>siteGo('b1'),{pz:1});
- interact(X(42),Y,-83.6,1.8,'🛗 작업 리프트 — 지상으로',()=>siteGo('g2'),{pz:1});
- interact(X(70),Y,-100.4,1.8,'🛗 작업 리프트 — B-2로',()=>siteGo('b2'),{pz:1});
- interact(X(81.5),Y,-89.6,1.8,'🛗 작업 리프트 — B-1로',()=>siteGo('b1b'),{pz:1});
+ interact(X(29),Y,-100.4,1.8,'🛗 호이스트 — B-1로 내려가기',()=>siteGo('b1'),{pz:1});
+ interact(X(42),Y,-83.6,1.8,'🛗 호이스트 — 노면(현장사무소)으로',()=>siteGo('g2'),{pz:1});
+ interact(X(70),Y,-100.4,1.8,'🛗 호이스트 — B-2로 내려가기',()=>siteGo('b2'),{pz:1});
+ interact(X(81.5),Y,-89.6,1.8,'🛗 호이스트 — B-1로 올라가기',()=>siteGo('b1b'),{pz:1});
  interact(X(122.6),Y,-92,1.8,'🔒 B-3 철문',()=>siteB3(),{pz:1})}
 const CS_SP={g:[16,-82.2,Math.PI,0],g2:[29,-98.6,0,Math.PI],b1:[42,-84.4,Math.PI,0],b1b:[70,-99,0,Math.PI],b2:[83.4,-88.4,Math.PI/2,-Math.PI/2]};
 function siteSpawn(k){const p=CS_SP[k];pl.x=X(p[0]);pl.y=CS.Y+.05;pl.z=p[1];pl.vy=0;pl.ry=p[2];B.P.yaw=p[3];CS.in=true}
-function siteGo(k){const nm={b1:'⬇ B-1 자재 야적장',g2:'⬆ 지상 · 현장사무소',b2:'⬇ B-2 터널 공사구간',b1b:'⬆ B-1 자재 야적장'}[k];B.tone('square',260,200,.3,.04);nz(.6,300,120,2,.03);fadeDo(`🛗 덜컹덜컹… ${nm}`,'',()=>{siteSpawn(k);saveS()},700)}
+function siteGo(k){const nm={b1:'⬇ B-1 자재 야적장',g2:'⬆ 노면 · 현장사무소',b2:'⬇ B-2 터널 공사구간',b1b:'⬆ B-1 자재 야적장'}[k];B.tone('square',260,200,.3,.04);nz(.6,300,120,2,.03);B.tone('sawtooth',70,90,1.2,.03,.2);fadeDo(`🛗 철컹— 우우웅… 호이스트 케이지가 ${k==='g2'||k==='b1b'?'올라가요':'내려가요'} · ${nm}`,'',()=>{siteSpawn(k);saveS()},700)}
 function siteOpen(){const h=hourNow();return h>=7&&h<20}
-function siteEnter(){const q_=S.q;if(q_.ban&&dayIdx()<q_.ban){say(null,[['🚧','공사장 정문 경비','출입증 정지 상태야. 봉 대리가 오늘은 들이지 말래.']]);return}if(q_.susD!==dayIdx()){q_.sus=Math.max(0,(q_.sus||0)-10*(q_.susD!=null?Math.max(1,dayIdx()-q_.susD):0));q_.susD=dayIdx()}if(!siteOpen()){if(csNightHr()){csNightGate();return}say(null,[['🚧','공사장 정문 경비','야간엔 인부 출입 금지야. 아침 7시에 와.']]);return}
+function siteEnter(){const q_=S.q;if(q_.ban&&dayIdx()<q_.ban){say(null,[['👷','공사장 정문 경비','출입증 정지 상태야. 봉 대리가 오늘은 들이지 말래.']]);return}if(q_.susD!==dayIdx()){q_.sus=Math.max(0,(q_.sus||0)-10*(q_.susD!=null?Math.max(1,dayIdx()-q_.susD):0));q_.susD=dayIdx()}if(!siteOpen()){if(csNightHr()){csNightGate();return}say(null,[['👷','공사장 정문 경비','야간엔 인부 출입 금지야. 아침 7시에 와.']]);return}
  const q=S.q;fadeDo('🏗️ 출입증을 찍고 공사장 안으로…','',()=>{siteSpawn('g');saveS();if(!q.st3){q.st3=1;S.stage=Math.max(S.stage||0,3);saveS();setTimeout(()=>getPop('🏗️','3스테이지 · 지하차도 공사장','낮엔 임시 인부로 일하며 정보를 모으고 — 밤엔 B-3 「차가운 심장」으로!'),400);setTimeout(()=>B.tip('🦺 현장사무소 옆 화이트보드 앞 곽 반장에게 인사부터!',3200),2600)}},900)}
 function siteExit(){const nt=CSN.on;if(nt)csnStop();fadeDo(nt?'🌙 펜스 틈으로 몰래 빠져나왔어요':'🚪 출입증을 찍고 공사장 밖으로','',()=>{pl.x=X(-31);pl.y=0;pl.z=-27.4;pl.vy=0;pl.ry=0;B.P.yaw=Math.PI;CS.in=false;saveS()},700)}
 function siteB3(){if(CSN.on){csB3Night();return}const h=hourNow();if(h>=7&&h<20&&S.q.b3d!==dayIdx()){S.q.b3d=dayIdx();csSus(15,'B-3 철문 앞을 기웃거렸다')}if(has('b3key')){B.tip('💳 카드키 리더기… 낮엔 하청 직원들이 드나들어서 못 써요. 밤 잠입 때!',2600);return}say(null,[['🔒','B-3 철문','차가운 냉기가 문틈으로 새어 나온다. 카드키 리더기에 빨간 불. 「제로냉동설비 외 출입 금지」'],['🙂','나','(카드키가 있어야 해… 현장사무소 어딘가에 있을까?)']])}
@@ -2843,19 +2878,23 @@ const DR={in:false,G:null,core:null,DY:200};
 function buildDrain(){const DY=DR.DY,G=new THREE.Group();G.userData.dyn=1;G.visible=false;PZ.add(G);DR.G=G;const L=[],bx=(w,h,d,c,x,y,z)=>L.push([w,h,d,c,X(x),y,z]);
  const sol=(a,b,c,d,e,f)=>{PB(a,b,c,d,e,f,M.dark,{dyn:1}).visible=false};
  // 골목 철문 (폐호텔 동쪽 골목 끝)
- // 콘크리트 배수구 + 녹슨 철창문 + 흘러나오는 물길 (지상 — PZ에 직접)
- {const DL=[],bx=(w,h,d,c,x,y,z)=>DL.push([w,h,d,c,X(x),y,z]);
- bx(2.1,2.55,.12,0x07090a,119,1.28,-40.98);bx(2.1,.5,.3,0x0d1214,119,.25,-40.85);
- bx(.34,3.1,.7,0x6e706a,117.95,1.55,-40.82);bx(.34,3.1,.7,0x6e706a,120.05,1.55,-40.82);bx(2.5,.55,.74,0x787a74,119,2.88,-40.82);bx(2.6,.08,.8,0x5c5e58,119,3.18,-40.8);bx(2.5,.12,.72,0x5a5c56,119,.06,-40.82);
- for(const[x,y,h]of[[118.05,.4,.7],[119.95,.5,.9],[118.6,2.62,.38],[119.5,2.6,.45]])bx(.08,h,.02,0x7a4a26,x,y,-40.46);
- for(const x of[117.9,120.1])bx(.38,.22,.74,0x3a5a2a,x,.18,-40.8);bx(.6,.12,.05,0x3a5a2a,118.5,2.65,-40.44);
- for(let i=0;i<7;i++){const x=118.2+i*.27;bx(.055,2.3,.055,0x3c2e26,x,1.2,-40.6);bx(.07,.06,.07,0x5a3a22,x,2.37,-40.6)}
- for(const y of[.32,1.25,2.18])bx(1.82,.09,.05,0x6a3a1e,119,y,-40.56);for(const y of[.32,1.25,2.18])for(let i=0;i<4;i++)bx(.05,.05,.03,0x8a6a4a,118.4+i*.4,y,-40.53);
- bx(.06,2.3,.06,0x2a221c,119.92,1.2,-40.58);for(const y of[.6,1.8])bx(.14,.16,.1,0x2a2a2a,119.95,y,-40.56);
- for(let i=0;i<5;i++)bx(.05,.09,.03,0xa09a80,119.55+i*.07,1.2-(i%2)*.04,-40.5);bx(.17,.2,.09,0x9a9078,119.88,1.05,-40.48);bx(.09,.07,.1,0x5a5240,119.88,1.18,-40.48);
- bx(.95,.03,3.4,0x1c3a3a,119,.025,-39.2);for(let z=-40.3;z<-37.6;z+=.5)bx(.5,.012,.08,0x5a8a88,119+((z*13)%3)*.08-.08,.045,z);bx(.55,.02,1.2,0x2f5250,119,.04,-40.3);
- bx(1.2,.03,.85,0x2a2c30,119,.04,-37.25);for(let i=0;i<6;i++)bx(.06,.035,.8,0x15171a,118.55+i*.18,.05,-37.25);
- const dm=partMesh(DL);dm.userData.dyn=1;PZ.add(dm)}
+ // 🕳️ v436: 석조 아치 배수구 + 녹슨 쇠창살 (쪽문 · 자물쇠) + 안쪽 희미한 불빛 + 흘러나오는 물길 (지상 — PZ에 직접)
+ {const DL=[],bx=(w,h,d,c,x,y,z)=>DL.push([w,h,d,c,X(x),y,z]),cx=119,R0=1.02,cy=1.9,zf=-40.62;
+  bx(2.9,.22,.9,0x5e5a52,cx,.11,-40.75);
+  for(const sx of[-1,1]){for(let k=0;k<6;k++)bx(.42,.32,.82,k%2?0x6a665e:0x76726a,cx+sx*(R0+.2),.16+k*.32,-40.8)}
+  for(let k=0;k<=12;k++){const a=Math.PI*k/12,r=R0+.2;bx(.46,.34,.84,k%2?0x6a665e:0x7a766e,cx+Math.cos(a)*r,cy+Math.sin(a)*r,-40.8)}
+  bx(.5,.44,.86,0x8a867c,cx,cy+R0+.22,-40.78);
+  for(let x=cx-R0+.1;x<=cx+R0-.08;x+=.205){const top=cy+Math.sqrt(Math.max(0,R0*R0-(x-cx)*(x-cx)))-.05;bx(.055,top,.055,0x2e2620,x,top/2,zf)}
+  for(const y of[.32,1.2,1.88])bx(2*R0-.04,.08,.05,0x5a3420,cx,y,zf+.03);bx(.07,2.1,.07,0x241c16,cx+.02,1.05,zf+.02);bx(.07,1.5,.07,0x241c16,cx+R0-.12,.75,zf+.02);bx(R0-.14,.07,.06,0x3a2a1e,cx+R0/2,1.5,zf+.03);
+  bx(.36,.3,.08,0x6a5a40,cx+.28,.78,zf+.07);bx(.08,.12,.03,0x111111,cx+.28,.76,zf+.12);bx(.18,.22,.08,0x8a8270,cx+.1,1.02,zf+.1);bx(.12,.07,.1,0x4a4232,cx+.1,1.16,zf+.1);
+  for(const[x,y,h]of[[cx-1.05,.6,.8],[cx+1.08,.5,.9],[cx-.5,2.9,.3],[cx+.55,2.85,.36]])bx(.06,h,.02,0x7a4a26,x,y,-40.37);
+  for(const x of[cx-1.2,cx+1.2])bx(.42,.2,.84,0x3a5a2a,x,.24,-40.78);
+  bx(.9,.03,3.3,0x1c3a3a,cx,.025,-39.1);for(let z=-40.3;z<-37.6;z+=.45)bx(.45,.012,.07,0x6a9a98,cx+((Math.round(z*13))%3)*.08-.08,.045,z);bx(.55,.02,1,0x2f5250,cx,.04,-40.2);
+  bx(1.2,.03,.85,0x2a2c30,cx,.04,-37.2);for(let i=0;i<6;i++)bx(.06,.035,.8,0x15171a,cx-.45+i*.18,.05,-37.2);
+  const dm=partMesh(DL);dm.userData.dyn=1;PZ.add(dm);
+  const ct=cvTex(128,192,(c,W,H)=>{c.clearRect(0,0,W,H);c.save();c.beginPath();c.moveTo(0,H);c.lineTo(0,H*.4);c.arc(W/2,H*.4,W/2,Math.PI,0);c.lineTo(W,H);c.closePath();c.clip();const g=c.createRadialGradient(W*.42,H*.55,4,W*.5,H*.55,W*.95);g.addColorStop(0,'rgba(255,170,80,.95)');g.addColorStop(.18,'rgba(190,110,50,.85)');g.addColorStop(.5,'rgba(50,30,20,1)');g.addColorStop(1,'rgba(6,6,8,1)');c.fillStyle=g;c.fillRect(0,0,W,H);
+   c.fillStyle='rgba(0,0,0,.35)';for(let k=0;k<6;k++)c.fillRect(W*.15+k*W*.13,H*.3,3,H*.7);c.fillStyle='rgba(255,140,60,.9)';c.fillRect(W*.36,H*.42,4,14);c.restore()});
+  const bk=new THREE.Mesh(new THREE.PlaneGeometry(2*R0+.02,cy+R0+.02),new THREE.MeshBasicMaterial({map:ct,transparent:true}));bk.position.set(X(cx),(cy+R0)/2,-40.9);bk.userData.dyn=1;PZ.add(bk)}
  // 배수로 터널 (x 99~105, z -40~-12)
  bx(6,.5,30,0x3a4038,102,DY-.25,-26);bx(2.2,.06,30,0x2a4a48,102,DY+.03,-26);for(let z=-39;z<-12;z+=2.6)bx(2.2,.03,.4,0x4a7a74,102,DY+.07,z);
  for(const x of[99,105]){bx(.4,4.4,30,0x4a4e48,x,DY+2.2,-26);for(let z=-38;z<-13;z+=3.3)bx(.42,.5+((z*7)&1)*.3,1.2,0x3a5a32,x,DY+.4,z);bx(.2,.2,30,0x7a5a3a,x+(x<102?.35:-.35),DY+3.2,-26)}
@@ -2881,9 +2920,9 @@ function buildDrain(){const DY=DR.DY,G=new THREE.Group();G.userData.dyn=1;G.visi
 function drainDoor(){if(!has('dkey')){say(null,[['🚪','녹슨 철문','두꺼운 자물쇠가 걸려 있다. 「관계자 외 출입 금지 — 제로냉동설비」'],['🙂','나','(폐호텔 뒤 배수로… 크로우가 지킨다던 곳이 여긴가?)']]);return}
  fadeDo('🗝️ 끼이익… 녹슨 철문 너머 배수로로 내려갔어요','',()=>{pl.x=X(102);pl.y=DR.DY+.05;pl.z=-14.2;pl.vy=0;pl.ry=Math.PI;B.P.yaw=0;DR.in=true;sfx('door');saveS();setTimeout(()=>B.tip('🕳️ 발목까지 차가운 물… 저 끝에서 희미한 파란 빛이 새어 나와요',2600),600)},900)}
 function drainExit(){fadeDo('🚪 폐호텔 옆 골목으로 나왔어요','',()=>{pl.x=X(119);pl.y=0;pl.z=-38.6;pl.vy=0;pl.ry=0;B.P.yaw=Math.PI;DR.in=false;saveS()},700)}
-function drainPeek(){const h=hzS();if(h.drainSeen&&S.q.latch){const ok=csNightOK();say(null,[['🔓','철창','걸쇠가 풀려 있다! 근무 때 B-3 쪽에서 풀어 둔 그대로야.',ok?[['🌙 철창을 열고 B-3 쪽으로',()=>csDrainIn()],['아직은…',null]]:null],...(ok?[]:[['🙂','나',S.q.nfail===csNk()?'오늘 밤은 경비가 예민해. 내일 밤에 다시 오자.':'인부들이 있는 낮엔 안 돼. 밤 8시가 넘으면 이 길로 몰래 들어가자.']])]);return}if(h.drainSeen){say(null,[['🔒','철창','안쪽 걸쇠로 잠겨 있다. B-3 안에서 걸쇠를 풀어 두면… 이 길로 몰래 들어올 수 있겠어.'],['🙂','나',has('pass2')?'(공사장 근무 중에 B-3 쪽 걸쇠를 찾아보자)':'(먼저 할렘에서 찾은 증거를 윤 순경에게 가져가자)']]);return}
+function drainPeek(){const h=hzS();if(h.drainSeen&&S.q.latch){const ok=csNightOK();say(null,[['🙂','나','(철창을 살짝 밀어 본다) …걸쇠가 풀려 있어! 근무 때 B-3 쪽에서 풀어 둔 그대로야.',ok?[['🌙 철창을 열고 B-3 쪽으로',()=>csDrainIn()],['아직은…',null]]:null],...(ok?[]:[['🙂','나',S.q.nfail===csNk()?'오늘 밤은 경비가 예민해. 내일 밤에 다시 오자.':'인부들이 있는 낮엔 안 돼. 밤 8시가 넘으면 이 길로 몰래 들어가자.']])]);return}if(h.drainSeen){say(null,[['🙂','나','(철창을 흔들어 본다) 안쪽 걸쇠로 잠겨 있어. B-3 안에서 걸쇠를 풀어 두면… 이 길로 몰래 들어올 수 있겠어.'],['🙂','나',has('pass2')?'공사장 근무 중에 B-3 쪽 걸쇠를 찾아보자.':'먼저 냉동트럭이 어디로 가는지 확인해서 윤 순경에게 알리자.']]);return}
  h.drainSeen=1;saveS();SHK=.15;B.tone('sine',60,50,1.2,.1);
- say(null,[['🔦','철창 너머','하얀 서리가 낀 넓은 공간… 냉동 컨테이너, Z 로고. 그리고 쿵… 쿵… 무언가 뛰는 소리.'],['🕴️','양복 차림의 남자','새벽 3시 반입분은 확인했나?'],['🥶','흰 방한복 경비','네, 장 실장님. 「심장」 냉각 상태 양호합니다.'],['🕴️','장 실장','박사님이 공사 기간을 앞당기라신다. 경찰 쪽은 내가 막을 테니 인부들 입단속이나 해.'],['🙂','나','(장 실장… 크로우가 말한 그 양복쟁이다. 저 파란 기둥이 「차가운 심장」…?)'],['🔒','철창','안쪽 걸쇠로 단단히 잠겨 있다. 여기선 열 수 없어.'],['🙂','나','혼자선 무리야… 할렘에서 찾은 증거부터 윤 순경에게 가져가자.']]);
+ say(null,[['🙂','나','(철창 틈으로 숨죽이고 엿본다) 하얀 서리가 낀 넓은 공간… 냉동 컨테이너, Z 로고. 그리고 쿵… 쿵… 무언가 뛰는 소리.'],['🕴️','양복 차림의 남자','새벽 3시 반입분은 확인했나?'],['🥶','흰 방한복 경비','네, 장 실장님. 「심장」 냉각 상태 양호합니다.'],['🕴️','장 실장','박사님이 공사 기간을 앞당기라신다. 경찰 쪽은 내가 막을 테니 인부들 입단속이나 해.'],['🙂','나','(장 실장… 크로우가 말한 그 양복쟁이다. 저 파란 기둥이 「차가운 심장」…?)'],['🙂','나','(조심스레 철창을 밀어 보지만) 안쪽 걸쇠로 단단히 잠겨 있어. 여기선 열 수 없어.'],['🙂','나','혼자선 무리야… 저 냉동트럭이 어디서 와서 어디로 들어가는지부터 알아내서 윤 순경에게 알리자.']]);
  setTimeout(()=>{getPop('🕳️','지하차도 뒷길 발견!','할렘 배수로 → 공사장 B-3 · 「할렘 뒷길」은 3스테이지 진입 경로가 돼요')},300)}
 function htStairs(bx,x0,x1,zb,Y){for(let i=0;i<10;i++){const za=zb-(i+1)*.95,zc=zb-i*.95,h=(i+1)*.5;bx(x1-x0,h,zc-za,i%2?0x5a5a62:0x4a4a52,(x0+x1)/2,Y+h/2,(za+zc)/2);bx(x1-x0+.02,.06,.12,0xc8a040,(x0+x1)/2,Y+h+.03,zc-.06);PB(x0,Y,za,x1,Y+h,zc,M.dark,{dyn:1}).visible=false}
  bx(.08,1,9.6,0x8a6a3a,x0-.04,Y+3,zb-4.8);for(let i=0;i<10;i+=2)bx(.06,1,.06,0x6a4a2a,x0-.04,Y+1+i*.5,zb-i*.95-.4)}
@@ -3435,7 +3474,14 @@ function buildPlaza(){if(pzBuilt)return;pzBuilt=true;S.pz=S.pz||{};PZ=new THREE.
  PS('지하차도 · 통제 중',null,-34,3.2,-35.9,0,5,.7,'#c8323a','#fff');
  for(let i=0;i<5;i++)PB(-39+i*2.4,0,-33.2,-37.8+i*2.4,1,-32.8,PMt.fence);
  PB(-26.5,0,-31,-25.7,1.4,-30.4,M.steel);PS('⚡',null,-26.1,1.1,-30.38,0,.4,.4,'#f0c020','#111');
- PI_(-34,-31.6,2.4,'🚧 지하차도 바리케이드',()=>gateMenu());PI_(-26.1,-29.6,1.3,'⚡ 배전함',()=>switchBox());
+ { const g_=coreNPC('gg','👷 공사장 정문 경비','#ffd27a',{skin:0xd8a27a,hair:0x2a2a2a,hs:'short',top:0xe8b62a,topStyle:'guard',bot:0x2a2e38,shoe:0x2a2018,cap:0xf2f2f2,sd:231},X(-31.2),-32.1,0,()=>gateMenu());g_.pz=1;
+   const L=[[2.4,2.4,2,0xd8dce0,-25.6,1.2,-34.6],[2.5,.15,2.1,0x5a6068,-25.6,2.47,-34.6],[1.4,.8,.05,0x9fd0f0,-25.6,1.7,-33.58],[.9,1.9,.05,0x4a5058,-24.8,.95,-33.58],[.5,.08,.05,0xffd23a,-25.6,2.2,-33.57],
+    [.8,4.7,.8,0x8a8a84,-40.2,2.35,-36],[.8,4.7,.8,0x8a8a84,-27.8,2.35,-36],[13.2,.9,.9,0x9a9a94,-34,4.25,-35.8],[12,.06,.4,0xffd23a,-34,3.82,-35.45],
+    [.5,1.2,8,0x8a8a84,-40.25,.6,-32],[.5,1.2,8,0x8a8a84,-27.75,.6,-32],[.52,.12,8,0xffd23a,-40.25,1.22,-32],[.52,.12,8,0xffd23a,-27.75,1.22,-32],
+    [.16,.02,3,0xf2f2f2,-34,.03,-29.6],[.16,.02,2,0xf2f2f2,-34,.03,-26.6]];
+   for(let k=0;k<5;k++)L.push([12,.04,.25,0xfff2c8,-34,3.38-.04*k,-36.6-k*.85]);for(const x of[-38.6,-29.4,-36.2,-31.8])L.push([.36,.08,.36,0xe86a1a,x,.04,-30.6],[.28,.5,.28,0xe86a1a,x,.3,-30.6],[.3,.08,.3,0xf2f2f2,x,.35,-30.6]);
+   const m=partMesh(L);m.position.set(OX,0,0);m.userData.dyn=1;PZ.add(m);PB(-26.85,0,-35.65,-24.35,2.4,-33.55,M.dark,{dyn:1}).visible=false;
+   PS('🏗️ 제로 지하차도 보수공사','관계자 외 출입금지 · 출입증 확인',-34,1.55,-33.22,0,4.2,.6,'#1e4e86','#ffffff');PS('경비실',null,-25.6,2.75,-33.55,0,1.4,.35,'#1a1a1e','#ffd23a') }PI_(-26.1,-29.6,1.3,'⚡ 배전함',()=>switchBox());
  // 비 · 트럭
  const rg=new THREE.BufferGeometry(),rp=new Float32Array(600*3);for(let i=0;i<600;i++){rp[i*3]=(Math.random()-.5)*40;rp[i*3+1]=Math.random()*14;rp[i*3+2]=(Math.random()-.5)*40}rg.setAttribute('position',new THREE.BufferAttribute(rp,3));
  rainP=new THREE.Points(rg,new THREE.PointsMaterial({color:0xaad4ff,size:.08,transparent:true,opacity:.7}));rainP.visible=false;PZ.add(rainP);
@@ -4080,10 +4126,10 @@ function talkJay(n){const G=['🧢','제이'],h=hourNow(),q=S.pz;
 
 /* --- 관문 --- */
 function gateReady(){return baseN()>=4&&S.q.jMap}
-function gateMenu(){if(!has('pass2')){ask('🚧 통제된 지하차도','경찰 통제선이 쳐져 있어요. 「지하차도 보수 공사 중 · 관계자 외 출입 금지」<br><br><small>'+(S.q.jMap?'🪖 공사 인부 출입증이 있어야 들어갈 수 있어요 — 할렘에서 찾은 증거를 윤 순경에게 가져가 봐요':'제이에게 단서를 5개 이상 가져가 봐요')+'</small>',[['닫기',null]]);return}
- if(S.q.st3){siteEnter();return}say(null,[['🚧','공사장 정문 경비','(출입증을 훑어본다) 신입 임시 인부? 현장사무소는 안쪽이야. 곽 반장한테 인사부터 해.',[['🏗️ 공사장으로 들어간다',()=>siteEnter()],['나중에',null]]]]);return}
+function gateMenu(){if(!has('pass2')){ask('👷 공사장 정문 경비','「여긴 공사 중이야. 출입증 없으면 못 들어가.」 경비가 앞을 막아서요. 「지하차도 보수 공사 중 · 관계자 외 출입 금지」<br><br><small>'+(S.q.jMap?'🪖 공사 인부 출입증이 있어야 들어갈 수 있어요 — 할렘에서 찾은 증거를 윤 순경에게 가져가 봐요':'제이에게 단서를 5개 이상 가져가 봐요')+'</small>',[['닫기',null]]);return}
+ if(S.q.st3){siteEnter();return}say(null,[['👷','공사장 정문 경비','(출입증을 훑어본다) 신입 임시 인부? 현장사무소는 안쪽이야. 곽 반장한테 인사부터 해.',[['🏗️ 공사장으로 들어간다',()=>siteEnter()],['나중에',null]]]]);return}
 function gateMenuOld(){if(S.q.z1done){B.tip('🚧 지하차도는 다시 통제 중이에요',1500);return}
- if(!gateReady()){ask('🚧 통제된 지하차도','경찰 통제선이 쳐져 있어요.<br><br>'+pzStatus()+'<br><br><small>'+(S.q.jMap?'생존 기반을 모두 갖추고 다시 와요':'제이에게 단서를 5개 이상 가져가 봐요')+'</small>',[['닫기',null]]);return}
+ if(!gateReady()){ask('👷 공사장 정문 경비','「여긴 공사 중이야. 출입증 없으면 못 들어가.」 경비가 앞을 막아서요.<br><br>'+pzStatus()+'<br><br><small>'+(S.q.jMap?'생존 기반을 모두 갖추고 다시 와요':'제이에게 단서를 5개 이상 가져가 봐요')+'</small>',[['닫기',null]]);return}
  const ch=[];if(has('pass2'))ch.push(['🪖 공사 인부 출입증 보여 주기',()=>zone1End('legit')]);ch.push(['⚡ 배전함 차단기 풀기 (옆)',()=>switchBox()]);ch.push(['🚚 새벽 3시 냉동트럭을 노린다',()=>B.tip(has('tlog')?'🚚 운행일지대로라면 트럭은 새벽 3시 20분, 할렘 고철장 앞에서 짐을 싣는다. 거기서 뒤에 매달리자!':'🚚 여기선 검문 없이 그냥 통과해 버려… 트럭이 어디서 서는지부터 알아내야 해',3200)]);ch.push(['그만두기',null]);
  say(null,[['🚧','통제된 지하차도','어떻게 들어갈까?',ch]])}
 function switchBox(){const q=S.q;if(!(q.st3&&(q.csW||0)>=3)){B.tip('⚡ 공사장 배전함이에요. 「비밀번호 4자리」… 지금은 건드릴 이유가 없어요',2400);return}if(!csNightHr()){B.tip('⚡ 낮엔 사람이 너무 많아요 — 밤에 다시 와요',1800);return}if(q.nfail===csNk()){B.tip('🚧 오늘 밤은 경비가 너무 예민해요. 내일 밤에!',1800);return}
@@ -4281,15 +4327,20 @@ function polEnd(){POL=null;polCar.g.visible=false}
 const TRK={ph:'none'},TPATH=[[118.7,-33],[118.7,-1.6],[90.6,-1.6]],TOUT=[[61,-1.6],[53.6,-1.6],[53.6,-38]];
 const nightKey=()=>Math.floor(((S.t||0)-6*60)/1440);
 let trkDrv=null,trkInt=null;
-function trkRear(){return{x:TRK.x-Math.sin(TRK.ry)*3.05,z:TRK.z-Math.cos(TRK.ry)*3.05}}
+function trkRear(){return{x:TRK.x-Math.sin(TRK.ry)*3.25,z:TRK.z-Math.cos(TRK.ry)*3.25}}
 function trkSetup(){if(trkDrv||!PZ)return;trkDrv=mkPerson({skin:0xd8a27a,hair:0x222222,hs:'short',top:0x2a3a4a,topStyle:'coat',bot:0x22262e,shoe:0x111111,cap:0xe8e8e8,sd:177});const tg=nameTag('🚚 냉동트럭 운전수','#9fe8ff');tg.position.y=2.15;trkDrv.add(tg);trkDrv.visible=false;trkDrv.userData.dyn=1;PZ.add(trkDrv);
- trkInt=interact(0,0,0,1.7,'🧗 냉동트럭 뒤에 몰래 매달리기',()=>trkHang(),{pz:1,pri:6,cond:()=>TRK.ph==='stop'&&!TRK.spot&&!TRK.hang})}
+ trkInt=interact(0,0,0,2.6,'🧗 뒷범퍼 손잡이 잡고 매달리기',()=>trkHang(),{pz:1,pri:9,cond:()=>TRK.ph==='stop'&&!TRK.spot&&!TRK.hang});
+ const hm=new THREE.Sprite(new THREE.SpriteMaterial({map:cvTex(64,64,c=>{c.fillStyle='#ffd23a';c.beginPath();c.moveTo(32,60);c.lineTo(10,30);c.lineTo(22,30);c.lineTo(22,4);c.lineTo(42,4);c.lineTo(42,30);c.lineTo(54,30);c.closePath();c.fill();c.strokeStyle='#1a1a1a';c.lineWidth=3;c.stroke()}),transparent:true,depthTest:false}));hm.scale.set(.55,.55,1);hm.visible=false;hm.renderOrder=9;PZ.add(hm);TRK.hm=hm}
+function trkPush(){if(!truck||!truck.visible||TRK.hang||DRV)return;const s_=Math.sin(TRK.ry),c_=Math.cos(TRK.ry),dx=pl.x-TRK.x,dz=pl.z-TRK.z,lz=dx*s_+dz*c_,lx=dx*c_-dz*s_,r=.32,X0=-1.22-r,X1=1.22+r,Z0=-2.82-r,Z1=4.22+r;if(pl.y>2.7||lx<=X0||lx>=X1||lz<=Z0||lz>=Z1)return;
+ const pen=[[lx-X0,-1,0],[X1-lx,1,0],[lz-Z0,0,-1],[Z1-lz,0,1]].sort((a,b)=>a[0]-b[0])[0];let nlx=lx,nlz=lz;if(pen[1])nlx=pen[1]<0?X0:X1;else nlz=pen[2]<0?Z0:Z1;pl.x=TRK.x+nlx*c_+nlz*s_;pl.z=TRK.z-nlx*s_+nlz*c_;
+ if(TRK.ph==='drive'||TRK.ph==='out'){if(!TRK.bump||TRK.bump<performance.now()){TRK.bump=performance.now()+1500;SHK=.12;B.tone('square',140,90,.12,.05);B.tip('🚚 빵—! 트럭에 부딪혔어요. 조심!',1400);if(pen[2]>0&&TRK.ph!=='stop')hurt(4,null,'car')}}else if(!TRK.bt||TRK.bt<performance.now()){TRK.bt=performance.now()+900;B.tone('triangle',180,140,.05,.03)}}
 function truckTick(dt){if(!truck)return;trkSetup();const m=S.t%1440,el=$('p4tail');
  if(TRK.ph==='none'||TRK.ph==='gone'){const nk=nightKey();if(S.pz.trkDay!==nk&&m>=180&&m<222){S.pz.trkDay=nk;const late=m>=196;Object.assign(TRK,{ph:late?'stop':'drive',i:1,x:X(late?TPATH[2][0]:TPATH[0][0]),z:late?TPATH[2][1]:TPATH[0][1],ry:late?-Math.PI/2:Math.PI,w:late?28:40,spot:0,sus:0,hang:0,sp:6,dl:0});truck.visible=true}else{truck.visible=false;if(trkDrv)trkDrv.visible=false;if(el)el.hidden=true;return}}
  if(TRK.ph==='drive'||TRK.ph==='out'){const tg=TRK.ph==='out'?TOUT[Math.min(TRK.oi||0,TOUT.length-1)]:TPATH[TRK.i],tx=X(tg[0]),tz=tg[1],dx=tx-TRK.x,dz=tz-TRK.z,d=Math.hypot(dx,dz);
   if(TRK.ph==='out'&&TRK.dl>0){TRK.dl-=dt}else if(d<.4){if(TRK.ph==='out'){TRK.oi=(TRK.oi||0)+1;if(TRK.oi>=TOUT.length){TRK.ph='gone';truck.visible=false;if(el)el.hidden=true;return}}else {TRK.i++;if(TRK.i>=TPATH.length){TRK.ph='stop';TRK.ry=-Math.PI/2}}}else{const sp=TRK.sp*(TRK.ph==='out'?Math.min(1,.25+TRK.ot*.4):1);TRK.ot=(TRK.ot||0)+dt;TRK.x+=dx/d*Math.min(d,sp*dt);TRK.z+=dz/d*Math.min(d,sp*dt);TRK.ry=lerpAng(TRK.ry,Math.atan2(dx,dz),Math.min(1,dt*4))}}
  truck.position.set(TRK.x,0,TRK.z);truck.rotation.y=TRK.ry;
  const R_=trkRear();if(trkInt){trkInt.x=R_.x;trkInt.z=R_.z;trkInt.y=0}
+try{trkPush()}catch(_){}if(TRK.hm){const show=TRK.ph==='stop'&&!TRK.spot&&!TRK.hang&&Math.hypot(pl.x-R_.x,pl.z-R_.z)<14;TRK.hm.visible=show;if(show)TRK.hm.position.set(R_.x,1.9+Math.sin(performance.now()/220)*.12,R_.z)}
  if(TRK.hang){pl.x=R_.x-Math.sin(TRK.ry)*.35;pl.z=R_.z-Math.cos(TRK.ry)*.35;pl.y=.45;pl.vy=0;pl.ry=TRK.ry;pl.moving=0}
  // 정차 중 — 운전수가 고철장 문 쪽에서 짐을 싣고, 가끔 트럭 뒤를 돌아본다
  if(TRK.ph==='stop'){TRK.w-=dt;const dv=trkDrv;if(dv){dv.visible=true;TRK.lk=(TRK.lk||0)+dt;const cyc=TRK.lk%7,look=cyc>5.2;const gx=X(88.4),gz=2.7;dv.position.set(gx,0,gz);const tryy=look?Math.atan2(X(95)-gx,-1.6-gz):Math.PI*0+(Math.sin(TRK.lk*1.3)*.25);dv.rotation.y=lerpAng(dv.rotation.y,look?tryy:tryy,Math.min(1,dt*5));TRK.look=look;
@@ -4302,7 +4353,7 @@ function trkSpotted(){TRK.spot=1;const el=$('p4tail');if(el)el.hidden=true;buste
 function trkHang(){if(TRK.ph!=='stop'||TRK.spot)return;const q=S.q,night=q.st3&&(q.csW||0)>=3;
  if(night&&q.nfail===csNk()){B.tip('🚧 오늘 밤은 경비가 너무 예민해요. 내일 밤에!',1800);return}
  if(!night&&q.scout){B.tip(q.pass2?(q.st3?'🚚 공사장 근무를 3번 채워 안쪽 지리를 익히면, 이 트럭으로 밤에 잠입할 수 있어요':'🚚 정찰은 끝났어. 출입증으로 공사장 정문부터!'):'🚚 정찰은 이미 했어. 윤 순경에게 보고하자!',2600);return}
- TRK.hang=1;sfx('thud');B.tip('🧗 뒷범퍼를 꽉 붙잡았다… 숨 죽이고!',1800);const el=$('p4tail');if(el)el.hidden=true;TRK.w=Math.min(TRK.w,2);
+ TRK.hang=1;sfx('thud');pl.pose=null;pl.act=null;B.tip('🧗 손잡이를 잡고 뒷범퍼에 발을 딛었다… 숨 죽이고!',1800);const el=$('p4tail');if(el)el.hidden=true;TRK.w=Math.min(TRK.w,2);
  setTimeout(()=>{if(night){TRK.hang=0;csNightEnter('truck');return}trkScout()},4200)}
 function trkScout(){fadeDo('🚚 덜컹… 얼음장 같은 철판에 매달려 할렘을 빠져나간다','',()=>{TRK.hang=0;TRK.ph='gone';truck.visible=false;passTime(45);pl.x=X(-27.5);pl.z=-27;pl.y=0;pl.vy=0;pl.ry=Math.PI;B.P&&(B.P.yaw=0);S.q.scout=1;saveS();
   setTimeout(()=>say(null,[['🙂','나','할렘을 빠져나와 텅 빈 시내를 가로질러… 광장 북서쪽, 통제된 지하차도 바리케이드 앞에서 멈췄어.'],['👮','바리케이드 경찰','제로냉동설비? 통과. 위에서 이 차는 검문하지 말랬어.'],['🙂','나','경찰이 검문도 없이 길을 열어 줬어… 트럭은 공사장 안으로, 계속 아래로 내려간다.'],['🕴️','양복 차림 남자','오늘 물량은 전부 B-3로. 냉기 새지 않게 서둘러.'],['🙂','나','B-3 철문 틈으로 하얀 냉기가 쏟아져 나와. 차가운 상자들이 안으로 들어간다… 저 양복쟁이가 크로우가 말한 장 실장인가?'],['🙂','나','트럭이 다시 나갈 때 바리케이드 틈으로 빠져나왔다. 손이 얼어서 감각이 없어… 윤 순경에게 알려야 해!']]),500);
