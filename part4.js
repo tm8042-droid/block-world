@@ -504,7 +504,7 @@ function build(){
    const cap=partMesh([[.32,.12,.3,0x1f2633,0,0,0],[.36,.03,.2,0x111111,0,-.05,.2],[.1,.06,.02,0xffd23a,0,.02,.16]]);cap.position.set(27.9,6.92,-29.9);cap.userData.dyn=1;root.add(cap);
    const mug=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.13,8),new THREE.MeshLambertMaterial({color:0xf2f2f2}));mug.position.set(27.8,6.92,-26.7);mug.userData.dyn=1;root.add(mug); }
  sign('근무 수칙','CCTV 상시 감시',24.6,7.9,-25.61,Math.PI,.9,.5,'#f7f2e0','#333');
- interact(25.0,6,-27.4,1.2,'경비실 문',()=>{if(gDoor.userData.open)return;if(NP.gd.mode==='scold'&&!dlgN){releaseJail();return}B.tip('🔒 문이 잠겨 있어요 — 경비원 얘기가 아직 안 끝났어요',1800)},{dynLabel:()=>gDoor&&gDoor.userData.open?null:'🔒 경비실 문 (잠김)'});
+ interact(25.0,6,-27.4,1.2,'경비실 문',()=>{if(gDoor.userData.open)return;if((NP.gd.mode==='scold'||inGRoom())&&!dlgN){releaseJail();return}B.tip('🔒 문이 잠겨 있어요 — 경비원 얘기가 아직 안 끝났어요',1800)},{dynLabel:()=>gDoor&&gDoor.userData.open?null:'🔒 경비실 문 (잠김)'});
  interact(23.2,6,-27.4,1.8,'경비실',()=>B.tip(NP.gd.mode==='sleep'?'🛡️ 유리창 너머로… 경비원이 의자에 기대 꾸벅꾸벅 졸고 있어요. ZzZ… 문은 잠겨 있어요':'🛡️ 유리창 너머로 CCTV 모니터 3대가 보여요 — 문은 잠겨 있어요 · 관계자 외 출입금지',2400));
  bx(-24,6,-28.6,-23.9,8,-26.2,M.wood,{solid:false});bx(-24,8,-28.6,-23.9,8.8,-26.2,M.glass,{solid:false});sign('📦 분실물 센터','09~18시',-23.88,9.3,-27.4,Math.PI/2,3,.8,'#fff4dc','#8a5a12');
  interact(-23.2,6,-27.4,1.6,'분실물 센터 창구',()=>{const n=NP.lf;if(n&&n.here)talkLF(n);else B.tip('📦 분실물 센터는 09~18시에 열어요',2000)});
@@ -1024,9 +1024,10 @@ function scoldJail(){const n=NP.gd,G=['💂','강 경비'],J=jailInfo||{hrs:6,lo
   [...G,`${J.hrs}시간 동안 여기서 반성했으면 됐다. `+(J.lost.length?'훔친 건 전부 돌려줬다. ('+J.lost.join(' · ')+')':'이번엔 압수할 것도 없군.')],
   [...G,c>2?'다음엔 진짜 경찰에 넘긴다. 이 도시가 어떤 꼴인지 알잖아… 똑바로 살아.':'다시는 나쁜 짓 하지 마라. 배고프면 일을 해. 역무원이나 매점에 물어보면 일거리는 있다.',[['…네, 다시는 안 그럴게요',()=>releaseJail()]]]];
  say(n,L)}
-function releaseJail(){const n=NP.gd;if(!n||n.mode!=='scold')return;S.sk.good+=5;setGDoor(1);B.tip('🚪 철컥 — 경비원이 경비실 문을 열어 줬어요',2200);
+function inGRoom(){return pl.y>5&&pl.y<9&&pl.x>24.3&&pl.x<28.6&&pl.z>-30.3&&pl.z<-24.7}
+function releaseJail(){const n=NP.gd;if(!n||gDoor&&gDoor.userData.open)return;if(n.mode!=='scold'&&!inGRoom())return;S.sk.good+=5;setGDoor(1);B.tip('🚪 철컥 — 경비원이 경비실 문을 열어 줬어요',2200);
  setTimeout(()=>B.tip(`🛡️ 풀려났어요 — 남은 날 D-${Math.max(0,100-dayIdx())}`,2600),2300);
- n.mode='walkout';n.path=[[25.2,-27.4],[22.6,-27.4]];saveS()}
+ if(n.mode==='scold'){n.mode='walkout';n.path=[[25.2,-27.4],[22.6,-27.4]]}saveS()}
 function faint(){if(fading)return;fading=1;eyeFx('close',()=>{fading=0;fadeDo('😵 눈앞이 캄캄해져요… 털썩','',()=>{if(HT.in){htReset();HT.in=false}const hz_=inHarlem();passTime(6*60);S.wt=Math.max(S.wt,30);S.fd=Math.max(S.fd,25);S.sl=Math.max(S.sl,50);S.zeroT=0;
    if(hz_){pl.x=X(33.6);pl.z=-3.6;pl.y=0;pl.vy=0;saveS();setTimeout(()=>{const n=NP.kim;say(n,[['🧔','김씨','…정신이 드냐? 할렘 놈들이 길바닥에 쓰러진 너를 신도로 밖에 내다 버렸더라. 쓰레기 버리듯이.'],['🧔','김씨','지나가다 보고 업고 왔다. 밤새 물 먹이고 옆에서 지켜봤어.'],['🧔','김씨','거기선 쓰러지면 끝이야. 들어가기 전에 배 채우고, 물 마시고, 잠부터 챙겨. …알겠냐?'],['🙂','나','(김씨 아저씨 덕분에 살았다… 할렘에선 몸 관리가 먼저야)']])},500);return}if(S.cleared&&S.zone!=='plaza'&&pl.z<-30.6){enterPlaza(true)}if(S.zone==='plaza'){const sh=S.base&&S.base.shelter;pl.x=sh?X(33.6):X(-35.2);pl.z=sh?-3.6:18;pl.y=0;pl.vy=0;saveS();setTimeout(()=>{const n=sh?NP.kim:NP.yn;if(n)say(n,sh?[['🧔','김씨','쯧… 광장 한복판에 뻗어 있길래 끌고 왔다. 물 마셔. 몸 챙기라고 했지.']]:[['👮','윤 순경','길에 쓰러져 계셨어요! 119 부를 뻔했잖아요. 물이라도 드세요… 잘 곳은 있어요?']])},500);return}pl.x=-29.6;pl.z=-1.6;pl.y=0;pl.vy=0;saveS();
   setTimeout(()=>{const n=NP.gp;if(n)say(n,[['🧔','꼬질 할배','정신이 드나? 승강장에 쓰러져 있길래 끌고 왔지. 물이랑 빵 부스러기 좀 먹였어. 몸 좀 챙기라고, 젊은이.']])},500)},1600);setTimeout(()=>eyeFx('open'),2300)})}
@@ -4745,6 +4746,7 @@ P4.frame=function(dt){if(!P4.on)return;try{a3listen()}catch(_){}if(HSTOP>0){HSTO
  if(tDoor&&tDoor.userData.open&&Math.hypot(pl.x-24.1,pl.z+21.4)>2.6){tDoorT+=dt;if(tDoorT>6)setTDoor(0)}
  if(S&&S.zone!=='plaza'){if(pl.z<-38)drawExitView();const m=S.t%1440,sy=Math.sin((m/60-6)/12*Math.PI),nk=1-Math.max(0,Math.min(1,(sy+.08)/.35)),k=nk*Math.max(0,Math.min(1,(-40-pl.z)/12));amb.intensity=.62*(1-.5*k);hemi.intensity=.45*(1-.5*k);scene.fog.color.setRGB(.082*(1-k)+.04*k,.09*(1-k)+.05*k,.11*(1-k)+.1*k);scene.background.copy(scene.fog.color);upViewTick(dt);pursueTick(dt);stStarTick(dt)}litterTick(dt);if(S&&S.zone!=='plaza'&&S.cleared&&pl.y>11.5&&pl.z<-54.9&&Math.abs(pl.x)<3.4&&!fading)transit(()=>{if(dlg)dlg.hidden=true;dlgN=null;enterPlaza()});if(S&&S.zone==='plaza')pzTick(dt);else if(PZ&&PZ.visible){root.visible=true;PZ.visible=false;exitLight()}
  if(fDoor&&fDoor.userData.open&&Math.hypot(pl.x-8.8,pl.z+29.2)>3){fDoor.userData.open=0;fridgeSync()}
+ if(gDoor&&!gDoor.userData.open&&NP.gd&&inGRoom()&&!fading&&!dlgN&&!(dlg&&!dlg.hidden)&&NP.gd.mode!=='scold'){gDoor.stuckT=(gDoor.stuckT||0)+dt;if(gDoor.stuckT>1.5){gDoor.stuckT=0;setGDoor(1);B.tip('🚪 철컥 — 경비실 문이 열렸어요',1800)}}else if(gDoor)gDoor.stuckT=0;
  if(gDoor&&gDoor.userData.open&&NP.gd&&NP.gd.mode!=='walkout'&&NP.gd.mode!=='scold'&&pl.x<23.4&&Math.hypot(pl.x-24.1,pl.z+27.4)>2.5){setGDoor(0)}
  for(const D of DOORS){const tg=D.m.userData.open?(D.m.userData.openAng||Math.PI/2):0;D.g.rotation.y+=(tg-D.g.rotation.y)*Math.min(1,dt*8)}
  animAv(dt);try{trailTick(dt)}catch(e){}camUpd();if(swirl)swirl.rotation.z+=dt*1.5;if(alarmT>0)alarmM.forEach(m=>m.material.color.setHex((performance.now()/250|0)%2?0xff3030:0x5de38a));else alarmM[0]&&alarmM[0].material.color.setHex(0x5de38a);
