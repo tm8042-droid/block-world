@@ -515,7 +515,7 @@ body.p4m #menu{background:linear-gradient(#0000 0%,#0002 55%,#000a 100%),var(--p
 <div id="petHud"></div>
 <div id="top"><button class="tb" id="bMap">지도</button><button class="tb" id="bCraft">제작</button><button class="tb" id="bInv">가방</button><button class="tb" id="bMenu" aria-label="메뉴">≡</button></div>
 <div class="ovl" id="menu">
- <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v416</div></div></div>
+ <div class="logoW wow"><div class="wowT"><div class="wowS"><span>월드</span><i>◆</i><span>오브</span></div><h1 class="logo">블록크래프트</h1><div class="logoEn">WORLD OF BLOCKCRAFT</div><div class="wowV">v424</div></div></div>
  <div id="pickBox"><button class="pkb" id="pk13"><b>📖 1부 ~ 3부 정주행</b><small>블록 세계의 모험 · 처음부터</small></button><button class="pkb" id="pk4"><b>🏙️ 4부부터</b><small>어나더 월드 · 도시 생존 D-100</small></button></div>
  <button class="homeb" id="mHome">🏠 처음 화면</button>
  <p class="sub">상상하는 대로 짓고, 부수고, 탐험하자!</p>
@@ -8742,7 +8742,7 @@ $('pk13').onclick=e=>{e.stopPropagation();startAudio();pickMode(false);p4Mode(fa
 $('pk4').onclick=e=>{e.stopPropagation();startAudio();const go=()=>{if(!p4Open()){try{localStorage.setItem('bw_p4skip','1')}catch(_){}}pickMode(false);if(p4Mus==null&&!P4ON){p4Mus=musicOn;musicOn=false}p4Mode(true);if(typeof p4Load==='function')p4Load(()=>{})};if(p4Open()||localStorage.getItem('bw_p4skip')==='1')go();else p4Spoiler(go)};
 $('mHome').onclick=e=>{e.stopPropagation();pickMode(true);document.body.classList.remove('p4m')};
 /* 4부 음악 (도시의 밤) */
-{let nt=0,i=0;const prog=[[220,277,330],[196,247,294],[175,220,262],[196,247,311]];(function p4mus(){requestAnimationFrame(p4mus);const on=(P4ON||document.body.classList.contains('p4m')&&!$('menu').hidden)&&(()=>{try{return localStorage.getItem('bw_music')!=='0'}catch(_){return true}})();if(!on||!AC)return;const t=AC.currentTime;if(t<nt)return;const ch=prog[(i>>2)%4],k=i%4;
+{let nt=0,i=0;const prog=[[220,277,330],[196,247,294],[175,220,262],[196,247,311]];(function p4mus(){requestAnimationFrame(p4mus);const on=(P4ON||document.body.classList.contains('p4m')&&!$('menu').hidden)&&(()=>{try{return localStorage.getItem('bw_music')!=='0'}catch(_){return true}})();if(!on||!AC)return;const t=AC.currentTime;if(window.P4&&P4.RG&&P4.RG()){nt=t+.3;return}if(t<nt)return;const ch=prog[(i>>2)%4],k=i%4;
  if(k===0)ch.forEach((f,j)=>tone('sine',f,f,2.6,.012,j*.02));tone('triangle',ch[(k*2)%3]*2,ch[(k*2)%3]*2,.5,.01);if(k===2)tone('sine',ch[0]/2,ch[0]/2,1.4,.016);i++;nt=t+.62})()}
 requestAnimationFrame(frame);
 }
