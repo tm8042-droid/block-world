@@ -877,9 +877,40 @@ function drawBag(){const cap=bagCap();let pane='';
 function ask(title,msg,btns){askEl.hidden=false;askEl.innerHTML=`<div class="bx"><h3>${title}</h3><p>${msg}</p><div>${btns.map((b,i)=>`<button data-i="${i}" style="${i===0?'background:#2fa84f':''}">${b[0]}</button>`).join('')}</div></div>`;askEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{askEl.hidden=true;const f=btns[+b.dataset.i][1];if(f)f()})}
 function askBack(){ask('🌀 우물 포탈','원래 세계(주민 마을 우물)로 돌아갈까요?<br><small>4부 진행 · 가방은 그대로 저장돼요</small>',[['돌아가기',()=>{B.exit()}],['더 있을래요',null]])}
 let fading=0;
-function eyeFx(mode,cb){const e=$('p4eye');if(!e){cb&&cb();return}e.className='';void e.offsetWidth;
- if(mode==='close'){e.className='cl';document.body.classList.add('p4blur');setTimeout(()=>cb&&cb(),1700)}
- else{e.className='op';document.body.classList.remove('p4blur');setTimeout(()=>{e.className='';cb&&cb()},1650)}}
+// 👁️ v432: 1인칭 기절 · 눈뜨기 연출 — 눈꺼풀이 파르르 떨리며 감기고, 흐릿하게 기울어진 세상이 깜빡임 끝에 또렷해짐
+const EYE={raf:0};
+function eyeKF(K,t){if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<=K[i][0]){const a=K[i-1],b=K[i],u=(t-a[0])/(b[0]-a[0]),e=u*u*(3-2*u);return a[1]+(b[1]-a[1])*e}return K[K.length-1][1]}
+function eyeSetup(){const e=$('p4eye');if(!e||e.dataset.v)return e;e.dataset.v=1;e.innerHTML='<i class="t"></i><i class="b"></i><b class="vg"></b><b class="rd"></b>';
+ const lid=(el,top)=>Object.assign(el.style,{position:'absolute',left:'-15%',width:'130%',height:'62%',[top?'top':'bottom']:'0',animation:'none',boxShadow:'none',
+  background:top?'linear-gradient(to bottom,#000 0%,#000 74%,rgba(8,2,2,.92) 84%,rgba(20,6,6,.55) 92%,rgba(0,0,0,0) 100%)':'linear-gradient(to top,#000 0%,#000 74%,rgba(8,2,2,.92) 84%,rgba(20,6,6,.55) 92%,rgba(0,0,0,0) 100%)',
+  borderRadius:top?'0 0 50% 50%/0 0 34% 34%':'50% 50% 0 0/34% 34% 0 0',willChange:'transform'});
+ lid(e.querySelector('i.t'),1);lid(e.querySelector('i.b'),0);
+ Object.assign(e.querySelector('.vg').style,{position:'absolute',inset:'0',background:'radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.92) 100%)',opacity:0});
+ Object.assign(e.querySelector('.rd').style,{position:'absolute',inset:'0',background:'radial-gradient(ellipse at 50% 50%,rgba(120,0,0,0) 35%,rgba(90,0,0,.45) 100%)',opacity:0,mixBlendMode:'multiply'});return e}
+function eyeFx(mode,cb){const e=eyeSetup();if(!e){cb&&cb();return}if(mode!=='close'&&!EYE.closed&&!EYE.closing){cb&&cb();return}cancelAnimationFrame(EYE.raf);EYE.closing=mode==='close'?1:0;if(mode!=='close')EYE.closed=0;const cv=B.renderer&&B.renderer.domElement,T=e.querySelector('i.t'),Bm=e.querySelector('i.b'),VG=e.querySelector('.vg'),RD=e.querySelector('.rd');
+ e.className='';e.style.display='block';e.style.background='transparent';
+ const close=mode==='close',D=close?2.35:3.3,t0=performance.now();
+ // 눈꺼풀 열림 정도(1=뜸 · 0=감음) — 감길 땐 버티다 파르르, 뜰 땐 실눈 → 깜빡 → 깜빡 → 또렷
+ const KO=close?[[0,1],[.45,.42],[.75,.72],[1.2,.2],[1.45,.4],[1.9,.06],[2.2,0]]:[[0,0],[.55,0],[1.0,.24],[1.18,.04],[1.7,.55],[1.86,.12],[2.5,.86],[2.75,.78],[3.2,1]];
+ const KB=close?[[0,0],[.6,2],[1.4,5],[2.2,9]]:[[0,14],[1.2,10],[2.2,4],[3.2,0]];
+ const KL=close?[[0,1],[.8,.85],[1.6,.6],[2.2,.35]]:[[0,1.9],[1.2,1.5],[2.4,1.12],[3.2,1]];
+ const KS=close?[[0,1],[1.6,.35],[2.2,.2]]:[[0,.35],[2,.8],[3.2,1]];
+ const KR=close?[[0,0],[.9,-2],[1.7,-7],[2.2,-11]]:[[0,11],[1.4,7],[2.6,1.5],[3.2,0]];
+ const KZ=close?[[0,1],[2.2,1.07]]:[[0,1.08],[3.2,1]];
+ if(close){try{sfx('heart')}catch(_){}setTimeout(()=>{try{sfx('heart')}catch(_){}},700);setTimeout(()=>{try{B.tone('sine',90,40,.6,.08)}catch(_){}},1500)}
+ else{try{B.tone('sine',3900,3800,2.4,.01);B.tone('sine',220,240,1.2,.02,.9)}catch(_){}}
+ const step=()=>{const t=EYE.fixT!=null?EYE.fixT:(performance.now()-t0)/1000,o=eyeKF(KO,t),wob=close?Math.sin(t*23)*.012*(t>.3&&t<2?1:0):Math.sin(t*19)*.01*(t>.9&&t<2.6?1:0),oo=Math.max(0,Math.min(1,o+wob));
+  T.style.transform=`translateY(${-112*oo}%)`;Bm.style.transform=`translateY(${112*oo}%)`;
+  const bl=eyeKF(KB,t),br=eyeKF(KL,t),sa=eyeKF(KS,t),rr=eyeKF(KR,t),zz=eyeKF(KZ,t),dbl=close?Math.max(0,t-.6)*1.2:Math.max(0,1.8-t)*1.4;
+  VG.style.opacity=close?Math.min(1,t/1.6):Math.max(0,1-t/2.8);RD.style.opacity=close?Math.min(.9,t/2):0;
+  if(cv){cv.style.filter=`blur(${bl.toFixed(2)}px) brightness(${br.toFixed(3)}) saturate(${sa.toFixed(3)})`+(dbl>.05?` drop-shadow(${(dbl*6).toFixed(1)}px 0 0 rgba(255,255,255,.18))`:'');cv.style.transform=`rotate(${rr.toFixed(2)}deg) scale(${zz.toFixed(3)}) translateY(${close?(t*1.2).toFixed(1):0}%)`;cv.style.transformOrigin='50% 60%'}
+  if(t<D){EYE.raf=requestAnimationFrame(step);return}
+  if(close){e.style.background='#000';T.style.transform=Bm.style.transform='translateY(0)';EYE.closed=1;EYE.closing=0;cb&&cb()}
+  else{EYE.closed=0;e.style.display='none';e.style.background='transparent';VG.style.opacity=0;RD.style.opacity=0;if(cv){cv.style.filter='';cv.style.transform=''}cb&&cb()}};
+ EYE.raf=requestAnimationFrame(step);
+ if(close)document.body.classList.add('p4blur');else document.body.classList.remove('p4blur')}
+// 감은 상태로 오래 남지 않게 — 페이드가 끝났는데 눈이 감긴 채면 자동으로 뜸
+setInterval(()=>{try{if(EYE.closed&&!EYE.closing&&!fading&&P4.on&&!$('p4fade').classList.contains('on')){EYE.closed=0;eyeFx('open')}}catch(_){}},1500);
 function fadeDo(msg,cls,mid,hold){fading=1;fade.className='p4ui on'+(cls?' '+cls:'');fade.textContent=msg||'';setTimeout(()=>{try{mid&&mid()}catch(e){console.error(e)}setTimeout(()=>{fade.className='p4ui';fading=0;drawHud()},hold||900)},700)}
 function passTime(min,sleep){S.t+=min;if(sleep)S.mp=100;const k=sleep?.45:1;S.wt=Math.max(0,S.wt-min/1440*100*k);S.fd=Math.max(0,S.fd-min/1440*70*k*(bufOn('d')?.5:1));if(!sleep)S.sl=Math.max(0,S.sl-min/1440*60);S.zeroT=0}
 
@@ -1893,7 +1924,7 @@ const PZT={
  tent:dot(p=>{p(0,0,16,16,'#3a6a8a');p(0,7,16,2,'#2a5a7a')}),
  fence:dot(p=>{p(0,0,16,16,'#f0c020');for(let i=-16;i<16;i+=6)for(let k=0;k<16;k++)if(i+k>=0&&i+k<16)p(i+k,k,3,1,'#222')})
 };
-const PMt={grass:Object.assign(lam({map:PZT.grass},.5),{polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}),asph:lam({map:PZT.asph},.5),pave:lam({map:PZT.pave},.6),conc:lam({map:PZT.conc},1),brick:lam({map:PZT.brick},.5),
+const PMt={grass:lam({map:PZT.grass},.5),asph:lam({map:PZT.asph},.5),pave:lam({map:PZT.pave},.6),conc:lam({map:PZT.conc},1),brick:lam({map:PZT.brick},.5),
  fac:lam({map:PZT.facade},.25),fac2:lam({map:PZT.facade2},.25),leaf:lam({map:PZT.leaf},1),trunk:M.wood,tent:lam({map:PZT.tent},1),fence:lam({map:PZT.fence},.5),
  water:new THREE.MeshLambertMaterial({color:0x5ab8e8,transparent:true,opacity:.75}),whiteL:lam({color:0xf4f4f4}),line:lam({color:0xf2f2f2}),orange:lam({color:0xe8703a})};
 { const em=(dark)=>{const t=cvTex(64,64,(c)=>{c.fillStyle='#000';c.fillRect(0,0,64,64);const C=['#ffd890','#fff2c8','#ffe0a0','#a8d8ff','#ffc870'];for(let ty=0;ty<4;ty++)for(let tx=0;tx<4;tx++)for(let y=2;y<16;y+=5)for(let x=2;x<16;x+=5){const r=rnd(tx*31+ty*17+x*3+y*7+(dark?5:0));if(r<.2){c.fillStyle=C[(r*90|0)%C.length];c.fillRect(tx*16+x,ty*16+y,3,3)}}},1,1);t.repeat.set(.25,.25);return t};
