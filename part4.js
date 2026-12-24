@@ -2843,7 +2843,19 @@ const DR={in:false,G:null,core:null,DY:200};
 function buildDrain(){const DY=DR.DY,G=new THREE.Group();G.userData.dyn=1;G.visible=false;PZ.add(G);DR.G=G;const L=[],bx=(w,h,d,c,x,y,z)=>L.push([w,h,d,c,X(x),y,z]);
  const sol=(a,b,c,d,e,f)=>{PB(a,b,c,d,e,f,M.dark,{dyn:1}).visible=false};
  // 골목 철문 (폐호텔 동쪽 골목 끝)
- bx(1.8,2.6,.25,0x4a3a2a,119,1.3,-40.8);bx(1.9,.12,.3,0x2a2018,119,2.66,-40.8);for(let i=0;i<4;i++)bx(.08,2.4,.3,0x6a4a2a,118.3+i*.46,1.2,-40.72);bx(.3,.36,.12,0x8a8f99,119.5,1.2,-40.6);bx(.12,.2,.1,0x2a2a2a,119.5,1.08,-40.53);
+ // 콘크리트 배수구 + 녹슨 철창문 + 흘러나오는 물길 (지상 — PZ에 직접)
+ {const DL=[],bx=(w,h,d,c,x,y,z)=>DL.push([w,h,d,c,X(x),y,z]);
+ bx(2.1,2.55,.12,0x07090a,119,1.28,-40.98);bx(2.1,.5,.3,0x0d1214,119,.25,-40.85);
+ bx(.34,3.1,.7,0x6e706a,117.95,1.55,-40.82);bx(.34,3.1,.7,0x6e706a,120.05,1.55,-40.82);bx(2.5,.55,.74,0x787a74,119,2.88,-40.82);bx(2.6,.08,.8,0x5c5e58,119,3.18,-40.8);bx(2.5,.12,.72,0x5a5c56,119,.06,-40.82);
+ for(const[x,y,h]of[[118.05,.4,.7],[119.95,.5,.9],[118.6,2.62,.38],[119.5,2.6,.45]])bx(.08,h,.02,0x7a4a26,x,y,-40.46);
+ for(const x of[117.9,120.1])bx(.38,.22,.74,0x3a5a2a,x,.18,-40.8);bx(.6,.12,.05,0x3a5a2a,118.5,2.65,-40.44);
+ for(let i=0;i<7;i++){const x=118.2+i*.27;bx(.055,2.3,.055,0x3c2e26,x,1.2,-40.6);bx(.07,.06,.07,0x5a3a22,x,2.37,-40.6)}
+ for(const y of[.32,1.25,2.18])bx(1.82,.09,.05,0x6a3a1e,119,y,-40.56);for(const y of[.32,1.25,2.18])for(let i=0;i<4;i++)bx(.05,.05,.03,0x8a6a4a,118.4+i*.4,y,-40.53);
+ bx(.06,2.3,.06,0x2a221c,119.92,1.2,-40.58);for(const y of[.6,1.8])bx(.14,.16,.1,0x2a2a2a,119.95,y,-40.56);
+ for(let i=0;i<5;i++)bx(.05,.09,.03,0xa09a80,119.55+i*.07,1.2-(i%2)*.04,-40.5);bx(.17,.2,.09,0x9a9078,119.88,1.05,-40.48);bx(.09,.07,.1,0x5a5240,119.88,1.18,-40.48);
+ bx(.95,.03,3.4,0x1c3a3a,119,.025,-39.2);for(let z=-40.3;z<-37.6;z+=.5)bx(.5,.012,.08,0x5a8a88,119+((z*13)%3)*.08-.08,.045,z);bx(.55,.02,1.2,0x2f5250,119,.04,-40.3);
+ bx(1.2,.03,.85,0x2a2c30,119,.04,-37.25);for(let i=0;i<6;i++)bx(.06,.035,.8,0x15171a,118.55+i*.18,.05,-37.25);
+ const dm=partMesh(DL);dm.userData.dyn=1;PZ.add(dm)}
  // 배수로 터널 (x 99~105, z -40~-12)
  bx(6,.5,30,0x3a4038,102,DY-.25,-26);bx(2.2,.06,30,0x2a4a48,102,DY+.03,-26);for(let z=-39;z<-12;z+=2.6)bx(2.2,.03,.4,0x4a7a74,102,DY+.07,z);
  for(const x of[99,105]){bx(.4,4.4,30,0x4a4e48,x,DY+2.2,-26);for(let z=-38;z<-13;z+=3.3)bx(.42,.5+((z*7)&1)*.3,1.2,0x3a5a32,x,DY+.4,z);bx(.2,.2,30,0x7a5a3a,x+(x<102?.35:-.35),DY+3.2,-26)}
@@ -2863,7 +2875,7 @@ function buildDrain(){const DY=DR.DY,G=new THREE.Group();G.userData.dyn=1;G.visi
  for(const[x,z,c,d]of[[102,-26,0x7affc8,14],[102,-36,0x7affc8,12],[102,-47,0x6ad8ff,26]]){const l=new THREE.PointLight(c,1.4,d,1.4);l.position.set(X(x),DY+3.6,z);G.add(l)}
  // 장 실장 · 흰 방한복 경비
  for(const[x,z,ry,lk,sc]of[[102.6,-45.2,Math.PI*.85,{skin:0xe8c0a0,hair:0x111111,hs:'short',top:0x2a2a32,topStyle:'coat',bot:0x1a1a22,shoe:0x111111,glasses:1},1.05],[100.4,-44.6,Math.PI*.2,{skin:0xd8a27a,hair:0x222222,top:0xe8eef4,topStyle:'coat',bot:0xc8d0d8,shoe:0x8a8f99,cap:0xe8eef4},1],[105,-47,-Math.PI*.4,{skin:0xc89070,hair:0x111111,top:0xe8eef4,topStyle:'coat',bot:0xc8d0d8,shoe:0x8a8f99,cap:0xe8eef4},1]]){const g=mkPerson(lk);g.scale.setScalar(sc);g.position.set(X(x),DY,z);g.rotation.y=ry;G.add(g);(DR.figs=DR.figs||[]).push(g)}
- interact(X(119),0,-39.6,1.6,'🗝️ 배수로 철문',()=>drainDoor(),{pz:1,cond:()=>!DF&&pl.y<5});
+ interact(X(119),0,-39.6,1.6,'🗝️ 배수로 철문',()=>drainDoor(),{pz:1,cond:()=>!DF&&pl.y<5});PZ.add(sign('⚠ 배수로 관리구역','관계자 외 출입금지',X(119),3.5,-40.42,0,1.9,.42,'#f2c230','#1a1a1a'));
  interact(X(102),DY,-13.2,1.6,'🚪 배수로에서 나가기',()=>drainExit(),{pz:1});
  interact(X(102),DY,-39.2,1.8,'👀 철창 너머를 엿본다',()=>drainPeek(),{pz:1})}
 function drainDoor(){if(!has('dkey')){say(null,[['🚪','녹슨 철문','두꺼운 자물쇠가 걸려 있다. 「관계자 외 출입 금지 — 제로냉동설비」'],['🙂','나','(폐호텔 뒤 배수로… 크로우가 지킨다던 곳이 여긴가?)']]);return}
