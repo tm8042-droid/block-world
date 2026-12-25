@@ -1,4 +1,4 @@
-const CACHE='block-world-v464';
+const CACHE='block-world-v465';
 const FILES=['./','index.html','skyhero.html','voice.js','part4.js','three.min.js','manifest.json','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'}))).then(()=>c.add(new Request('bossvoice.js',{cache:'reload'})).catch(()=>{}))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
