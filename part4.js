@@ -1232,9 +1232,9 @@ function pzNpc(n,dt,h){n.sleep=false;n.poseP=null;const id=n.id;
  else if(id==='rc'||id==='of'||id==='of2')n.here=h>=7&&h<22;
  else if(id[0]==='h'&&id[1]==='r'&&id.length===3)hrNpc(n,dt,h);
  else if(id[0]==='h'&&id[1]==='x')hxNpc(n,dt,h);
- else if(id[0]==='c'&&id[1]==='w'){n.here=h>=7&&h<20&&h!==12;n.poseP=id==='cw2'?{sL:-1.1,eL:-1.3,sR:-.9,eR:-1.5,hx:.3+Math.sin(n.ph*.6)*.05}:{sR:-.15,sL:-.15,eL:-.2,eR:-.2,hx:Math.sin(n.ph*.4)*.08}}
- else if(id[0]==='c'&&id[1]==='b'){n.here=h>=7&&h<20;if(h===12)n.poseP=Object.assign({},FLOORSIT,{hx:Math.sin(n.ph*.5)*.06});else{const sw=Math.sin(n.ph*4.2);n.poseP=id==='cb1'?{sR:-2.2+1.4*Math.max(0,sw),eR:-.4,sL:-.9,eL:-.6,crx:.25+.1*Math.max(0,sw),kL:.2,kR:.2}:id==='cb2'?{ab:1,py:-.34,hL:-1.05,hR:-.85,kL:1.75,kR:1.45,aL:-.55,aR:-.45,crx:.62,sL:-1.05,sR:-1.15+.2*sw,eL:-.35,eR:-.3,hx:.25}:{sL:-1.05,sR:-1.05,eL:-.55,eR:-.55,crx:.05+.03*sw}}}
- else if(id[0]==='c'&&id[1]==='k'){n.here=id==='ck4'?(h>=14&&h<16):(h>=7&&h<20);if(id==='ck3'&&h>=12&&h<13)n.here=false;if(id==='ck2'){n.poseP=h>=12&&h<13?FLOORSIT:null}}
+ else if(id[0]==='c'&&id[1]==='w'){n.here=S.q.rush?(h!==12&&h!==0):(h>=7&&h<20&&h!==12);n.poseP=id==='cw2'?{sL:-1.1,eL:-1.3,sR:-.9,eR:-1.5,hx:.3+Math.sin(n.ph*.6)*.05}:{sR:-.15,sL:-.15,eL:-.2,eR:-.2,hx:Math.sin(n.ph*.4)*.08}}
+ else if(id[0]==='c'&&id[1]==='b'){n.here=S.q.rush||(h>=7&&h<20);if(h===12||(S.q.rush&&h===0))n.poseP=Object.assign({},FLOORSIT,{hx:Math.sin(n.ph*.5)*.06});else{const sw=Math.sin(n.ph*4.2);n.poseP=id==='cb1'?{sR:-2.2+1.4*Math.max(0,sw),eR:-.4,sL:-.9,eL:-.6,crx:.25+.1*Math.max(0,sw),kL:.2,kR:.2}:id==='cb2'?{ab:1,py:-.34,hL:-1.05,hR:-.85,kL:1.75,kR:1.45,aL:-.55,aR:-.45,crx:.62,sL:-1.05,sR:-1.15+.2*sw,eL:-.35,eR:-.3,hx:.25}:{sL:-1.05,sR:-1.05,eL:-.55,eR:-.55,crx:.05+.03*sw}}}
+ else if(id[0]==='c'&&id[1]==='k'){const R_=!!S.q.rush;n.here=id==='ck4'?(h>=14&&h<16):id==='ck3'?(R_?(h>=7&&h<23):(h>=7&&h<20)):(R_||(h>=7&&h<20));if(id==='ck3'&&h>=12&&h<13)n.here=false;if(id==='ck2'){n.poseP=(h===12||(R_&&h===0))?FLOORSIT:null}}
  else if(id==='sj')n.here=h>=9&&h<22;
  else if(id[0]==='o'&&id[1]==='w')n.here=h>=8&&h<20&&!(dayIdx()%7===6&&+id[2]>4);
  else if(id==='jy')n.here=h>=10||h<2;
@@ -3120,7 +3120,8 @@ function buildSite(){const Y=CS.Y,G=new THREE.Group();G.userData.dyn=1;G.visible
  interact(X(81.5),Y,-89.6,1.8,'🛗 호이스트 — B-1로 올라가기',()=>siteGo('b1b'),{pz:1});
  interact(X(122.6),Y,-92,1.8,'🔒 B-3 철문',()=>siteB3(),{pz:1})}
 const CS_SP={g:[16,-82.2,Math.PI,0],g2:[29,-98.6,0,Math.PI],b1:[42,-84.4,Math.PI,0],b1b:[70,-99,0,Math.PI],b2:[83.4,-88.4,Math.PI/2,-Math.PI/2]};
-function siteSpawn(k){const p=CS_SP[k];pl.x=X(p[0]);pl.y=CS.Y+.05;pl.z=p[1];pl.vy=0;pl.ry=p[2];B.P.yaw=p[3];CS.in=true}
+function csNightTip(){const h=hourNow();if(S.q.rush&&(h>=20||h<7)&&csNightTip.d!==dayIdx()){csNightTip.d=dayIdx();setTimeout(()=>B.tip('🌙 공정률 비상 — 주야 철야 작업 중! 작업등 아래 인부들이 밤새 일하고 있어요',3000),600)}}
+function siteSpawn(k){try{csNightTip()}catch(_){}const p=CS_SP[k];pl.x=X(p[0]);pl.y=CS.Y+.05;pl.z=p[1];pl.vy=0;pl.ry=p[2];B.P.yaw=p[3];CS.in=true}
 function siteGo(k){const nm={b1:'⬇ B-1 자재 야적장',g2:'⬆ 노면 · 현장사무소',b2:'⬇ B-2 터널 공사구간',b1b:'⬆ B-1 자재 야적장'}[k];B.tone('square',260,200,.3,.04);nz(.6,300,120,2,.03);B.tone('sawtooth',70,90,1.2,.03,.2);fadeDo(`🛗 철컹— 우우웅… 호이스트 케이지가 ${k==='g2'||k==='b1b'?'올라가요':'내려가요'} · ${nm}`,'',()=>{siteSpawn(k);saveS()},700)}
 function wbDraw(){const W=CS.wb;if(!W)return;const c=W.c.getContext('2d'),q=S.q;c.fillStyle='#f4f6f2';c.fillRect(0,0,512,280);c.fillStyle='#1e4e86';c.fillRect(0,0,512,40);c.fillStyle='#fff';c.font='bold 22px sans-serif';c.textAlign='left';c.fillText('공정표 · 제로 지하차도 보수공사',14,28);
  const rows=[['노면 포장',.7,'#2d6fb7'],['B-1 골조',.55,'#2d6fb7'],['B-2 터널',.4,'#2d6fb7'],['B-3 (하청)',null,'#888']];c.font='bold 18px sans-serif';
@@ -3157,7 +3158,7 @@ function talkCK(n){if(!n)return;const G=[n.name.split(' ')[0],n.name.replace(/^\
  if(false){say(n,[[...G,'형, B-3 옆 배수관 걸쇠요! 점심시간(12시)엔 하청 아저씨들 다 밥 먹으러 가요.']]);return}
  if(n.id==='ck2'&&!q.ck2){q.ck2=1;saveS();say(n,[[...G,'오! 신입이죠? 나 태식! 여기 막내예요. 이제 막내 탈출이다!'],[...G,'모르는 거 있으면 다 물어봐요. 소문이라면 내가 제일 빨라요.']]);return}
  const L=CK_L[n.id]||['…'],line=L[(n.tk=(n.tk||0)+1)%L.length];
- if(n.id==='ck1'){const w=q.csW||0;if(w>=3&&!has('parka')){addItem('parka',1,true);saveS();say(n,[[...G,'밤에 여기 엄청 춥다. 이거 입고 다녀. 내 헌 파카다.'],['🙂','나','🧥 현장 방한 파카를 받았다! (밤 공사장에서 체온이 천천히 떨어져요)']]);return}say(n,[[...G,w>=3?'요즘 일 잘한다. 계속 나와도 돼, 일당은 챙겨 줄게.':`근무 ${w}/3회. ${line}`,[['🦺 오늘 근무 시작 (09~18시)',()=>csWorkStart(n)],['그냥 인사만',null]]]]);return}
+ if(n.id==='ck1'){const w=q.csW||0;if(w>=3&&!has('parka')){addItem('parka',1,true);saveS();say(n,[[...G,'밤에 여기 엄청 춥다. 이거 입고 다녀. 내 헌 파카다.'],['🙂','나','🧥 현장 방한 파카를 받았다! (밤 공사장에서 체온이 천천히 떨어져요)']]);return}say(n,[[...G,w>=3?'요즘 일 잘한다. 계속 나와도 돼, 일당은 챙겨 줄게.':`근무 ${w}/3회. ${line}`,[[q.rush?'🦺 근무 시작 (주야 철야 — 아무 때나)':'🦺 오늘 근무 시작 (09~18시)',()=>csWorkStart(n)],['그냥 인사만',null]]]]);return}
  say(n,[[...G,line]])}
 // 🦺 v403: 낮 근무 — 1회 자재 운반 · 2회 용접 박자 · 3회 안전 점검 (아무 날이나 3번) → 단서
 const CS_JOB=['haul','weld','check'];
@@ -3165,13 +3166,13 @@ const CS_JOBN={haul:'🧱 B-1 자재 운반',weld:'🔥 B-2 용접',check:'🔦 
 function csSus(v,why){const q=S.q;if(v>0&&q.rush!=null&&100-dayIdx()<=30)v=Math.round(v*1.5);q.sus=Math.max(0,Math.min(100,(q.sus||0)+v));if(v>0)B.tip(`😒 봉 대리의 의심 +${v}${why?' — '+why:''} (${q.sus}%)`,2200);if(q.sus>=100){q.sus=40;q.ban=dayIdx()+1;saveS();setTimeout(()=>say(NP.ck3,[['💼','봉 대리','당신, 수상해요. 출입증 하루 정지예요. 내일 모레 다시 와요.']]),400);setTimeout(()=>siteExit(),2600)}saveS()}
 function csWorkStart(n){const q=S.q,h=hourNow(),d=dayIdx(),G=['🦺','곽 반장'];
  if(q.csDay===d){say(n,[[...G,'오늘 근무는 끝났잖아. 내일 와.']]);return}
- if(h<9||h>=17){say(n,[[...G,h<9?'근무는 9시부터다. 커피라도 한 잔 하고 와.':'벌써 해 지겠다. 오늘은 늦었어, 내일 9시에 와.']]);return}
+ if(!q.rush&&(h<9||h>=17)){say(n,[[...G,h<9?'근무는 9시부터다. 커피라도 한 잔 하고 와.':'벌써 해 지겠다. 오늘은 늦었어, 내일 9시에 와.']]);return}
  if(S.wt<15||S.fd<15){say(n,[[...G,'얼굴이 허옇다. 밥이랑 물부터 챙기고 와. 쓰러지면 나만 곤란해.']]);return}
  const w=q.csW||0,k=w<3?CS_JOB[w]:CS_JOB[(Math.random()*3)|0];
  const intro={haul:'오늘은 B-1 자재 정리다. 시멘트, 철근, 배관 — 정해진 칸에 정확히 옮겨.',weld:'B-2 터널 골조 용접이다. 불꽃이 원에 딱 맞을 때 눌러. 박자 놓치면 용접 다시 해야 돼.',check:'B-2 안전 점검이다. 터널 벽 균열이랑 누수, 하나도 빠짐없이 찾아.'}[k];
  say(n,[[...G,intro,[['💪 시작!',()=>csJob(k,(sc,pass)=>csWorkEnd(k,sc,pass))],['잠깐만요',null]]]])}
 function csWorkEnd(k,sc,pass){const q=S.q,w=q.csW||0,first=w<3&&k===CS_JOB[w];q.csDay=dayIdx();const pay=pass?8000:4000;S.money+=pay;S.sk.work=(S.sk.work||0)+(pass?6:2);q.sus=Math.max(0,(q.sus||0)-5);
- passTime(Math.max(0,(18-hourNow())*60));drawHud();const G=['🦺','곽 반장'];
+ {const h_=hourNow();passTime(q.rush&&(h_>=17||h_<9)?180:Math.max(0,(18-h_)*60))}drawHud();const G=['🦺','곽 반장'];
  if(!pass){saveS();say(NP.ck1,[[...G,'…이걸 일이라고 했냐. 반만 쳐 준다. 내일 다시 해.'],['🙂','나',`(일당 ${pay.toLocaleString()}원 · 근무 횟수는 그대로)`]]);return}
  if(first)q.csW=w+1;saveS();
  if(!first){say(NP.ck1,[[...G,'수고했다. 일당 받아 가.'],['🙂','나',`(일당 ${pay.toLocaleString()}원)`]]);return}
@@ -3180,7 +3181,7 @@ function csWorkEnd(k,sc,pass){const q=S.q,w=q.csW||0,first=w<3&&k===CS_JOB[w];q.
  else{const king=false;if(!has('parka'))addItem('parka',1,true);saveS();setTimeout(()=>say(NP.ck1,[['🦺','곽 반장','밤에 여기 엄청 춥다. 퇴근길에 얼어 죽지 말고 이거 입고 다녀. 내 헌 파카다.'],['🙂','나','🧥 현장 방한 파카를 받았다! (밤 공사장에서 체온이 천천히 떨어져요)']]),5200);say(NP.ck1,[[...G,'꼼꼼하네. 이제 믿을 만하다. 내일부턴 혼자 돌아도 돼.'],[...G,'…요즘 밤마다 B-3에서 뭘 들여놓는지. 우리 일당은 그대로인데 말이야.'],['🙂','나','(B-3 철문 옆 배수관… 할렘 배수로와 이어져 있지만 안쪽이 용접으로 막혀 있다. B-3로 가려면 카드키뿐이야)'],['🙂','나',`(일당 ${pay.toLocaleString()}원 · 낮 근무 3/3 완료!)`]]);setTimeout(()=>getPop('🔦','낮 근무 3/3 완료!',king?'🐀 할렘 뒷길 개방 · 이제 밤 잠입 준비 — B-3 카드키 · 방한 대책':'이제 밤 잠입 준비 — B-3 카드키 · 방한 대책'),300)}}
 // 🎮 근무 미니게임 (화면 위 오버레이)
 function csJob(k,done){const el=document.createElement('div');el.className='p4mini p4ui csj';document.body.appendChild(el);let over=0,sc=0,raf=0;const T0=performance.now();
- const fin=(pass)=>{if(over)return;over=1;cancelAnimationFrame(raf);FPV=0;el.querySelector('.cjb').innerHTML=`<div class="cjr ${pass?'ok':'ng'}">${pass?'✅ 작업 완료!':'❌ 작업 실패…'}<small>점수 ${Math.round(sc*10)/10}</small></div>`;B.tone(pass?'triangle':'sawtooth',pass?660:220,pass?990:140,.4,.06);setTimeout(()=>{el.remove();done(sc,pass)},1500)};
+ const fin=(pass,extra)=>{if(over)return;over=1;cancelAnimationFrame(raf);FPV=0;const R_=`<div class="cjr ${pass?'ok':'ng'}">${pass?'✅ 작업 완료!':'❌ 작업 실패…'}<small>점수 ${Math.round(sc*10)/10}${extra||''}</small></div>`;try{const cb=el.querySelector('.cjb');if(cb)cb.innerHTML=R_;else{el.classList.remove('cjfp');el.innerHTML=`<div class="cjh"><b>🔥 B-2 용접</b></div><div class="cjb">${R_}</div>`}}catch(_){}setTimeout(()=>{try{el.remove()}catch(_){}},2600);B.tone(pass?'triangle':'sawtooth',pass?660:220,pass?990:140,.4,.06);setTimeout(()=>{el.remove();done(sc,pass)},1500)};
  const head=(t,sub)=>`<div class="cjh"><b>${t}</b><span class="cjs">${sub}</span></div><div class="cjb"></div>`;
  if(k==='haul'){const TY=[['🧱','시멘트','#c8b898'],['🔩','철근','#8a96a4'],['🔧','배관','#4a8ac8']];let i=0,N=12,t=0,cur=null;el.innerHTML=head('🧱 B-1 자재 운반','정해진 칸에 옮겨요 · 9개 이상 성공');const b=el.querySelector('.cjb');
   b.innerHTML=`<div class="cjitem"></div><div class="cjbar"><s></s></div><div class="cjzones">${TY.map((y,j)=>`<button data-j="${j}" style="--c:${y[2]}"><em>${y[0]}</em>${y[1]} 칸</button>`).join('')}</div>`;
@@ -3188,7 +3189,7 @@ function csJob(k,done){const el=document.createElement('div');el.className='p4mi
   const res=ok=>{const it=b.querySelector('.cjitem');it.classList.add(ok?'good':'bad');if(ok){sc++;B.tone('square',520+sc*30,700+sc*30,.08,.05)}else{B.tone('sawtooth',160,90,.15,.05);SHK=.1}el.querySelector('.cjs').textContent=`${sc} / ${N} 성공 · ${i+1}번째`;i++;cur=null;setTimeout(()=>{it.classList.remove('good','bad');next()},260)};
   b.querySelectorAll('.cjzones button').forEach(x=>x.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!cur||over)return;res(+x.dataset.j===cur.j)}));
   const loop=()=>{if(over)return;if(cur){const r=1-(performance.now()-cur.t0)/cur.T;b.querySelector('.cjbar s').style.width=Math.max(0,r*100)+'%';if(r<=0)res(false)}raf=requestAnimationFrame(loop)};next();loop()}
- else if(k==='weld'){el.classList.add('cjfp');const N=12,PASS=8;let i=0,spawned=0,lastSp=0;const TG=[],sv={x:pl.x,y:pl.y,z:pl.z,ry:pl.ry,yaw:B.P.yaw,pitch:B.P.pitch,room:CS.in};
+ else if(k==='weld'){el.classList.add('cjfp');let spawned=0;const TG=[],sv={x:pl.x,y:pl.y,z:pl.z,ry:pl.ry,yaw:B.P.yaw,pitch:B.P.pitch,room:CS.in};
   pl.x=X(98);pl.y=CS.Y+.05;pl.z=-95.9;pl.ry=Math.PI;B.P.yaw=0;B.P.pitch=.12;FPV=1;const by=0,bp=.12;let ty=by,tp=bp;
   el.innerHTML=`<div class="fpw"><div class="fplens"></div><div class="fptg"></div><div class="fpbead"></div><div class="fpflash"></div><div class="fpmask"><i></i><i></i><i></i><i></i></div>
    <svg class="fptorch" viewBox="0 0 300 300"><defs><linearGradient id="fpcu" x1="0" x2="1"><stop offset="0" stop-color="#8a4a1a"/><stop offset=".5" stop-color="#e8a060"/><stop offset="1" stop-color="#7a3a12"/></linearGradient><linearGradient id="fpgl" x1="0" x2="1"><stop offset="0" stop-color="#7a4a22"/><stop offset=".5" stop-color="#c8864a"/><stop offset="1" stop-color="#6a3a18"/></linearGradient></defs>
@@ -3199,28 +3200,37 @@ function csJob(k,done){const el=document.createElement('div');el.className='p4mi
     <circle class="fptip" cx="55" cy="58" r="9" fill="#e8f6ff" opacity="0"/>
     <path d="M168 196 Q190 176 214 190 Q236 204 240 232 Q244 262 214 276 L176 280 Q150 262 152 232Z" fill="url(#fpgl)" stroke="#4a2a10" stroke-width="3"/><path d="M168 196 Q160 180 176 172 Q196 168 206 184" fill="url(#fpgl)" stroke="#4a2a10" stroke-width="3"/><path d="M176 230 Q200 222 224 236 M172 250 Q198 244 222 256" stroke="#5a3418" stroke-width="2" fill="none"/>
     <rect x="186" y="200" width="16" height="10" rx="3" fill="#c8323a" transform="rotate(30 194 205)"/></svg>
-   <div class="fphud"><b>🔥 B-2 용접 · 안면 보호대 착용</b><span class="cjs">0점 · 0/${N} · ${PASS}점 이상</span></div><div class="fphint">이음매가 나타나면 바깥 고리가 가운데 원에 겹칠 때 터치해 용접!</div></div>`;
+   <div class="fphud"><b>🔥 B-2 용접 · 안면 보호대 착용</b><span class="cjs">준비…</span></div><div class="fphint">이음매가 나타나면 바깥 고리가 가운데 원에 겹칠 때 터치해 용접!</div></div>`;
   const W_=el.querySelector('.fpw'),tg=el.querySelector('.fptg'),bead=el.querySelector('.fpbead'),fl=el.querySelector('.fpflash'),torch=el.querySelector('.fptorch'),tip=el.querySelector('.fptip');
   const aim=(x,y)=>{const r=torch.getBoundingClientRect(),gx=r.left+r.width*.62,gy=r.top+r.height*.66;const a=Math.atan2(y-gy,x-gx)*180/Math.PI+135;torch.style.transform=`rotate(${clamp(a,-38,28)}deg)`;ty=by+(.5-x/innerWidth)*.22;tp=bp+(.45-y/innerHeight)*.14};
   const sparks=(x,y,n,big)=>{for(let k=0;k<n;k++){const d=document.createElement('i');d.className='fpsp';d.style.left=x+'px';d.style.top=y+'px';W_.appendChild(d);const a=Math.random()*Math.PI*2,v=60+Math.random()*(big?220:120),dx=Math.cos(a)*v,dy=Math.sin(a)*v-40;try{d.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy+160}px)) scale(.3)`,opacity:0}],{duration:420+Math.random()*380,easing:'cubic-bezier(.2,.6,.6,1)'}).onfinish=()=>d.remove()}catch(_){d.remove()}}};
   const flash=(x,y,s_)=>{fl.style.setProperty('--x',x+'px');fl.style.setProperty('--y',y+'px');try{fl.animate([{opacity:s_},{opacity:0}],{duration:260})}catch(_){};tip.setAttribute('opacity','1');setTimeout(()=>tip.setAttribute('opacity','0'),160);SHK=Math.max(SHK,.04)};
   const judge=(x,y,t,c)=>{const j=document.createElement('b');j.className='fpj';j.textContent=t;j.style.color=c;j.style.left=x+'px';j.style.top=y+'px';W_.appendChild(j);try{j.animate([{transform:'translate(-50%,-50%) scale(1.5)',opacity:1},{transform:'translate(-50%,-160%) scale(1)',opacity:0}],{duration:700}).onfinish=()=>j.remove()}catch(_){j.remove()}};
-  const upd=()=>el.querySelector('.cjs').textContent=`${Math.round(sc*10)/10}점 · ${i}/${N} · ${PASS}점 이상`;
-  const resolve=(o,v,t,c)=>{o.done=1;o.el.remove();TG.splice(TG.indexOf(o),1);sc+=v;i++;upd();judge(o.x,o.y-30,t,c);lastSp=performance.now();if(i>=N)setTimeout(()=>{FPV=0;Object.assign(pl,{x:sv.x,y:sv.y,z:sv.z,ry:sv.ry});B.P.yaw=sv.yaw;B.P.pitch=sv.pitch;fin(sc>=PASS)},500)};
-  const spawn=()=>{const lw=innerWidth,lh=innerHeight;let x,y,tries=0;do{x=lw*(.18+Math.random()*.64);y=lh*(.2+Math.random()*.42);tries++}while(tries<12&&TG.some(o=>Math.hypot(o.x-x,o.y-y)<140));
-   const e=document.createElement('div');e.className='fpt';e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--r',(Math.random()*180|0)+'deg');e.innerHTML='<s></s><u></u><i></i>';tg.appendChild(e);const o={x,y,el:e,ring:e.querySelector('i'),t0:performance.now()+250,T:Math.max(850,1500-spawned*50)};TG.push(o);spawned++;B.tone('triangle',500,700,.06,.03)};
-  const tap=(x,y)=>{if(over)return;aim(x,y);let best=null,bd=60;for(const o of TG){const d=Math.hypot(o.x-x,o.y-y);if(d<bd){bd=d;best=o}}
+  const DUR=60000,ST=performance.now()+2400;let tot=0,cmb=0,maxC=0,bi=0,beatT=ST,endT=0;const ivl=e=>60000/(96+48*Math.min(1,Math.max(0,e)/DUR));
+  const upd=()=>{const e=Math.max(0,performance.now()-ST),left=Math.max(0,Math.ceil((DUR-e)/1000)),acc=tot?Math.round(sc/tot*100):100;el.querySelector('.cjs').textContent=`${Math.round(sc*10)/10}점 · 콤보 ${cmb} · 정확도 ${acc}% (60%↑) · ⏱ ${left}초`};
+  const resolve=(o,v,t,c)=>{if(o.done)return;o.done=1;o.el.remove();const ix=TG.indexOf(o);if(ix>=0)TG.splice(ix,1);sc+=v;tot++;if(v>0){cmb++;maxC=Math.max(maxC,cmb);if(cmb%10===0){judge(innerWidth/2,innerHeight*.28,cmb+' COMBO!','#ffd23a');B.tone('triangle',880,1320,.12,.05)}}else cmb=0;upd();judge(o.x,o.y-30,t,c)};
+  const finish=()=>{if(endT)return;endT=1;FPV=0;Object.assign(pl,{x:sv.x,y:sv.y,z:sv.z,ry:sv.ry});B.P.yaw=sv.yaw;B.P.pitch=sv.pitch;fin(tot>0&&sc/tot>=.6,` · 정확도 ${tot?Math.round(sc/tot*100):0}% · 최대 콤보 ${maxC}`)};
+  const spawn=(hitAt,lead)=>{const lw=innerWidth,lh=innerHeight;let x,y,tries=0;do{x=lw*(.1+Math.random()*.8);y=lh*(.17+Math.random()*.55);tries++}while(tries<16&&TG.some(o=>Math.hypot(o.x-x,o.y-y)<130));
+   const e=document.createElement('div');e.className='fpt';e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--r',(Math.random()*180|0)+'deg');e.innerHTML='<s></s><u></u><i></i>';tg.appendChild(e);TG.push({x,y,el:e,ring:e.querySelector('i'),t0:hitAt-lead,T:lead});spawned++};
+  const beat=(bt)=>{const e=bt-ST,f=e/DUR,iv=ivl(e),k=bi++;B.tone('sine',k%4===0?150:120,45,.12,k%4===0?.1:.07);setTimeout(()=>{if(!over)nz(.04,9000,7000,.8,.025)},iv/2);
+   try{W_.querySelector('.fphud').animate([{transform:'translateX(-50%) scale(1.06)'},{transform:'translateX(-50%) scale(1)'}],{duration:160})}catch(_){}
+   if(f<0||f>=1)return;const lead=iv*(f<.35?2:f<.7?1.6:1.3),maxA=1+Math.floor(f*4.5);let n=f<.2?(k%2===0?1:0):f<.45?1:f<.72?1+(k%2):1+(k%2)+(k%4===3?1:0);
+   for(let j=0;j<n&&TG.length<maxA;j++){const off=j===0?0:(f>.6&&j===1&&k%2?iv/2:0);spawn(bt+lead+off,lead+off)}};
+  [3,2,1].forEach((c,j)=>setTimeout(()=>{if(!over){judge(innerWidth/2,innerHeight*.42,String(c),'#ffffff');B.tone('square',660,660,.06,.04)}},j*700));setTimeout(()=>{if(!over)judge(innerWidth/2,innerHeight*.42,'용접 시작!','#ffd23a')},2100);
+  const tap=(x,y)=>{if(over)return;aim(x,y);let best=null,bd=64;for(const o of TG){const d=Math.hypot(o.x-x,o.y-y);if(d<bd){bd=d;best=o}}
    if(!best){flash(x,y,.35);sparks(x,y,6,0);B.tone('sawtooth',2400,1800,.05,.02);return}
    const q=(performance.now()-best.t0)/best.T,s_=2.4-1.4*Math.min(1.3,Math.max(0,q)),d=Math.abs(s_-1);flash(best.x,best.y,1);nz(.25,5000,2500,1.2,.07);
    if(q>=0&&d<=.14){sparks(best.x,best.y,26,1);B.tone('square',1300,900,.1,.06);const m=document.createElement('i');m.className='fpmk';m.style.left=best.x+'px';m.style.top=best.y+'px';m.style.setProperty('--r',best.el.style.getPropertyValue('--r'));bead.appendChild(m);resolve(best,1,'PERFECT','#ffe85a')}
    else if(q>=0&&d<=.34){sparks(best.x,best.y,14,0);B.tone('square',1000,760,.08,.05);const m=document.createElement('i');m.className='fpmk g';m.style.left=best.x+'px';m.style.top=best.y+'px';m.style.setProperty('--r',best.el.style.getPropertyValue('--r'));bead.appendChild(m);resolve(best,.7,'GOOD','#9fe8ff')}
-   else{sparks(best.x,best.y,5,0);B.tone('sawtooth',160,90,.15,.05);resolve(best,0,'너무 빨라!','#ff8a7a')}};
+   else{sparks(best.x,best.y,5,0);B.tone('sawtooth',160,90,.15,.05);resolve(best,0,'너무 빨라!','#ff8a7a')}
+   if(bead.childElementCount>60)bead.firstElementChild.remove()};
   W_.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();tap(e.clientX,e.clientY)});
   W_.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aim(e.clientX,e.clientY)});
-  const loop=()=>{if(over)return;const now=performance.now(),maxA=i<4?1:2;if(spawned<N&&TG.length<maxA&&now-lastSp>(TG.length?650:380))spawn(),lastSp=now;
-   for(const o of TG.slice()){const q=(now-o.t0)/o.T;o.ring.style.transform=`translate(-50%,-50%) scale(${q<0?2.4:Math.max(.6,2.4-1.4*q)})`;o.ring.style.opacity=q<0?.35:1;o.el.classList.toggle('hot',q>.82&&q<1.12);if(q>1.25){B.tone('sawtooth',140,90,.15,.05);resolve(o,0,'MISS','#ff6a5a')}}
-   B.P.yaw+=(ty-B.P.yaw)*.06;B.P.pitch+=(tp-B.P.pitch)*.06;raf=requestAnimationFrame(loop)};
-  aim(innerWidth*.5,innerHeight*.45);setTimeout(()=>{const h=el.querySelector('.fphint');if(h)h.style.opacity=0},3200);loop()}
+  const loop=()=>{if(over)return;try{const now=performance.now();let g=0;while(now>=beatT&&g++<4){beat(beatT);beatT+=ivl(beatT-ST)}
+   for(const o of TG.slice()){const q=(now-o.t0)/o.T;o.ring.style.transform=`translate(-50%,-50%) scale(${q<0?2.4:Math.max(.6,2.4-1.4*q)})`;o.ring.style.opacity=q<0?.35:1;o.el.classList.toggle('hot',q>.86&&q<1.1);if(q>1.25){B.tone('sawtooth',140,90,.15,.05);resolve(o,0,'MISS','#ff6a5a')}}
+   if(now>ST+DUR&&!TG.length){finish();return}if(now>ST+DUR+6000){finish();return}if(((now/250)|0)!==loop.s){loop.s=(now/250)|0;upd()}
+   B.P.yaw+=(ty-B.P.yaw)*.06;B.P.pitch+=(tp-B.P.pitch)*.06}catch(err){console.error(err);finish();return}raf=requestAnimationFrame(loop)};
+  aim(innerWidth*.5,innerHeight*.45);el.querySelector('.fphint').textContent='쿵— 박자에 맞춰 바깥 고리가 가운데 원에 겹칠 때 터치! 60초 동안 점점 빨라지고 많아져요';setTimeout(()=>{const h=el.querySelector('.fphint');if(h)h.style.opacity=0},4200);upd();loop()}
  else{const C=8,Rw=5,D=new Set();while(D.size<5)D.add((Math.random()*C*Rw)|0);let left=35,found=0;el.innerHTML=head('🔦 B-2 안전 점검','균열·누수 5곳 찾기 · 4곳 이상 · 오답은 -3초');const b=el.querySelector('.cjb');
   b.innerHTML=`<div class="cjwall">${Array.from({length:C*Rw},(_,j)=>`<button data-j="${j}" class="${D.has(j)?(j%2?'crk':'lk'):''}" style="--s:${.85+((j*37)%10)/40}"></button>`).join('')}</div><div class="cjbar"><s></s></div>`;
   b.querySelectorAll('.cjwall button').forEach(x=>x.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(over||x.classList.contains('ok'))return;if(D.has(+x.dataset.j)){x.classList.add('ok');found++;sc=found;B.tone('triangle',880,1100,.1,.05);el.querySelector('.cjs').textContent=`${found} / 5 발견`;if(found>=5)fin(true)}else{left-=3;x.classList.add('no');setTimeout(()=>x.classList.remove('no'),300);B.tone('sawtooth',160,100,.12,.04)}}));
