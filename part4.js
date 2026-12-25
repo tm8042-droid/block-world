@@ -3165,7 +3165,7 @@ const CS_JOB=['haul','weld','check'];
 const CS_JOBN={haul:'🧱 B-1 자재 운반',weld:'🔥 B-2 용접',check:'🔦 B-2 안전 점검'};
 function csSus(v,why){const q=S.q;if(v>0&&q.rush!=null&&100-dayIdx()<=30)v=Math.round(v*1.5);q.sus=Math.max(0,Math.min(100,(q.sus||0)+v));if(v>0)B.tip(`😒 봉 대리의 의심 +${v}${why?' — '+why:''} (${q.sus}%)`,2200);if(q.sus>=100){q.sus=40;q.ban=dayIdx()+1;saveS();setTimeout(()=>say(NP.ck3,[['💼','봉 대리','당신, 수상해요. 출입증 하루 정지예요. 내일 모레 다시 와요.']]),400);setTimeout(()=>siteExit(),2600)}saveS()}
 function csWorkStart(n){const q=S.q,h=hourNow(),d=dayIdx(),G=['🦺','곽 반장'];
- if(q.csDay===d&&!(q.rush&&q.csFail)){say(n,[[...G,q.rush?'오늘 몫은 해냈다. 철야조한테 맡기고 좀 쉬어.':'오늘 근무는 끝났잖아. 내일 와.']]);return}if(q.csDay===d&&q.rush&&q.csFail)say(n,[[...G,'철야라 기회는 또 있다. 이번엔 제대로 해 봐.']]);
+ if(q.csDay===d&&!q.rush){say(n,[[...G,'오늘 근무는 끝났잖아. 내일 와.']]);return}if(q.rush&&S.sl>=90){say(n,[[...G,'눈이 반쯤 감겼잖아. 철야도 좋지만 한숨 자고 와. 사고 난다.']]);return}
  if(!q.rush&&(h<9||h>=17)){say(n,[[...G,h<9?'근무는 9시부터다. 커피라도 한 잔 하고 와.':'벌써 해 지겠다. 오늘은 늦었어, 내일 9시에 와.']]);return}
  if(S.wt<15||S.fd<15){say(n,[[...G,'얼굴이 허옇다. 밥이랑 물부터 챙기고 와. 쓰러지면 나만 곤란해.']]);return}
  const w=q.csW||0,k=w<3?CS_JOB[w]:CS_JOB[(Math.random()*3)|0];
