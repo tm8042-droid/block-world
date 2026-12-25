@@ -3165,15 +3165,15 @@ const CS_JOB=['haul','weld','check'];
 const CS_JOBN={haul:'🧱 B-1 자재 운반',weld:'🔥 B-2 용접',check:'🔦 B-2 안전 점검'};
 function csSus(v,why){const q=S.q;if(v>0&&q.rush!=null&&100-dayIdx()<=30)v=Math.round(v*1.5);q.sus=Math.max(0,Math.min(100,(q.sus||0)+v));if(v>0)B.tip(`😒 봉 대리의 의심 +${v}${why?' — '+why:''} (${q.sus}%)`,2200);if(q.sus>=100){q.sus=40;q.ban=dayIdx()+1;saveS();setTimeout(()=>say(NP.ck3,[['💼','봉 대리','당신, 수상해요. 출입증 하루 정지예요. 내일 모레 다시 와요.']]),400);setTimeout(()=>siteExit(),2600)}saveS()}
 function csWorkStart(n){const q=S.q,h=hourNow(),d=dayIdx(),G=['🦺','곽 반장'];
- if(q.csDay===d){say(n,[[...G,'오늘 근무는 끝났잖아. 내일 와.']]);return}
+ if(q.csDay===d&&!(q.rush&&q.csFail)){say(n,[[...G,q.rush?'오늘 몫은 해냈다. 철야조한테 맡기고 좀 쉬어.':'오늘 근무는 끝났잖아. 내일 와.']]);return}if(q.csDay===d&&q.rush&&q.csFail)say(n,[[...G,'철야라 기회는 또 있다. 이번엔 제대로 해 봐.']]);
  if(!q.rush&&(h<9||h>=17)){say(n,[[...G,h<9?'근무는 9시부터다. 커피라도 한 잔 하고 와.':'벌써 해 지겠다. 오늘은 늦었어, 내일 9시에 와.']]);return}
  if(S.wt<15||S.fd<15){say(n,[[...G,'얼굴이 허옇다. 밥이랑 물부터 챙기고 와. 쓰러지면 나만 곤란해.']]);return}
  const w=q.csW||0,k=w<3?CS_JOB[w]:CS_JOB[(Math.random()*3)|0];
  const intro={haul:'오늘은 B-1 자재 정리다. 시멘트, 철근, 배관 — 정해진 칸에 정확히 옮겨.',weld:'B-2 터널 골조 용접이다. 불꽃이 원에 딱 맞을 때 눌러. 박자 놓치면 용접 다시 해야 돼.',check:'B-2 안전 점검이다. 터널 벽 균열이랑 누수, 하나도 빠짐없이 찾아.'}[k];
  say(n,[[...G,intro,[['💪 시작!',()=>csJob(k,(sc,pass)=>csWorkEnd(k,sc,pass))],['잠깐만요',null]]]])}
-function csWorkEnd(k,sc,pass){const q=S.q,w=q.csW||0,first=w<3&&k===CS_JOB[w];q.csDay=dayIdx();const pay=pass?8000:4000;S.money+=pay;S.sk.work=(S.sk.work||0)+(pass?6:2);q.sus=Math.max(0,(q.sus||0)-5);
+function csWorkEnd(k,sc,pass){S.q.csFail=pass?0:1;const q=S.q,w=q.csW||0,first=w<3&&k===CS_JOB[w];q.csDay=dayIdx();const pay=pass?8000:4000;S.money+=pay;S.sk.work=(S.sk.work||0)+(pass?6:2);q.sus=Math.max(0,(q.sus||0)-5);
  {const h_=hourNow();passTime(q.rush&&(h_>=17||h_<9)?180:Math.max(0,(18-h_)*60))}drawHud();const G=['🦺','곽 반장'];
- if(!pass){saveS();say(NP.ck1,[[...G,'…이걸 일이라고 했냐. 반만 쳐 준다. 내일 다시 해.'],['🙂','나',`(일당 ${pay.toLocaleString()}원 · 근무 횟수는 그대로)`]]);return}
+ if(!pass){saveS();say(NP.ck1,[[...G,q.rush?'…이걸 일이라고 했냐. 반만 쳐 준다. 철야니까 숨 돌리고 다시 해 봐.':'…이걸 일이라고 했냐. 반만 쳐 준다. 내일 다시 해.'],['🙂','나',`(일당 ${pay.toLocaleString()}원 · 근무 횟수는 그대로)`]]);return}
  if(first)q.csW=w+1;saveS();
  if(!first){say(NP.ck1,[[...G,'수고했다. 일당 받아 가.'],['🙂','나',`(일당 ${pay.toLocaleString()}원)`]]);return}
  if(q.csW===1){addItem('shift',1,true);say(NP.ck1,[[...G,'제법인데? 오늘 일당이다.'],['🧑‍🔧','막내 태식','(퇴근길에 속삭인다) 형, 경비실 벽에 붙은 거 봤어요? 야간 교대표요. 새벽 2시부터 20분은 아무도 없어요!'],['🙂','나',`(🗒️ 경비 교대표를 몰래 베껴 적었다 · 일당 ${pay.toLocaleString()}원)`]]);setTimeout(()=>getPop('🗒️','단서 · 경비 교대표','새벽 2시~2시 20분 — 경비 교대 공백'),300)}
@@ -3206,7 +3206,7 @@ function csJob(k,done){const el=document.createElement('div');el.className='p4mi
   const sparks=(x,y,n,big)=>{for(let k=0;k<n;k++){const d=document.createElement('i');d.className='fpsp';d.style.left=x+'px';d.style.top=y+'px';W_.appendChild(d);const a=Math.random()*Math.PI*2,v=60+Math.random()*(big?220:120),dx=Math.cos(a)*v,dy=Math.sin(a)*v-40;try{d.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy+160}px)) scale(.3)`,opacity:0}],{duration:420+Math.random()*380,easing:'cubic-bezier(.2,.6,.6,1)'}).onfinish=()=>d.remove()}catch(_){d.remove()}}};
   const flash=(x,y,s_)=>{fl.style.setProperty('--x',x+'px');fl.style.setProperty('--y',y+'px');try{fl.animate([{opacity:s_},{opacity:0}],{duration:260})}catch(_){};tip.setAttribute('opacity','1');setTimeout(()=>tip.setAttribute('opacity','0'),160);SHK=Math.max(SHK,.04)};
   const judge=(x,y,t,c)=>{const j=document.createElement('b');j.className='fpj';j.textContent=t;j.style.color=c;j.style.left=x+'px';j.style.top=y+'px';W_.appendChild(j);try{j.animate([{transform:'translate(-50%,-50%) scale(1.5)',opacity:1},{transform:'translate(-50%,-160%) scale(1)',opacity:0}],{duration:700}).onfinish=()=>j.remove()}catch(_){j.remove()}};
-  const DUR=60000,ST=performance.now()+2400;let tot=0,cmb=0,maxC=0,bi=0,beatT=ST,endT=0;const ivl=e=>60000/(96+48*Math.min(1,Math.max(0,e)/DUR));
+  const DUR=60000,ST=performance.now()+2400;let tot=0,cmb=0,maxC=0,bi=0,beatT=ST,endT=0;const ivl=e=>60000/(90+34*Math.min(1,Math.max(0,e)/DUR));
   const upd=()=>{const e=Math.max(0,performance.now()-ST),left=Math.max(0,Math.ceil((DUR-e)/1000)),acc=tot?Math.round(sc/tot*100):100;el.querySelector('.cjs').textContent=`${Math.round(sc*10)/10}점 · 콤보 ${cmb} · 정확도 ${acc}% (60%↑) · ⏱ ${left}초`};
   const resolve=(o,v,t,c)=>{if(o.done)return;o.done=1;o.el.remove();const ix=TG.indexOf(o);if(ix>=0)TG.splice(ix,1);sc+=v;tot++;if(v>0){cmb++;maxC=Math.max(maxC,cmb);if(cmb%10===0){judge(innerWidth/2,innerHeight*.28,cmb+' COMBO!','#ffd23a');B.tone('triangle',880,1320,.12,.05)}}else cmb=0;upd();judge(o.x,o.y-30,t,c)};
   const finish=()=>{if(endT)return;endT=1;FPV=0;Object.assign(pl,{x:sv.x,y:sv.y,z:sv.z,ry:sv.ry});B.P.yaw=sv.yaw;B.P.pitch=sv.pitch;fin(tot>0&&sc/tot>=.6,` · 정확도 ${tot?Math.round(sc/tot*100):0}% · 최대 콤보 ${maxC}`)};
@@ -3214,7 +3214,7 @@ function csJob(k,done){const el=document.createElement('div');el.className='p4mi
    const e=document.createElement('div');e.className='fpt';e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--r',(Math.random()*180|0)+'deg');e.innerHTML='<s></s><u></u><i></i>';tg.appendChild(e);TG.push({x,y,el:e,ring:e.querySelector('i'),t0:hitAt-lead,T:lead});spawned++};
   const beat=(bt)=>{const e=bt-ST,f=e/DUR,iv=ivl(e),k=bi++;B.tone('sine',k%4===0?150:120,45,.12,k%4===0?.1:.07);setTimeout(()=>{if(!over)nz(.04,9000,7000,.8,.025)},iv/2);
    try{W_.querySelector('.fphud').animate([{transform:'translateX(-50%) scale(1.06)'},{transform:'translateX(-50%) scale(1)'}],{duration:160})}catch(_){}
-   if(f<0||f>=1)return;const lead=iv*(f<.35?2:f<.7?1.6:1.3),maxA=1+Math.floor(f*4.5);let n=f<.2?(k%2===0?1:0):f<.45?1:f<.72?1+(k%2):1+(k%2)+(k%4===3?1:0);
+   if(f<0||f>=1)return;const lead=iv*(f<.35?2.2:f<.7?1.9:1.6),maxA=1+Math.floor(f*2.6);let n=f<.3?(k%2===0?1:0):f<.6?1:f<.85?1+(k%4===3?1:0):1+(k%2);
    for(let j=0;j<n&&TG.length<maxA;j++){const off=j===0?0:(f>.6&&j===1&&k%2?iv/2:0);spawn(bt+lead+off,lead+off)}};
   [3,2,1].forEach((c,j)=>setTimeout(()=>{if(!over){judge(innerWidth/2,innerHeight*.42,String(c),'#ffffff');B.tone('square',660,660,.06,.04)}},j*700));setTimeout(()=>{if(!over)judge(innerWidth/2,innerHeight*.42,'용접 시작!','#ffd23a')},2100);
   const tap=(x,y)=>{if(over)return;aim(x,y);let best=null,bd=64;for(const o of TG){const d=Math.hypot(o.x-x,o.y-y);if(d<bd){bd=d;best=o}}
