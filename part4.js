@@ -1127,6 +1127,7 @@ body.p4fpv .p4ui:not(.csj),body.p4fpv #p4sus{visibility:hidden!important}
 #p4bust.on{animation:p4bu 1.6s ease-out forwards}@keyframes p4bu{0%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}18%{transform:translate(-48%,-50%) scale(1)}24%{transform:translate(-52%,-50%) scale(1)}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
 #p4want{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:6;pointer-events:none;display:none;background:#b00000e6;border:2px solid #ffd23a;border-radius:10px;padding:3px 14px;font:900 15px sans-serif;color:#fff;letter-spacing:1px}
 #p4want.on{display:block;animation:p4wa .9s infinite}@keyframes p4wa{0%,100%{transform:translateX(-50%) rotate(0)}10%{transform:translateX(-50%) rotate(-3deg)}20%{transform:translateX(-50%) rotate(3deg)}30%{transform:translateX(-50%) rotate(0)}50%{background:#ff2a2ae6}}
+#p4go{position:fixed;left:50%;top:50%;z-index:7;pointer-events:none;display:none;width:0;height:0}#p4go.on{display:block}#p4go i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;font:900 54px/60px sans-serif;font-style:normal;color:#ffd23a;text-shadow:0 0 8px #000,0 0 18px #ff9a00;text-align:center}#p4go b{position:absolute;left:-60px;top:28px;width:120px;text-align:center;font:900 34px 'Black Han Sans',sans-serif;color:#ffd23a;-webkit-text-stroke:2px #000;text-shadow:0 0 12px #ff9a00;animation:p4gob .5s steps(2) infinite}@keyframes p4gob{0%{opacity:1}100%{opacity:.25}}
 #p4arw{position:fixed;left:50%;top:50%;z-index:6;pointer-events:none;display:none;width:0;height:0}#p4arw.on{display:block}
 #p4arw i{position:absolute;left:-16px;top:-16px;width:32px;height:32px;font:900 30px/32px sans-serif;font-style:normal;color:#ff3030;text-shadow:0 0 6px #000,0 0 12px #ff0000;text-align:center}
 #p4arw b{position:absolute;left:-30px;top:16px;width:60px;text-align:center;font:900 12px sans-serif;color:#fff;text-shadow:0 0 4px #000}
@@ -3441,7 +3442,7 @@ function b3Build(){if(B3.built)return;B3.built=true;const DY=DR.DY,G=DR.G;const 
  {const r=new THREE.Mesh(new THREE.RingGeometry(.86,1,72),new THREE.MeshBasicMaterial({color:0xbff4ff,transparent:true,opacity:.85,depthWrite:false,side:THREE.DoubleSide}));r.rotation.x=-Math.PI/2;r.position.set(X(102),DY+.12,-50);r.visible=false;G.add(r);B3.pulseM=r}
  interact(X(102),DY,-44.4,1.5,'⚔️ 결전 다시',()=>b3Start(),{pz:1,cond:()=>B3.on&&!DF&&!B3.dead&&B3.ph===0});
  interact(X(108.6),DY,-41.2,1.4,'🚪 B-3 철문으로 나가기',()=>b3Exit(),{pz:1,cond:()=>B3.on&&!DF})}
-function b3Enter(){csnStop();B3D.on=false;gruntsClear();fadeDo('🧊 영하의 냉기 속으로… B-3 「차가운 심장」','',()=>{b3Build();(DR.figs||[]).forEach(g=>g.visible=false);pl.x=X(102);pl.y=DR.DY+.05;pl.z=-44.4;pl.vy=0;pl.ry=Math.PI;B.P.yaw=0;DR.in=true;CS.in=false;B3.on=true;B3.ph=0;saveS();setTimeout(()=>b3Start(),700)},1000)}
+function b3Enter(){b3dGoOff();csnStop();B3D.on=false;gruntsClear();fadeDo('🧊 영하의 냉기 속으로… B-3 「차가운 심장」','',()=>{b3Build();(DR.figs||[]).forEach(g=>g.visible=false);pl.x=X(102);pl.y=DR.DY+.05;pl.z=-44.4;pl.vy=0;pl.ry=Math.PI;B.P.yaw=0;DR.in=true;CS.in=false;B3.on=true;B3.ph=0;saveS();setTimeout(()=>b3Start(),700)},1000)}
 // 🧊 v449: B-3 던전 — 하역장 → 냉동 창고 통로 → 냉각 배관실(서리 대장 1차) → 「심장」 앞(결전)
 const B3D={on:false,room:-1,wave:0,pend:0,adv:0,built:false,clr:-1,dr:{},vs:{},bolts:[],doorL:[],esc:0};
 const B3R=[{nm:'B-3 하역장',x0:30,x1:46,z0:-62,z1:-48,in:[38,-49.3,Math.PI]},{nm:'냉동 창고 통로',x0:50,x1:74,z0:-60,z1:-50,in:[51.2,-55,Math.PI/2]},{nm:'냉각 배관실',x0:78,x1:92,z0:-64,z1:-48,in:[79.2,-55,Math.PI/2]}];
@@ -3488,7 +3489,7 @@ function b3dBuild(){if(B3D.built)return;B3D.built=true;const DY=DR.DY,G=DR.G,L=[
 function b3dEnter(){if(S.q.st3clear){B.tip('🚓 B-3는 경찰 통제 중이에요',1600);return}
  if(S.q.b3cp){say(null,[['🧊','B-3','냉각 배관실까지 밸브를 잠가 둔 그대로다. 「심장」 앞으로 바로 갈까?',[['🧊 「심장」 앞으로',()=>b3Enter()],['📦 하역장부터 다시',()=>b3dStart(0)],['아직은…',null]]]]);return}b3dStart(0)}
 function b3dStart(ri){csnStop();if(!DR.G)buildDrain();b3dBuild();B3D.dr={};B3D.vs={};b3dGo(ri,1)}
-function b3dGo(ri,first){const r=B3R[ri];fadeDo(first?'🧊 B-3 철문 안쪽 — 영하의 하역장. 발소리가 다가온다!':`🚪 ${r.nm}`,'',()=>{gruntsClear();b3dBolts(1);B3D.on=true;B3D.calm=0;B3D.room=ri;B3D.wave=0;B3D.adv=0;B3D.pend=0;B3D.clr=ri-1;
+function b3dGo(ri,first){b3dGoOff();const r=B3R[ri];fadeDo(first?'🧊 B-3 철문 안쪽 — 영하의 하역장. 발소리가 다가온다!':`🚪 ${r.nm}`,'',()=>{gruntsClear();b3dBolts(1);B3D.on=true;B3D.calm=0;B3D.room=ri;B3D.wave=0;B3D.adv=0;B3D.pend=0;B3D.clr=ri-1;
   pl.x=X(r.in[0]);pl.y=DR.DY+.05;pl.z=r.in[1];pl.vy=0;pl.ry=r.in[2];B.P.yaw=r.in[2]+Math.PI;B.P.pitch=-.12;CS.in=false;(DR.figs||[]).forEach(g=>g.visible=false);for(let i=0;i<3;i++)if(B3D.doorL[i])B3D.doorL[i].material.color.setHex(i<ri?0x3aff6a:0xff3a3a);
   saveS();setTimeout(()=>{if(B3D.on&&B3D.room===ri){if(ri===0)b3dWorkers();else b3dWave()}},ri===0?500:1300)},900)}
 function b3dWave(){if(!B3D.on)return;B3D.adv=0;const W=B3W[B3D.room][B3D.wave];if(!W)return;const tot=B3W[B3D.room].length;B.tip(`🥊 ${B3R[B3D.room].nm} · ${B3D.wave+1}/${tot} 웨이브 — ${W.length}명!`,1600);B.tone('square',220,330,.15,.05);B.tone('square',330,440,.15,.05,.16);
@@ -3513,7 +3514,21 @@ function b3dCalm(o,dt){const u=o.g.userData,d=Math.hypot(pl.x-o.x,pl.z-o.z);o.ph
 function b3dKO(g){floatTxt(g.x,(g.g.position.y||DR.DY)+1.6,g.z,'K.O.!','#ffd23a',1);setTimeout(()=>{if(!B3D.on||GR.length||B3D.adv||B3D.pend>0||DF)return;B3D.adv=1;B3D.wave++;if(B3D.wave<B3W[B3D.room].length)setTimeout(()=>b3dWave(),1200);else if(B3D.room===2&&!S.q.b3fr1)setTimeout(()=>b3dFrost(),1300);else if(B3D.room===2)B.tip('🔧 양쪽 냉각 밸브 2개를 잠가요!',2200);else b3dClear()},300)}
 function b3dClear(){const ri=B3D.room;B3D.clr=ri;if(B3D.doorL[ri])B3D.doorL[ri].material.color.setHex(0x3aff6a);sfx('item');B.tone('triangle',660,990,.3,.05);hzRep&&0;
  B.tip(ri<2?`✅ ${B3R[ri].nm} 정리 완료 — 🚪 철컥! 다음 문이 열린다…`:'✅ 냉각 밸브 2개 잠금 — 체크포인트 저장! 「심장」 앞 문이 열렸어요',2600);if(ri===2){S.q.b3cp=1;saveS()}
- if(ri<2)setTimeout(()=>{if(B3D.on&&B3D.room===ri&&!DF&&!GR.length){sfx('door');b3dGo(ri+1)}},1800)}
+ b3dGoSet(ri)}
+/* ➡️ 파이널 파이트식 GO! — 방을 정리하면 다음 통로 쪽으로 GO 화살표 · 통로 끝(문)까지 걸어가면 다음 구역으로 */
+const B3GO=[[45.2,-55,1,0],[73.2,-55,1,0],[85,-63.2,0,-1]];
+function b3dGoSet(ri){const t=B3GO[ri];if(!t)return;B3D.go={ri,x:X(t[0]),z:t[1]};setTimeout(()=>{if(B3D.go&&B3D.go.ri===ri){B.tip('➡️ GO! 화살표 방향 통로 끝까지 가요',2200);B.tone('square',660,880,.12,.05);B.tone('square',880,1320,.16,.05,.14)}},900);
+ let el=$('p4go');if(!el){el=document.createElement('div');el.id='p4go';el.innerHTML='<i>➤</i><b>GO!</b>';document.body.appendChild(el)}
+ if(!B3D.goM){const g=new THREE.Group(),m=new THREE.MeshBasicMaterial({color:0xffd23a,transparent:true,opacity:.9,depthWrite:false});for(let k=0;k<3;k++){const c=new THREE.Group();for(const s of[-1,1]){const b=new THREE.Mesh(new THREE.BoxGeometry(.9,.04,.18),m.clone());b.position.set(s*.3,0,0);b.rotation.y=s*Math.PI/4;c.add(b)}c.position.z=k*.9;g.add(c)}DR.G.add(g);B3D.goM=g}
+ const g=B3D.goM;g.visible=true;g.position.set(B3D.go.x-t[2]*3.2,DR.DY+.06,B3D.go.z-t[3]*3.2);g.rotation.y=Math.atan2(t[2],t[3])}
+function b3dGoOff(){B3D.go=null;const el=$('p4go');if(el)el.classList.remove('on');if(B3D.goM)B3D.goM.visible=false}
+function b3dGoTick(){const G=B3D.go,el=$('p4go');if(!G||!el)return;
+ if(DF||GR.length||!B3D.on){el.classList.remove('on');return}
+ const dx=G.x-pl.x,dz=G.z-pl.z,d=Math.hypot(dx,dz);
+ if(d<1.3){const ri=G.ri;b3dGoOff();sfx('door');if(ri<2)b3dGo(ri+1);else{B3D.on=false;b3Enter()}return}
+ const yaw=B.P.yaw;let a=Math.atan2(-dx,-dz)-yaw;while(a>Math.PI)a-=Math.PI*2;while(a<-Math.PI)a+=Math.PI*2;
+ el.classList.add('on');const r=Math.min(innerWidth,innerHeight)*.3,sx=-Math.sin(a)*r*1.3,sy=-Math.cos(a)*r;el.style.transform=`translate(${sx}px,${sy}px)`;el.querySelector('i').style.transform=`rotate(${(-a-Math.PI/2)}rad)`;
+ const t=performance.now()/1000;if(B3D.goM)B3D.goM.children.forEach((c,k)=>c.children.forEach(b=>b.material.opacity=.25+.75*Math.max(0,Math.sin(t*6-k*1.2))))}
 function b3dFrost(){if(!B3D.on||DF)return;const f=B3FR,g=mkPerson(Object.assign({},B3C.frost.look,{rig:1}));g.scale.setScalar(f.sc);const u=g.userData;if(u.armR)u.armR.add(partMesh([[.12,1.1,.12,0x9fe8ff,0,-.95,.12],[.2,.2,.2,0xe8fbff,0,-1.45,.12]]));
  const tg=nameTag(`${f.ic} ${f.nm}`,f.col);tg.position.y=2.3;g.add(tg);const ww=iconTag('❗');ww.position.y=2.75;ww.visible=false;g.add(ww);PZ.add(g);const x=X(85),z=-60.5;g.position.set(x,DR.DY,z);smokeFx(x,DR.DY,z,0xdfe8ff,1.2);
  DF={g,c:null,x,z,ry:0,hp:f.hp,max:f.hp,atk:2,wind:0,ph:0,warn:ww,nm:f.nm,ic:f.ic,kind:'thug',f,sp:f.sp,dmg:f.dmg,cd:f.cd,wt:f.wt,reach:f.reach,pb:1,b3d:1,fx:[],sct:2,bb:{ic:f.ic,nm:f.nm+' (1차)',col:f.col}};DF.frz=1.6;bossBar(DF);SHK=.3;B.tone('sawtooth',110,240,.5,.07);
@@ -3523,8 +3538,8 @@ function b3dFlee(d){d.ko=1;d.mv=null;pbClean(d);smokeFx(d.x,DR.DY,d.z,0xdfe8ff,1
 function b3dValve(i){if(B3D.vs[i])return;B3D.vs[i]=1;const w=B3D['vw'+i];if(w){w.material.color.setHex(0x3aff6a);w.rotation.z=1.4}sfx('item');B.tone('square',300,200,.2,.05);nz(.5,800,200,1,.06);floatTxt(pl.x,pl.y+2,pl.z,`🔧 밸브 ${Object.keys(B3D.vs).length}/2`,'#9fe8ff');if(B3D.vs[0]&&B3D.vs[1])b3dClear()}
 function b3dDrum(i){if(B3D.dr[i])return;B3D.dr[i]=1;S.hp=Math.min(100,(S.hp||0)+25);S.mp=Math.min(100,(S.mp||0)+20);drawHud();drawOrbs&&drawOrbs();sfx('pick');B.tip('🛢️ 드럼통 안 구급상자! HP +25 · 기력 +20',1800)}
 function b3dExitAsk(){say(null,[['🙂','나','지금 나가면 이 구역은 처음부터 다시야. 물러날까?',[['🚪 공사장으로 물러난다',()=>b3dExit()],['계속 싸운다',null]]]])}
-function b3dExit(){fadeDo('🚪 B-3를 빠져나와 공사장 밖으로','',()=>{gruntsClear();b3dBolts(1);if(DF&&DF.b3d){pbClean(DF);PZ.remove(DF.g);DF=null;bossBar(null)}B3D.on=false;B3D.room=-1;pl.x=X(-31);pl.y=0;pl.z=-27.4;pl.vy=0;saveS()},800)}
-function b3dLose(){gruntsClear();b3dBolts(1);if(DF){if(DF.pb)pbClean(DF);PZ.remove(DF.g);DF=null;bossBar(null)}enemyBar(null);B3D.on=false;B3D.room=-1;
+function b3dExit(){b3dGoOff();fadeDo('🚪 B-3를 빠져나와 공사장 밖으로','',()=>{gruntsClear();b3dBolts(1);if(DF&&DF.b3d){pbClean(DF);PZ.remove(DF.g);DF=null;bossBar(null)}B3D.on=false;B3D.room=-1;pl.x=X(-31);pl.y=0;pl.z=-27.4;pl.vy=0;saveS()},800)}
+function b3dLose(){b3dGoOff();gruntsClear();b3dBolts(1);if(DF){if(DF.pb)pbClean(DF);PZ.remove(DF.g);DF=null;bossBar(null)}enemyBar(null);B3D.on=false;B3D.room=-1;
  setTimeout(()=>fadeDo('🥶 차가운 바닥에서 정신을 차려 보니… 공사장 밖 펜스 아래였어요','',()=>{pl.x=X(-31);pl.y=0;pl.z=-27.4;pl.vy=0;S.hp=Math.max(S.hp,60);saveS();setTimeout(()=>B.tip(S.q.b3cp?'🧊 체크포인트 저장됨 — 다시 잠입하면 「심장」 앞으로 바로 갈 수 있어요':'🧊 다시 밤에 잠입해서 B-3 철문으로 들어가요 — 드럼통 구급상자를 챙겨요',3000),600)},900),600)}
 function b3dBolts(clear){for(let i=B3D.bolts.length-1;i>=0;i--){const b=B3D.bolts[i];if(clear){PZ.remove(b.m);B3D.bolts.splice(i,1)}}}
 function b3dSolidR(x,y,z,r){for(const[a,b]of[[0,0],[r,0],[-r,0],[0,r],[0,-r]])if(inSolid(x+a,y,z+b)||inSolid(x+a,y-.35,z+b))return true;return false}
@@ -3536,7 +3551,7 @@ function b3dDrone(g,dt){const dx=pl.x-g.x,dz=pl.z-g.z,dd=Math.hypot(dx,dz)||1,u=
  if(g.wind>0){g.wind-=dt;if(u.eye)u.eye.material.color.setHex(Math.sin(g.ph*40)>0?0xff3a3a:0x6ad8ff);if(g.wind<=0){g.warn.visible=false;if(u.eye)u.eye.material.color.setHex(0x6ad8ff);g.atk=2.2+Math.random()*1.2;
    const m=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshBasicMaterial({color:0xbff4ff}));const y=g.g.position.y,ty=pl.y+1.1,L=Math.hypot(dx,dz,ty-y)||1;m.position.set(g.x,y,g.z);PZ.add(m);B3D.bolts.push({m,vx:dx/L*10,vy:(ty-y)/L*10,vz:dz/L*10,t:1.6});B.tone('square',1400,600,.12,.04)}}
  return dd}
-function b3dTick(dt){if(!B3D.on)return;const r=B3R[B3D.room];if(!r)return;if(pl.y<DR.DY-5||pl.y>DR.DY+20){return}
+function b3dTick(dt){if(!B3D.on)return;b3dGoTick();const r=B3R[B3D.room];if(!r)return;if(pl.y<DR.DY-5||pl.y>DR.DY+20){return}
  const cl=o=>{o.x=clamp(o.x,X(r.x0+.5),X(r.x1-.5));o.z=clamp(o.z,r.z0+.5,r.z1-.5)};cl(pl);for(const g of GR)cl(g);if(DF&&DF.b3d)cl(DF);
  for(let i=B3D.bolts.length-1;i>=0;i--){const b=B3D.bolts[i];b.t-=dt;b.m.position.x+=b.vx*dt;b.m.position.y+=b.vy*dt;b.m.position.z+=b.vz*dt;const p=b.m.position;
   if(Math.hypot(p.x-pl.x,p.z-pl.z)<.6&&p.y>pl.y&&p.y<pl.y+2&&!(pl.kneel>0)){hurt(6,'🛸 냉기 드론의 얼음탄! — 점프해서 드론을 때려요','grunt');flashFx(p.x,p.y,p.z,1,0xbff4ff);PZ.remove(b.m);B3D.bolts.splice(i,1);continue}
